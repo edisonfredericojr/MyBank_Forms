@@ -18,7 +18,7 @@ Imports System.Runtime.InteropServices
 <Assembly: ComVisible(False)>
 
 'The following GUID is for the ID of the typelib if this project is exposed to COM
-<Assembly: Guid("3ffdb310-e9c0-4cfa-9812-0185786dbbd3")>
+<Assembly: Guid("b0e510fb-e5ba-4765-98ca-c190af1429aa")>
 
 ' Version information for an assembly consists of the following four values:
 '
