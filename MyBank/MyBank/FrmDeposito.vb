@@ -13,7 +13,6 @@
 
     End Sub
 
-
     Private Sub FrmDeposito_Load(sender As Object, e As EventArgs) Handles MyBase.Load
 
         ValidacoesSistema.RemoverBotaoFechar(Me)

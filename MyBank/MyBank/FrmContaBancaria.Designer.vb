@@ -22,235 +22,238 @@ Partial Class FrmContaBancaria
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
-        LblNome = New Label()
-        TxtNome = New TextBox()
-        CmdCadastrarConta = New Button()
-        CmdDepositar = New Button()
-        CmdSacar = New Button()
-        CmdSair = New Button()
-        LblCpf = New Label()
-        LblNumeroContaGerada = New Label()
-        TxtCpf = New TextBox()
-        GrpNome = New GroupBox()
-        ChkCpfCnpj = New CheckBox()
-        LblNumeroConta = New Label()
-        GrpBotoes = New GroupBox()
-        GrpExtrato = New GroupBox()
-        LstExtrato = New ListView()
-        Data = New ColumnHeader()
-        Valor = New ColumnHeader()
-        Tipo = New ColumnHeader()
-        Saldo = New ColumnHeader()
-        GrpNome.SuspendLayout()
-        GrpExtrato.SuspendLayout()
-        SuspendLayout()
-        ' 
-        ' LblNome
-        ' 
-        LblNome.AutoSize = True
-        LblNome.Location = New Point(38, 54)
-        LblNome.Name = "LblNome"
-        LblNome.Size = New Size(85, 15)
-        LblNome.TabIndex = 0
-        LblNome.Text = "Digite o nome:"
-        LblNome.TextAlign = ContentAlignment.MiddleRight
-        ' 
-        ' TxtNome
-        ' 
-        TxtNome.BorderStyle = BorderStyle.FixedSingle
-        TxtNome.Location = New Point(153, 51)
-        TxtNome.MaxLength = 50
-        TxtNome.Name = "TxtNome"
-        TxtNome.Size = New Size(152, 23)
-        TxtNome.TabIndex = 0
-        ' 
-        ' CmdCadastrarConta
-        ' 
-        CmdCadastrarConta.Location = New Point(153, 252)
-        CmdCadastrarConta.Name = "CmdCadastrarConta"
-        CmdCadastrarConta.Size = New Size(152, 23)
-        CmdCadastrarConta.TabIndex = 3
-        CmdCadastrarConta.Text = "Cadastrar Conta"
-        CmdCadastrarConta.UseVisualStyleBackColor = True
-        ' 
-        ' CmdDepositar
-        ' 
-        CmdDepositar.Enabled = False
-        CmdDepositar.Location = New Point(154, 285)
-        CmdDepositar.Name = "CmdDepositar"
-        CmdDepositar.Size = New Size(152, 23)
-        CmdDepositar.TabIndex = 4
-        CmdDepositar.Text = "Depositar"
-        CmdDepositar.UseVisualStyleBackColor = True
-        ' 
-        ' CmdSacar
-        ' 
-        CmdSacar.Enabled = False
-        CmdSacar.Location = New Point(154, 318)
-        CmdSacar.Name = "CmdSacar"
-        CmdSacar.Size = New Size(152, 23)
-        CmdSacar.TabIndex = 5
-        CmdSacar.Text = "Sacar"
-        CmdSacar.UseVisualStyleBackColor = True
-        ' 
-        ' CmdSair
-        ' 
-        CmdSair.Location = New Point(154, 351)
-        CmdSair.Margin = New Padding(10)
-        CmdSair.Name = "CmdSair"
-        CmdSair.Size = New Size(152, 23)
-        CmdSair.TabIndex = 6
-        CmdSair.Text = "Sair"
-        CmdSair.UseVisualStyleBackColor = True
-        ' 
-        ' LblCpf
-        ' 
-        LblCpf.Location = New Point(22, 102)
-        LblCpf.Name = "LblCpf"
-        LblCpf.Size = New Size(101, 16)
-        LblCpf.TabIndex = 3
-        LblCpf.Text = "Digite o CPF:"
-        LblCpf.TextAlign = ContentAlignment.MiddleRight
-        ' 
-        ' LblNumeroContaGerada
-        ' 
-        LblNumeroContaGerada.BorderStyle = BorderStyle.Fixed3D
-        LblNumeroContaGerada.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point)
-        LblNumeroContaGerada.ForeColor = SystemColors.ControlDarkDark
-        LblNumeroContaGerada.Location = New Point(153, 148)
-        LblNumeroContaGerada.Name = "LblNumeroContaGerada"
-        LblNumeroContaGerada.Size = New Size(152, 22)
-        LblNumeroContaGerada.TabIndex = 2
-        LblNumeroContaGerada.TextAlign = ContentAlignment.MiddleCenter
-        ' 
-        ' TxtCpf
-        ' 
-        TxtCpf.BorderStyle = BorderStyle.FixedSingle
-        TxtCpf.Location = New Point(153, 102)
-        TxtCpf.MaxLength = 11
-        TxtCpf.Name = "TxtCpf"
-        TxtCpf.Size = New Size(152, 23)
-        TxtCpf.TabIndex = 2
-        ' 
-        ' GrpNome
-        ' 
-        GrpNome.Controls.Add(ChkCpfCnpj)
-        GrpNome.Controls.Add(LblNumeroConta)
-        GrpNome.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point)
-        GrpNome.ForeColor = SystemColors.ControlDarkDark
-        GrpNome.Location = New Point(16, 12)
-        GrpNome.Name = "GrpNome"
-        GrpNome.Size = New Size(318, 183)
-        GrpNome.TabIndex = 7
-        GrpNome.TabStop = False
-        GrpNome.Text = "Dados cadastrais:"
-        ' 
-        ' ChkCpfCnpj
-        ' 
-        ChkCpfCnpj.AutoSize = True
-        ChkCpfCnpj.Location = New Point(137, 68)
-        ChkCpfCnpj.Name = "ChkCpfCnpj"
-        ChkCpfCnpj.Size = New Size(109, 22)
-        ChkCpfCnpj.TabIndex = 1
-        ChkCpfCnpj.Text = "Pessoa jurídica"
-        ChkCpfCnpj.UseCompatibleTextRendering = True
-        ChkCpfCnpj.UseVisualStyleBackColor = True
-        ' 
-        ' LblNumeroConta
-        ' 
-        LblNumeroConta.AutoSize = True
-        LblNumeroConta.Location = New Point(32, 140)
-        LblNumeroConta.Name = "LblNumeroConta"
-        LblNumeroConta.Size = New Size(74, 15)
-        LblNumeroConta.TabIndex = 3
-        LblNumeroConta.Text = "N° da conta:"
-        LblNumeroConta.TextAlign = ContentAlignment.MiddleRight
-        ' 
-        ' GrpBotoes
-        ' 
-        GrpBotoes.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point)
-        GrpBotoes.ForeColor = SystemColors.ControlDarkDark
-        GrpBotoes.Location = New Point(16, 214)
-        GrpBotoes.Name = "GrpBotoes"
-        GrpBotoes.Size = New Size(318, 179)
-        GrpBotoes.TabIndex = 7
-        GrpBotoes.TabStop = False
-        GrpBotoes.Text = "Transações:"
-        ' 
-        ' GrpExtrato
-        ' 
-        GrpExtrato.Anchor = AnchorStyles.Top Or AnchorStyles.Bottom Or AnchorStyles.Left Or AnchorStyles.Right
-        GrpExtrato.Controls.Add(LstExtrato)
-        GrpExtrato.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point)
-        GrpExtrato.ForeColor = SystemColors.ControlDarkDark
-        GrpExtrato.Location = New Point(351, 12)
-        GrpExtrato.Name = "GrpExtrato"
-        GrpExtrato.Size = New Size(638, 382)
-        GrpExtrato.TabIndex = 7
-        GrpExtrato.TabStop = False
-        GrpExtrato.Text = "Extrato:"
-        ' 
-        ' LstExtrato
-        ' 
-        LstExtrato.Anchor = AnchorStyles.Top Or AnchorStyles.Bottom Or AnchorStyles.Left Or AnchorStyles.Right
-        LstExtrato.BorderStyle = BorderStyle.FixedSingle
-        LstExtrato.Columns.AddRange(New ColumnHeader() {Data, Valor, Tipo, Saldo})
-        LstExtrato.Location = New Point(18, 39)
-        LstExtrato.Name = "LstExtrato"
-        LstExtrato.Size = New Size(600, 324)
-        LstExtrato.TabIndex = 8
-        LstExtrato.TabStop = False
-        LstExtrato.UseCompatibleStateImageBehavior = False
-        LstExtrato.View = View.Details
-        ' 
-        ' Data
-        ' 
-        Data.Text = "Data"
-        Data.Width = 150
-        ' 
-        ' Valor
-        ' 
-        Valor.Text = "Valor"
-        Valor.TextAlign = HorizontalAlignment.Right
-        Valor.Width = 150
-        ' 
-        ' Tipo
-        ' 
-        Tipo.Text = "Tipo de Transação"
-        Tipo.Width = 150
-        ' 
-        ' Saldo
-        ' 
-        Saldo.Text = "Saldo"
-        Saldo.TextAlign = HorizontalAlignment.Right
-        Saldo.Width = 150
-        ' 
-        ' FrmContaBancaria
-        ' 
-        AutoScaleDimensions = New SizeF(7F, 15F)
-        AutoScaleMode = AutoScaleMode.Font
-        ClientSize = New Size(1006, 413)
-        Controls.Add(TxtCpf)
-        Controls.Add(LblNumeroContaGerada)
-        Controls.Add(LblCpf)
-        Controls.Add(CmdSair)
-        Controls.Add(CmdSacar)
-        Controls.Add(CmdDepositar)
-        Controls.Add(CmdCadastrarConta)
-        Controls.Add(TxtNome)
-        Controls.Add(LblNome)
-        Controls.Add(GrpExtrato)
-        Controls.Add(GrpBotoes)
-        Controls.Add(GrpNome)
-        Font = New Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point)
-        Name = "FrmContaBancaria"
-        StartPosition = FormStartPosition.CenterScreen
-        Text = "Conta bancária"
-        GrpNome.ResumeLayout(False)
-        GrpNome.PerformLayout()
-        GrpExtrato.ResumeLayout(False)
-        ResumeLayout(False)
-        PerformLayout()
+        Me.LblNome = New System.Windows.Forms.Label()
+        Me.TxtNome = New System.Windows.Forms.TextBox()
+        Me.CmdCadastrarConta = New System.Windows.Forms.Button()
+        Me.CmdDepositar = New System.Windows.Forms.Button()
+        Me.CmdSacar = New System.Windows.Forms.Button()
+        Me.CmdSair = New System.Windows.Forms.Button()
+        Me.LblCpf = New System.Windows.Forms.Label()
+        Me.LblNumeroContaGerada = New System.Windows.Forms.Label()
+        Me.TxtCpf = New System.Windows.Forms.TextBox()
+        Me.GrpNome = New System.Windows.Forms.GroupBox()
+        Me.ChkCpfCnpj = New System.Windows.Forms.CheckBox()
+        Me.LblNumeroConta = New System.Windows.Forms.Label()
+        Me.GrpBotoes = New System.Windows.Forms.GroupBox()
+        Me.GrpExtrato = New System.Windows.Forms.GroupBox()
+        Me.LstExtrato = New System.Windows.Forms.ListView()
+        Me.Data = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
+        Me.Valor = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
+        Me.Tipo = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
+        Me.Saldo = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
+        Me.GrpNome.SuspendLayout()
+        Me.GrpExtrato.SuspendLayout()
+        Me.SuspendLayout()
+        '
+        'LblNome
+        '
+        Me.LblNome.AutoSize = True
+        Me.LblNome.Location = New System.Drawing.Point(38, 54)
+        Me.LblNome.Name = "LblNome"
+        Me.LblNome.Size = New System.Drawing.Size(85, 15)
+        Me.LblNome.TabIndex = 0
+        Me.LblNome.Text = "Digite o nome:"
+        Me.LblNome.TextAlign = System.Drawing.ContentAlignment.MiddleRight
+        '
+        'TxtNome
+        '
+        Me.TxtNome.Location = New System.Drawing.Point(153, 51)
+        Me.TxtNome.MaxLength = 50
+        Me.TxtNome.Name = "TxtNome"
+        Me.TxtNome.Size = New System.Drawing.Size(152, 23)
+        Me.TxtNome.TabIndex = 0
+        '
+        'CmdCadastrarConta
+        '
+        Me.CmdCadastrarConta.Location = New System.Drawing.Point(153, 252)
+        Me.CmdCadastrarConta.Name = "CmdCadastrarConta"
+        Me.CmdCadastrarConta.Size = New System.Drawing.Size(152, 23)
+        Me.CmdCadastrarConta.TabIndex = 3
+        Me.CmdCadastrarConta.Text = "Cadastrar Conta"
+        Me.CmdCadastrarConta.UseVisualStyleBackColor = True
+        '
+        'CmdDepositar
+        '
+        Me.CmdDepositar.Enabled = False
+        Me.CmdDepositar.Location = New System.Drawing.Point(154, 285)
+        Me.CmdDepositar.Name = "CmdDepositar"
+        Me.CmdDepositar.Size = New System.Drawing.Size(152, 23)
+        Me.CmdDepositar.TabIndex = 4
+        Me.CmdDepositar.Text = "Depositar"
+        Me.CmdDepositar.UseVisualStyleBackColor = True
+        '
+        'CmdSacar
+        '
+        Me.CmdSacar.Enabled = False
+        Me.CmdSacar.Location = New System.Drawing.Point(154, 318)
+        Me.CmdSacar.Name = "CmdSacar"
+        Me.CmdSacar.Size = New System.Drawing.Size(152, 23)
+        Me.CmdSacar.TabIndex = 5
+        Me.CmdSacar.Text = "Sacar"
+        Me.CmdSacar.UseVisualStyleBackColor = True
+        '
+        'CmdSair
+        '
+        Me.CmdSair.Location = New System.Drawing.Point(154, 351)
+        Me.CmdSair.Margin = New System.Windows.Forms.Padding(10)
+        Me.CmdSair.Name = "CmdSair"
+        Me.CmdSair.Size = New System.Drawing.Size(152, 23)
+        Me.CmdSair.TabIndex = 6
+        Me.CmdSair.Text = "Sair"
+        Me.CmdSair.UseVisualStyleBackColor = True
+        '
+        'LblCpf
+        '
+        Me.LblCpf.Location = New System.Drawing.Point(22, 102)
+        Me.LblCpf.Name = "LblCpf"
+        Me.LblCpf.Size = New System.Drawing.Size(101, 16)
+        Me.LblCpf.TabIndex = 3
+        Me.LblCpf.Text = "Digite o CPF:"
+        Me.LblCpf.TextAlign = System.Drawing.ContentAlignment.MiddleRight
+        '
+        'LblNumeroContaGerada
+        '
+        Me.LblNumeroContaGerada.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D
+        Me.LblNumeroContaGerada.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Bold)
+        Me.LblNumeroContaGerada.ForeColor = System.Drawing.SystemColors.ControlDarkDark
+        Me.LblNumeroContaGerada.Location = New System.Drawing.Point(153, 148)
+        Me.LblNumeroContaGerada.Name = "LblNumeroContaGerada"
+        Me.LblNumeroContaGerada.Size = New System.Drawing.Size(152, 22)
+        Me.LblNumeroContaGerada.TabIndex = 2
+        Me.LblNumeroContaGerada.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
+        '
+        'TxtCpf
+        '
+        Me.TxtCpf.Location = New System.Drawing.Point(153, 102)
+        Me.TxtCpf.MaxLength = 11
+        Me.TxtCpf.Name = "TxtCpf"
+        Me.TxtCpf.Size = New System.Drawing.Size(152, 23)
+        Me.TxtCpf.TabIndex = 2
+        '
+        'GrpNome
+        '
+        Me.GrpNome.Controls.Add(Me.ChkCpfCnpj)
+        Me.GrpNome.Controls.Add(Me.LblNumeroConta)
+        Me.GrpNome.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Bold)
+        Me.GrpNome.ForeColor = System.Drawing.SystemColors.ControlDarkDark
+        Me.GrpNome.Location = New System.Drawing.Point(16, 12)
+        Me.GrpNome.Name = "GrpNome"
+        Me.GrpNome.Size = New System.Drawing.Size(318, 183)
+        Me.GrpNome.TabIndex = 7
+        Me.GrpNome.TabStop = False
+        Me.GrpNome.Text = "Dados cadastrais:"
+        '
+        'ChkCpfCnpj
+        '
+        Me.ChkCpfCnpj.AutoSize = True
+        Me.ChkCpfCnpj.Location = New System.Drawing.Point(137, 68)
+        Me.ChkCpfCnpj.Name = "ChkCpfCnpj"
+        Me.ChkCpfCnpj.Size = New System.Drawing.Size(109, 22)
+        Me.ChkCpfCnpj.TabIndex = 1
+        Me.ChkCpfCnpj.Text = "Pessoa jurídica"
+        Me.ChkCpfCnpj.UseCompatibleTextRendering = True
+        Me.ChkCpfCnpj.UseVisualStyleBackColor = True
+        '
+        'LblNumeroConta
+        '
+        Me.LblNumeroConta.AutoSize = True
+        Me.LblNumeroConta.Location = New System.Drawing.Point(32, 140)
+        Me.LblNumeroConta.Name = "LblNumeroConta"
+        Me.LblNumeroConta.Size = New System.Drawing.Size(74, 15)
+        Me.LblNumeroConta.TabIndex = 3
+        Me.LblNumeroConta.Text = "N° da conta:"
+        Me.LblNumeroConta.TextAlign = System.Drawing.ContentAlignment.MiddleRight
+        '
+        'GrpBotoes
+        '
+        Me.GrpBotoes.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Bold)
+        Me.GrpBotoes.ForeColor = System.Drawing.SystemColors.ControlDarkDark
+        Me.GrpBotoes.Location = New System.Drawing.Point(16, 214)
+        Me.GrpBotoes.Name = "GrpBotoes"
+        Me.GrpBotoes.Size = New System.Drawing.Size(318, 179)
+        Me.GrpBotoes.TabIndex = 7
+        Me.GrpBotoes.TabStop = False
+        Me.GrpBotoes.Text = "Transações:"
+        '
+        'GrpExtrato
+        '
+        Me.GrpExtrato.Anchor = CType((((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
+            Or System.Windows.Forms.AnchorStyles.Left) _
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.GrpExtrato.Controls.Add(Me.LstExtrato)
+        Me.GrpExtrato.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Bold)
+        Me.GrpExtrato.ForeColor = System.Drawing.SystemColors.ControlDarkDark
+        Me.GrpExtrato.Location = New System.Drawing.Point(351, 12)
+        Me.GrpExtrato.Name = "GrpExtrato"
+        Me.GrpExtrato.Size = New System.Drawing.Size(638, 382)
+        Me.GrpExtrato.TabIndex = 7
+        Me.GrpExtrato.TabStop = False
+        Me.GrpExtrato.Text = "Extrato:"
+        '
+        'LstExtrato
+        '
+        Me.LstExtrato.Anchor = CType((((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
+            Or System.Windows.Forms.AnchorStyles.Left) _
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.LstExtrato.Columns.AddRange(New System.Windows.Forms.ColumnHeader() {Me.Data, Me.Valor, Me.Tipo, Me.Saldo})
+        Me.LstExtrato.HideSelection = False
+        Me.LstExtrato.Location = New System.Drawing.Point(18, 39)
+        Me.LstExtrato.Name = "LstExtrato"
+        Me.LstExtrato.Size = New System.Drawing.Size(602, 324)
+        Me.LstExtrato.TabIndex = 8
+        Me.LstExtrato.TabStop = False
+        Me.LstExtrato.UseCompatibleStateImageBehavior = False
+        Me.LstExtrato.View = System.Windows.Forms.View.Details
+        '
+        'Data
+        '
+        Me.Data.Text = "Data"
+        Me.Data.Width = 150
+        '
+        'Valor
+        '
+        Me.Valor.Text = "Valor"
+        Me.Valor.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
+        Me.Valor.Width = 150
+        '
+        'Tipo
+        '
+        Me.Tipo.Text = "Tipo de Transação"
+        Me.Tipo.Width = 150
+        '
+        'Saldo
+        '
+        Me.Saldo.Text = "Saldo"
+        Me.Saldo.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
+        Me.Saldo.Width = 150
+        '
+        'FrmContaBancaria
+        '
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(7.0!, 15.0!)
+        Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
+        Me.ClientSize = New System.Drawing.Size(1006, 413)
+        Me.Controls.Add(Me.TxtCpf)
+        Me.Controls.Add(Me.LblNumeroContaGerada)
+        Me.Controls.Add(Me.LblCpf)
+        Me.Controls.Add(Me.CmdSair)
+        Me.Controls.Add(Me.CmdSacar)
+        Me.Controls.Add(Me.CmdDepositar)
+        Me.Controls.Add(Me.CmdCadastrarConta)
+        Me.Controls.Add(Me.TxtNome)
+        Me.Controls.Add(Me.LblNome)
+        Me.Controls.Add(Me.GrpExtrato)
+        Me.Controls.Add(Me.GrpBotoes)
+        Me.Controls.Add(Me.GrpNome)
+        Me.Font = New System.Drawing.Font("Segoe UI", 9.0!)
+        Me.Name = "FrmContaBancaria"
+        Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
+        Me.Text = "Conta bancária"
+        Me.GrpNome.ResumeLayout(False)
+        Me.GrpNome.PerformLayout()
+        Me.GrpExtrato.ResumeLayout(False)
+        Me.ResumeLayout(False)
+        Me.PerformLayout()
+
     End Sub
 
     Friend WithEvents LblNome As Label

@@ -22,110 +22,114 @@ Partial Class FrmDeposito
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        TxtVlrDeposito = New TextBox()
-        LblNome = New Label()
-        LblVlrSaldo = New Label()
-        LblSaldo = New Label()
-        GrpNome = New GroupBox()
-        CmdDepositar = New Button()
-        CmdSair = New Button()
-        GrpNome.SuspendLayout()
-        SuspendLayout()
-        ' 
-        ' TxtVlrDeposito
-        ' 
-        TxtVlrDeposito.Location = New Point(207, 51)
-        TxtVlrDeposito.MaxLength = 20
-        TxtVlrDeposito.Name = "TxtVlrDeposito"
-        TxtVlrDeposito.Size = New Size(126, 23)
-        TxtVlrDeposito.TabIndex = 0
-        ' 
-        ' LblNome
-        ' 
-        LblNome.AutoSize = True
-        LblNome.Location = New Point(47, 54)
-        LblNome.Name = "LblNome"
-        LblNome.Size = New Size(154, 15)
-        LblNome.TabIndex = 2
-        LblNome.Text = "Qual valor deseja depositar?"
-        LblNome.TextAlign = ContentAlignment.MiddleRight
-        ' 
-        ' LblVlrSaldo
-        ' 
-        LblVlrSaldo.BorderStyle = BorderStyle.Fixed3D
-        LblVlrSaldo.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point)
-        LblVlrSaldo.ForeColor = SystemColors.ControlDarkDark
-        LblVlrSaldo.Location = New Point(207, 99)
-        LblVlrSaldo.Name = "LblVlrSaldo"
-        LblVlrSaldo.Size = New Size(124, 22)
-        LblVlrSaldo.TabIndex = 4
-        LblVlrSaldo.TextAlign = ContentAlignment.MiddleCenter
-        ' 
-        ' LblSaldo
-        ' 
-        LblSaldo.AutoSize = True
-        LblSaldo.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point)
-        LblSaldo.ForeColor = SystemColors.ControlDarkDark
-        LblSaldo.Location = New Point(54, 105)
-        LblSaldo.Name = "LblSaldo"
-        LblSaldo.Size = New Size(147, 15)
-        LblSaldo.TabIndex = 5
-        LblSaldo.Text = "Saldo em conta corrente:"
-        LblSaldo.TextAlign = ContentAlignment.MiddleRight
-        ' 
-        ' GrpNome
-        ' 
-        GrpNome.Controls.Add(CmdDepositar)
-        GrpNome.Controls.Add(CmdSair)
-        GrpNome.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point)
-        GrpNome.ForeColor = SystemColors.ControlDarkDark
-        GrpNome.Location = New Point(24, 17)
-        GrpNome.Name = "GrpNome"
-        GrpNome.Size = New Size(337, 180)
-        GrpNome.TabIndex = 8
-        GrpNome.TabStop = False
-        ' 
-        ' CmdDepositar
-        ' 
-        CmdDepositar.Font = New Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point)
-        CmdDepositar.ForeColor = SystemColors.ActiveCaptionText
-        CmdDepositar.Location = New Point(183, 131)
-        CmdDepositar.Name = "CmdDepositar"
-        CmdDepositar.Size = New Size(124, 23)
-        CmdDepositar.TabIndex = 0
-        CmdDepositar.Text = "Depositar"
-        CmdDepositar.UseVisualStyleBackColor = True
-        ' 
-        ' CmdSair
-        ' 
-        CmdSair.Font = New Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point)
-        CmdSair.ForeColor = SystemColors.ActiveCaptionText
-        CmdSair.Location = New Point(23, 131)
-        CmdSair.Margin = New Padding(10)
-        CmdSair.Name = "CmdSair"
-        CmdSair.Size = New Size(124, 23)
-        CmdSair.TabIndex = 1
-        CmdSair.Text = "Sair"
-        CmdSair.UseVisualStyleBackColor = True
-        ' 
-        ' FrmDeposito
-        ' 
-        AutoScaleDimensions = New SizeF(7F, 15F)
-        AutoScaleMode = AutoScaleMode.Font
-        ClientSize = New Size(386, 221)
-        Controls.Add(LblVlrSaldo)
-        Controls.Add(LblSaldo)
-        Controls.Add(TxtVlrDeposito)
-        Controls.Add(LblNome)
-        Controls.Add(GrpNome)
-        FormBorderStyle = FormBorderStyle.FixedDialog
-        MaximizeBox = False
-        Name = "FrmDeposito"
-        StartPosition = FormStartPosition.CenterParent
-        Text = "Depósito"
-        GrpNome.ResumeLayout(False)
-        ResumeLayout(False)
-        PerformLayout()
+        Me.TxtVlrDeposito = New System.Windows.Forms.TextBox()
+        Me.LblNome = New System.Windows.Forms.Label()
+        Me.LblVlrSaldo = New System.Windows.Forms.Label()
+        Me.LblSaldo = New System.Windows.Forms.Label()
+        Me.GrpNome = New System.Windows.Forms.GroupBox()
+        Me.CmdDepositar = New System.Windows.Forms.Button()
+        Me.CmdSair = New System.Windows.Forms.Button()
+        Me.GrpNome.SuspendLayout()
+        Me.SuspendLayout()
+        '
+        'TxtVlrDeposito
+        '
+        Me.TxtVlrDeposito.Location = New System.Drawing.Point(190, 44)
+        Me.TxtVlrDeposito.MaxLength = 20
+        Me.TxtVlrDeposito.Name = "TxtVlrDeposito"
+        Me.TxtVlrDeposito.Size = New System.Drawing.Size(109, 20)
+        Me.TxtVlrDeposito.TabIndex = 0
+        '
+        'LblNome
+        '
+        Me.LblNome.AutoSize = True
+        Me.LblNome.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.LblNome.ForeColor = System.Drawing.SystemColors.ActiveCaptionText
+        Me.LblNome.Location = New System.Drawing.Point(18, 31)
+        Me.LblNome.Name = "LblNome"
+        Me.LblNome.Size = New System.Drawing.Size(154, 15)
+        Me.LblNome.TabIndex = 2
+        Me.LblNome.Text = "Qual valor deseja depositar?"
+        Me.LblNome.TextAlign = System.Drawing.ContentAlignment.MiddleRight
+        '
+        'LblVlrSaldo
+        '
+        Me.LblVlrSaldo.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D
+        Me.LblVlrSaldo.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Bold)
+        Me.LblVlrSaldo.ForeColor = System.Drawing.SystemColors.ControlDarkDark
+        Me.LblVlrSaldo.Location = New System.Drawing.Point(190, 86)
+        Me.LblVlrSaldo.Name = "LblVlrSaldo"
+        Me.LblVlrSaldo.Size = New System.Drawing.Size(106, 19)
+        Me.LblVlrSaldo.TabIndex = 4
+        Me.LblVlrSaldo.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
+        '
+        'LblSaldo
+        '
+        Me.LblSaldo.AutoSize = True
+        Me.LblSaldo.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Bold)
+        Me.LblSaldo.ForeColor = System.Drawing.SystemColors.ControlDarkDark
+        Me.LblSaldo.Location = New System.Drawing.Point(25, 73)
+        Me.LblSaldo.Name = "LblSaldo"
+        Me.LblSaldo.Size = New System.Drawing.Size(147, 15)
+        Me.LblSaldo.TabIndex = 5
+        Me.LblSaldo.Text = "Saldo em conta corrente:"
+        Me.LblSaldo.TextAlign = System.Drawing.ContentAlignment.MiddleRight
+        '
+        'GrpNome
+        '
+        Me.GrpNome.Controls.Add(Me.CmdDepositar)
+        Me.GrpNome.Controls.Add(Me.LblSaldo)
+        Me.GrpNome.Controls.Add(Me.CmdSair)
+        Me.GrpNome.Controls.Add(Me.LblNome)
+        Me.GrpNome.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Bold)
+        Me.GrpNome.ForeColor = System.Drawing.SystemColors.ControlDarkDark
+        Me.GrpNome.Location = New System.Drawing.Point(12, 15)
+        Me.GrpNome.Name = "GrpNome"
+        Me.GrpNome.Size = New System.Drawing.Size(307, 156)
+        Me.GrpNome.TabIndex = 8
+        Me.GrpNome.TabStop = False
+        '
+        'CmdDepositar
+        '
+        Me.CmdDepositar.Font = New System.Drawing.Font("Segoe UI", 9.0!)
+        Me.CmdDepositar.ForeColor = System.Drawing.SystemColors.ActiveCaptionText
+        Me.CmdDepositar.Location = New System.Drawing.Point(168, 111)
+        Me.CmdDepositar.Name = "CmdDepositar"
+        Me.CmdDepositar.Size = New System.Drawing.Size(106, 23)
+        Me.CmdDepositar.TabIndex = 0
+        Me.CmdDepositar.Text = "Depositar"
+        Me.CmdDepositar.UseVisualStyleBackColor = True
+        '
+        'CmdSair
+        '
+        Me.CmdSair.Font = New System.Drawing.Font("Segoe UI", 9.0!)
+        Me.CmdSair.ForeColor = System.Drawing.SystemColors.ActiveCaptionText
+        Me.CmdSair.Location = New System.Drawing.Point(38, 111)
+        Me.CmdSair.Margin = New System.Windows.Forms.Padding(9)
+        Me.CmdSair.Name = "CmdSair"
+        Me.CmdSair.Size = New System.Drawing.Size(106, 23)
+        Me.CmdSair.TabIndex = 1
+        Me.CmdSair.Text = "Sair"
+        Me.CmdSair.UseVisualStyleBackColor = True
+        '
+        'FrmDeposito
+        '
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
+        Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
+        Me.ClientSize = New System.Drawing.Size(331, 192)
+        Me.Controls.Add(Me.LblVlrSaldo)
+        Me.Controls.Add(Me.TxtVlrDeposito)
+        Me.Controls.Add(Me.GrpNome)
+        Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog
+        Me.MaximizeBox = False
+        Me.Name = "FrmDeposito"
+        Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent
+        Me.Text = "Depósito"
+        Me.GrpNome.ResumeLayout(False)
+        Me.GrpNome.PerformLayout()
+        Me.ResumeLayout(False)
+        Me.PerformLayout()
+
     End Sub
 
     Friend WithEvents TxtVlrDeposito As TextBox

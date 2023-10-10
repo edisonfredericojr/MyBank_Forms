@@ -17,24 +17,22 @@ Public Class ContaBancaria
     End Property
 
     Private _listaTransacoes As New List(Of Transacao)
-    Private Shared accountNumberSeed As UInt64 = 1234567890
+    Private Shared _accountNumberSeed As UInt64 = 1234567890
 
     Public Sub New(name As String, cpf As String, saldo_abertura_conta As Decimal)
 
         Me.Proprietario = name
         Me.Cpf = cpf
         Me.Saldo = saldo_abertura_conta
-        Me.Numero = CStr(accountNumberSeed)
+        Me.Numero = CStr(_accountNumberSeed)
 
-        accountNumberSeed += accountNumberSeed ''soma ele com ele mesmo estourando o MaxValue Do Int32
+        _accountNumberSeed += _accountNumberSeed ''soma ele com ele mesmo estourando o MaxValue Do Int32
         'accountNumberSeed = accountNumberSeed + 1 ''esse soma 1
         'accountNumberSeed += 1  'esse soma, versão resumida
 
         'accountNumberSeed++ só existe no C# e é igual a accountNumberSeed +=1
         'No VB accountNumberSeed +=1
     End Sub
-
-
     Public Sub RealizarDeposito(quantia As Decimal, note As String)
 
         Dim transacao As New Transacao(quantia, "Credito", "")

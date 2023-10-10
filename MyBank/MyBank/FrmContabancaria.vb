@@ -99,8 +99,6 @@ Public Class FrmContaBancaria
 
     End Sub
 
-
-
     Private Sub TxtCpf_KeyPress(sender As Object, e As KeyPressEventArgs) Handles TxtCpf.KeyPress
 
         ' Verifique se o caractere digitado não é um número (0-9) ou o backspace.
@@ -163,8 +161,6 @@ Public Class FrmContaBancaria
 
             End If
 
-
-
             LstExtrato.Items.Add(item)
             LstExtrato.Items.Add("")
 
@@ -197,6 +193,5 @@ Public Class FrmContaBancaria
         End If
 
     End Sub
-
 
 End Class
