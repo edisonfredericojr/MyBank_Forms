@@ -1,9 +1,4 @@
-﻿Imports System
-Imports System.Collections
-Imports System.ComponentModel
-Imports System.Text
-
-Public Class ContaBancaria
+﻿Public Class ContaBancaria
 
     Public Property Numero As String
     Public Property Cpf As String
@@ -58,3 +53,4 @@ Public Class ContaBancaria
     End Sub
 
 End Class
+

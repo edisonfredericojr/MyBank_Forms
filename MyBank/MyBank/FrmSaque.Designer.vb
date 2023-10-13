@@ -40,7 +40,7 @@ Partial Class FrmSaque
         Me.LblVlrSaldo.Location = New System.Drawing.Point(190, 86)
         Me.LblVlrSaldo.Name = "LblVlrSaldo"
         Me.LblVlrSaldo.Size = New System.Drawing.Size(106, 19)
-        Me.LblVlrSaldo.TabIndex = 11
+        Me.LblVlrSaldo.TabIndex = 0
         Me.LblVlrSaldo.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
         '
         'LblSaldo
@@ -51,7 +51,7 @@ Partial Class FrmSaque
         Me.LblSaldo.Location = New System.Drawing.Point(25, 73)
         Me.LblSaldo.Name = "LblSaldo"
         Me.LblSaldo.Size = New System.Drawing.Size(147, 15)
-        Me.LblSaldo.TabIndex = 12
+        Me.LblSaldo.TabIndex = 0
         Me.LblSaldo.Text = "Saldo em conta corrente:"
         Me.LblSaldo.TextAlign = System.Drawing.ContentAlignment.MiddleRight
         '
@@ -71,7 +71,7 @@ Partial Class FrmSaque
         Me.LblNome.Location = New System.Drawing.Point(40, 31)
         Me.LblNome.Name = "LblNome"
         Me.LblNome.Size = New System.Drawing.Size(132, 15)
-        Me.LblNome.TabIndex = 10
+        Me.LblNome.TabIndex = 0
         Me.LblNome.Text = "Qual valor deseja sacar?"
         Me.LblNome.TextAlign = System.Drawing.ContentAlignment.MiddleRight
         '
@@ -86,7 +86,7 @@ Partial Class FrmSaque
         Me.GrpNome.Location = New System.Drawing.Point(12, 15)
         Me.GrpNome.Name = "GrpNome"
         Me.GrpNome.Size = New System.Drawing.Size(307, 156)
-        Me.GrpNome.TabIndex = 13
+        Me.GrpNome.TabIndex = 0
         Me.GrpNome.TabStop = False
         '
         'CmdSacar

@@ -1,6 +1,4 @@
-﻿Imports System.Runtime.Intrinsics
-
-Public Class FrmSaque
+﻿Public Class FrmSaque
 
     'Passar/injetar objeto via propriedade
     'Public DadosConta As ContaBancaria
@@ -30,7 +28,7 @@ Public Class FrmSaque
 
     Private Sub CmdSacar_Click(sender As Object, e As EventArgs) Handles CmdSacar.Click
 
-        If String.IsNullOrWhiteSpace(TxtVlrSaque.Text) Then
+        If Not IsNumeric(TxtVlrSaque.Text) Then
 
             MsgBox("É necessário informar um valor!", MsgBoxStyle.Exclamation, "Campo nome")
             TxtVlrSaque.Focus()

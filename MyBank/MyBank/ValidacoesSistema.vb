@@ -1,5 +1,4 @@
 ﻿Imports System.Runtime.InteropServices
-Imports System.Drawing
 
 Public Class ValidacoesSistema
     ' Importar as funções da user32.dll necessárias

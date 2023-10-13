@@ -29,7 +29,7 @@
 
     Private Sub CmdDepositar_Click(sender As Object, e As EventArgs) Handles CmdDepositar.Click
 
-        If String.IsNullOrWhiteSpace(TxtVlrDeposito.Text) Then
+        If Not IsNumeric(TxtVlrDeposito.Text) Then
 
             'Exibir mensagem para preencher o campo nome
             MsgBox("É necessário informar um valor!", MsgBoxStyle.Exclamation, "Campo nome")
@@ -38,7 +38,8 @@
 
         Else
 
-            Dim valorDeposito As Decimal = Decimal.Parse(TxtVlrDeposito.Text, System.Globalization.CultureInfo.InvariantCulture)
+            'Dim valorDeposito As Decimal = Decimal.Parse(TxtVlrDeposito.Text, System.Globalization.CultureInfo.InvariantCulture)
+            Dim valorDeposito As Decimal = CDec(TxtVlrDeposito.Text)
 
             ' Realizar o depósito
             _dadosConta.RealizarDeposito(valorDeposito, "Depósito realizado")
@@ -76,18 +77,18 @@
         End If
 
         ' Se o caractere digitado for uma vírgula (,) substitua por um ponto (.) para garantir compatibilidade com números decimais.
-        If e.KeyChar = ","c Then
-            e.KeyChar = "."c
+        If e.KeyChar = "."c Then
+            e.KeyChar = ","c
         End If
 
         ' Verifique se já existe um ponto decimal no campo.
-        If e.KeyChar = "."c AndAlso (sender.Text.Contains(".") OrElse sender.Text.Contains(",")) Then
+        If e.KeyChar = ","c AndAlso sender.Text.Contains(",") Then
             e.Handled = True
         End If
 
         ' Limitar o número de casas decimais após a vírgula a duas.
-        If sender.Text.Contains(".") OrElse sender.Text.Contains(",") Then
-            Dim decimalSeparatorIndex As Integer = Math.Max(sender.Text.LastIndexOf("."), sender.Text.LastIndexOf(","))
+        If sender.Text.Contains(",") Then
+            Dim decimalSeparatorIndex As Integer = sender.Text.LastIndexOf(",")
             If sender.Text.Length - decimalSeparatorIndex > 2 Then
                 e.Handled = True
             End If

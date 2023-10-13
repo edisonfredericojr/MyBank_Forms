@@ -1,39 +1,47 @@
-﻿Imports System.Reflection.Emit
-Imports System.Runtime.CompilerServices
-Imports System.Windows
-Imports System.Windows.Forms.VisualStyles.VisualStyleElement.Window
-
-Public Class FrmContaBancaria
-
+﻿Public Class FrmContaBancaria
     Dim _dadosConta As ContaBancaria
-
-    Private Sub CmdCadastrarConta_Click(sender As Object, e As EventArgs) Handles CmdCadastrarConta.Click
+    Private Function Consiste() As Boolean
 
         If String.IsNullOrWhiteSpace(TxtNome.Text) Then
 
             MsgBox("É necessário preencher o campo nome.", MsgBoxStyle.Exclamation, "Campo nome")
             TxtNome.Focus()
+            Return False
 
-        ElseIf TxtNome.Text.Length < 3 OrElse TxtNome.Text.All(Function(c) c = " "c) Then
+        End If
+
+        If TxtNome.Text.Length < 3 OrElse TxtNome.Text.All(Function(c) c = " "c) Then
 
             MsgBox("O nome deve conter pelo menos 03 caracteres e não pode consistir apenas de espaços!", MsgBoxStyle.Exclamation)
             TxtNome.Focus()
+            Return False
 
-        ElseIf String.IsNullOrWhiteSpace(TxtCpf.Text) Then
+        End If
+
+        If String.IsNullOrWhiteSpace(TxtCpf.Text) Then
 
             MsgBox("É necessário preencher o campo cpf.", MsgBoxStyle.Exclamation, "Campo cpf")
             TxtCpf.Focus()
-
-        Else
-
-            _dadosConta = New ContaBancaria(TxtNome.Text, TxtCpf.Text, 0.00)
-
-            LblNumeroContaGerada.Text = (_dadosConta.Numero.ToString())
-            MsgBox("Numero da conta é: " & _dadosConta.Numero, MsgBoxStyle.Information)
-            CmdSacar.Enabled = True
-            CmdDepositar.Enabled = True
+            Return False
 
         End If
+
+        Return True
+    End Function
+
+    Private Sub CmdCadastrarConta_Click(sender As Object, e As EventArgs) Handles CmdCadastrarConta.Click
+
+        If Consiste() = False Then
+            Exit Sub
+        End If
+
+        _dadosConta = New ContaBancaria(TxtNome.Text, TxtCpf.Text, 0.00)
+
+        LblNumeroConta.Text = (_dadosConta.Numero.ToString())
+        MsgBox("Numero da conta é: " & _dadosConta.Numero, MsgBoxStyle.Information)
+        LblNumeroConta.Enabled = True
+        CmdSacar.Enabled = True
+        CmdDepositar.Enabled = True
 
     End Sub
 
@@ -133,21 +141,35 @@ Public Class FrmContaBancaria
 
             If transacao.Tipo = "Debito" Then
 
+                saldoAtual -= transacao.Valor
+
                 item.SubItems.Add(transacao.Valor.ToString("- 0.00"))
                 item.SubItems.Add(transacao.Tipo)
-
-                saldoAtual -= transacao.Valor
                 item.SubItems.Add(saldoAtual.ToString("0.00"))
+                '1,55354
+                '0.0
+                '1,6
+
+                '1 - um
+                '250 - duzneots e cinquenta
+                '1000000 - um milhão
+                '#,##0.000 - format
+                '1.000.000,00
+                '0.50 - cinquenta centavos
+                '1,6
+                '0.00000
+                '1,60000
 
                 item.BackColor = Color.LightPink
                 item.ForeColor = Color.Red
 
             ElseIf transacao.Tipo = "Credito" Then
 
+                saldoAtual += transacao.Valor
+
                 item.SubItems.Add(transacao.Valor.ToString("+ 0.00"))
                 item.SubItems.Add(transacao.Tipo)
 
-                saldoAtual += transacao.Valor
                 item.SubItems.Add(saldoAtual.ToString("0.00"))
 
                 item.BackColor = SystemColors.GradientActiveCaption
@@ -174,21 +196,28 @@ Public Class FrmContaBancaria
 
     End Sub
 
-    Private Sub ChkCpfCnpj_CheckedChanged(sender As Object, e As EventArgs) Handles ChkCpfCnpj.CheckedChanged
+    Private Sub OptCpf_CheckedChanged(sender As Object, e As EventArgs) Handles OptCpf.CheckedChanged
 
-        TxtCpf.Clear()
+        'TxtCpf.Clear()
+        OptCpf.Enabled = True
 
-        If LblCpf.Text = "Digite o CPF:" Then
-
-            LblCpf.Text = "Digite o CNPJ:"
-            TxtCpf.MaxLength = 14
-            ChkCpfCnpj.Text = "Pessoa física"
-
-        Else
+        If OptCpf.Checked = True Then
 
             LblCpf.Text = "Digite o CPF:"
             TxtCpf.MaxLength = 11
-            ChkCpfCnpj.Text = "Pessoa jurídica"
+            'ChkCpfCnpj.Text = "Pessoa jurídica"
+
+        End If
+
+    End Sub
+
+    Private Sub OptCnpj_CheckedChanged(sender As Object, e As EventArgs) Handles OptCnpj.CheckedChanged
+
+        If OptCnpj.Enabled = True Then
+
+            LblCpf.Text = "Digite o CNPJ:"
+            TxtCpf.MaxLength = 14
+            'ChkCpfCnpj.Text = "Pessoa física"
 
         End If
 
