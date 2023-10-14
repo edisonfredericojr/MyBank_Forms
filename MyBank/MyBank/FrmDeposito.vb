@@ -13,6 +13,20 @@
 
     End Sub
 
+    Public Function Consiste()
+
+        If Not IsNumeric(TxtVlrDeposito.Text) Then
+
+            'Exibir mensagem para preencher o campo nome
+            MsgBox("É necessário informar um valor!", MsgBoxStyle.Exclamation, "Campo valor de depósito")
+            Return False
+
+        End If
+
+        Return True
+
+    End Function
+
     Private Sub FrmDeposito_Load(sender As Object, e As EventArgs) Handles MyBase.Load
 
         ValidacoesSistema.RemoverBotaoFechar(Me)
@@ -21,43 +35,35 @@
 
     End Sub
 
-    Private Sub CmdSair_Click(sender As Object, e As EventArgs) Handles CmdSair.Click
+    Private Sub CmdDepositar_Click(sender As Object, e As EventArgs) Handles CmdDepositar.Click
+
+        If Consiste() = False Then
+            Exit Sub
+        End If
+
+        'Dim valorDeposito As Decimal = Decimal.Parse(TxtVlrDeposito.Text, System.Globalization.CultureInfo.InvariantCulture)
+        Dim valorDeposito As Decimal = CDec(TxtVlrDeposito.Text)
+
+            ' Realizar o depósito
+            _dadosConta.RealizarDeposito(valorDeposito, "Depósito realizado")
+
+            ' Atualizar o saldo
+            LblVlrSaldo.Text = _dadosConta.Saldo.ToString("0.00")
+
+            ' Limpar o campo
+            'TxtVlrDeposito.Clear()
+
+            FrmContaBancaria.CarregarTransacoes()
+
+            MsgBox("Depósito realizado com sucesso!", MsgBoxStyle.Information)
 
         Me.Close()
 
     End Sub
 
-    Private Sub CmdDepositar_Click(sender As Object, e As EventArgs) Handles CmdDepositar.Click
+    Private Sub CmdSair_Click_1(sender As Object, e As EventArgs) Handles CmdSair.Click
 
-        If Not IsNumeric(TxtVlrDeposito.Text) Then
-
-            'Exibir mensagem para preencher o campo nome
-            MsgBox("É necessário informar um valor!", MsgBoxStyle.Exclamation, "Campo nome")
-            'Definir o foco no campo nome
-            TxtVlrDeposito.Focus()
-
-        Else
-
-            'Dim valorDeposito As Decimal = Decimal.Parse(TxtVlrDeposito.Text, System.Globalization.CultureInfo.InvariantCulture)
-            Dim valorDeposito As Decimal = CDec(TxtVlrDeposito.Text)
-
-            ' Realizar o depósito
-            _dadosConta.RealizarDeposito(valorDeposito, "Depósito realizado")
-
-            ' Atualizar o saldo exibido na FrmDeposito
-            LblVlrSaldo.Text = _dadosConta.Saldo.ToString("0.00")
-
-            ' Limpar o campo de valor do depósito
-            TxtVlrDeposito.Clear()
-
-            FrmContaBancaria.CarregarTransacoes()
-
-            ' Exibir mensagem de depósito realizado
-            MsgBox("Depósito realizado com sucesso!", MsgBoxStyle.Information)
-
-            Me.Close()
-
-        End If
+        Me.Close()
 
     End Sub
 

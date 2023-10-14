@@ -18,7 +18,7 @@
 
         End If
 
-        If String.IsNullOrWhiteSpace(TxtCpf.Text) Then
+        If Not IsNumeric(TxtCpf.Text) Then
 
             MsgBox("É necessário preencher o campo cpf.", MsgBoxStyle.Exclamation, "Campo cpf")
             TxtCpf.Focus()
@@ -26,7 +26,15 @@
 
         End If
 
+        If _dadosConta IsNot Nothing Then
+
+            MsgBox("Conta já cadastrada. Número da conta: " & _dadosConta.Numero, MsgBoxStyle.Information, "Cadastro de conta")
+            Return False
+
+        End If
+
         Return True
+
     End Function
 
     Private Sub CmdCadastrarConta_Click(sender As Object, e As EventArgs) Handles CmdCadastrarConta.Click
@@ -35,13 +43,22 @@
             Exit Sub
         End If
 
+        'If _dadosConta Is Nothing Then (coloquei dentro do CONSISTE - apenas para estudo mantive o comentario
+
         _dadosConta = New ContaBancaria(TxtNome.Text, TxtCpf.Text, 0.00)
 
-        LblNumeroConta.Text = (_dadosConta.Numero.ToString())
+            LblNumeroConta.Text = (_dadosConta.Numero.ToString())
         MsgBox("Numero da conta é: " & _dadosConta.Numero, MsgBoxStyle.Information)
+
         LblNumeroConta.Enabled = True
-        CmdSacar.Enabled = True
-        CmdDepositar.Enabled = True
+            CmdSacar.Enabled = True
+            CmdDepositar.Enabled = True
+
+        'Else
+
+        '    MsgBox("Conta já cadastrada. O número da conta é: " & _dadosConta.Numero, MsgBoxStyle.Information)
+
+        'End If
 
     End Sub
 
@@ -198,9 +215,6 @@
 
     Private Sub OptCpf_CheckedChanged(sender As Object, e As EventArgs) Handles OptCpf.CheckedChanged
 
-        'TxtCpf.Clear()
-        OptCpf.Enabled = True
-
         If OptCpf.Checked = True Then
 
             LblCpf.Text = "Digite o CPF:"
@@ -213,7 +227,7 @@
 
     Private Sub OptCnpj_CheckedChanged(sender As Object, e As EventArgs) Handles OptCnpj.CheckedChanged
 
-        If OptCnpj.Enabled = True Then
+        If OptCnpj.Checked = True Then
 
             LblCpf.Text = "Digite o CNPJ:"
             TxtCpf.MaxLength = 14

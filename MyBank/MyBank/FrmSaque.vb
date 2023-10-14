@@ -12,6 +12,20 @@
         _dadosConta = conta
     End Sub
 
+    Public Function Consiste()
+
+        If Not IsNumeric(TxtVlrSaque.Text) Then
+
+            MsgBox("É necessário informar um valor!", MsgBoxStyle.Exclamation, "Campo valor de saque")
+            TxtVlrSaque.Focus()
+            Return False
+
+        End If
+
+        Return True
+
+    End Function
+
     Private Sub FrmSaque_Load(sender As Object, e As EventArgs) Handles MyBase.Load
 
         ValidacoesSistema.RemoverBotaoFechar(Me)
@@ -28,37 +42,32 @@
 
     Private Sub CmdSacar_Click(sender As Object, e As EventArgs) Handles CmdSacar.Click
 
-        If Not IsNumeric(TxtVlrSaque.Text) Then
+        If Consiste() = False Then
+            Exit Sub
+        End If
 
-            MsgBox("É necessário informar um valor!", MsgBoxStyle.Exclamation, "Campo nome")
-            TxtVlrSaque.Focus()
+        Dim valorSaque As Decimal = CDec(TxtVlrSaque.Text)
+
+        If valorSaque > _dadosConta.Saldo Then
+
+            MsgBox("Saldo em conta insuficiente!", MsgBoxStyle.Exclamation, "Saldo Insuficiente")
 
         Else
 
-            Dim valorSaque As Decimal = Decimal.Parse(TxtVlrSaque.Text, System.Globalization.CultureInfo.InvariantCulture)
+            ' Realizar o saque
+            _dadosConta.RealizarSaque(valorSaque, "Saque realizado")
 
-            If valorSaque > _dadosConta.Saldo Then
+            ' Atualizar o saldo
+            LblVlrSaldo.Text = _dadosConta.Saldo.ToString("0.00")
 
-                MsgBox("Saldo insuficiente!", MsgBoxStyle.Exclamation, "Saldo Insuficiente")
+            ' Limpar o campo
+            'TxtVlrSaque.Clear()
 
-            Else
+            FrmContaBancaria.CarregarTransacoes()
 
-                ' Realizar o saque
-                _dadosConta.RealizarSaque(valorSaque, "Saque realizado")
+            MsgBox("Saque realizado com sucesso!", MsgBoxStyle.Information)
 
-                ' Atualizar o saldo
-                LblVlrSaldo.Text = _dadosConta.Saldo.ToString("0.00")
-
-                ' Limpar o campo
-                TxtVlrSaque.Clear()
-
-                FrmContaBancaria.CarregarTransacoes()
-
-                MsgBox("Saque realizado com sucesso!", MsgBoxStyle.Information)
-
-                Me.Close()
-
-            End If
+            Me.Close()
 
         End If
 
@@ -80,22 +89,23 @@
         End If
 
         ' Se o caractere digitado for uma vírgula (,) substitua por um ponto (.) para garantir compatibilidade com números decimais.
-        If e.KeyChar = ","c Then
-            e.KeyChar = "."c
+        If e.KeyChar = "."c Then
+            e.KeyChar = ","c
         End If
 
         ' Verifique se já existe um ponto decimal no campo.
-        If e.KeyChar = "."c AndAlso (sender.Text.Contains(".") OrElse sender.Text.Contains(",")) Then
+        If e.KeyChar = ","c AndAlso sender.Text.Contains(",") Then
             e.Handled = True
         End If
 
         ' Limitar o número de casas decimais após a vírgula a duas.
-        If sender.Text.Contains(".") OrElse sender.Text.Contains(",") Then
-            Dim decimalSeparatorIndex As Integer = Math.Max(sender.Text.LastIndexOf("."), sender.Text.LastIndexOf(","))
+        If sender.Text.Contains(",") Then
+            Dim decimalSeparatorIndex As Integer = sender.Text.LastIndexOf(",")
             If sender.Text.Length - decimalSeparatorIndex > 2 Then
                 e.Handled = True
             End If
         End If
 
     End Sub
+
 End Class

@@ -134,7 +134,7 @@ Partial Class FrmContaBancaria
         Me.LblNumeroConta.BackColor = System.Drawing.Color.White
         Me.LblNumeroConta.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D
         Me.LblNumeroConta.Enabled = False
-        Me.LblNumeroConta.Font = New System.Drawing.Font("Arial", 9.0!)
+        Me.LblNumeroConta.Font = New System.Drawing.Font("Arial", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.LblNumeroConta.ForeColor = System.Drawing.Color.Black
         Me.LblNumeroConta.Location = New System.Drawing.Point(25, 123)
         Me.LblNumeroConta.Name = "LblNumeroConta"
