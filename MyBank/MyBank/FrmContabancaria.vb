@@ -4,7 +4,8 @@
 
         If String.IsNullOrWhiteSpace(TxtNome.Text) Then
 
-            MsgBox("É necessário preencher o campo nome.", MsgBoxStyle.Exclamation, "Campo nome")
+            EMensagem.Msg("É necessário preencher o campo nome", EMensagemBase.tipo_mensagem.AVISO, "Campo nome")
+            'MsgBox("É necessário preencher o campo nome.", MsgBoxStyle.Exclamation, "Campo nome")
             TxtNome.Focus()
             Return False
 
@@ -12,7 +13,8 @@
 
         If TxtNome.Text.Length < 3 OrElse TxtNome.Text.All(Function(c) c = " "c) Then
 
-            MsgBox("O nome deve conter pelo menos 03 caracteres e não pode consistir apenas de espaços!", MsgBoxStyle.Exclamation)
+            EMensagem.Msg("O nome deve conter pelo menos 03 caracteres e não pode consistir apenas de espaços!", EMensagemBase.tipo_mensagem.AVISO)
+            'MsgBox("O nome deve conter pelo menos 03 caracteres e não pode consistir apenas de espaços!", MsgBoxStyle.Exclamation)
             TxtNome.Focus()
             Return False
 
@@ -20,7 +22,8 @@
 
         If Not IsNumeric(TxtCpf.Text) Then
 
-            MsgBox("É necessário preencher o campo cpf.", MsgBoxStyle.Exclamation, "Campo cpf")
+            EMensagem.Msg("É necessário preencher o campo cpf.", EMensagemBase.tipo_mensagem.AVISO, "Campo cpf")
+            'MsgBox("É necessário preencher o campo cpf.", MsgBoxStyle.Exclamation, "Campo cpf")
             TxtCpf.Focus()
             Return False
 
@@ -28,7 +31,8 @@
 
         If _dadosConta IsNot Nothing Then
 
-            MsgBox("Conta já cadastrada. Número da conta: " & _dadosConta.Numero, MsgBoxStyle.Information, "Cadastro de conta")
+            EMensagem.Msg("Conta já cadastrada. Número da conta: " & _dadosConta.Numero, EMensagemBase.tipo_mensagem.AVISO)
+            'MsgBox("Conta já cadastrada. Número da conta: " & _dadosConta.Numero, MsgBoxStyle.Information, "Cadastro de conta")
             Return False
 
         End If
@@ -48,11 +52,12 @@
         _dadosConta = New ContaBancaria(TxtNome.Text, TxtCpf.Text, 0.00)
 
             LblNumeroConta.Text = (_dadosConta.Numero.ToString())
-        MsgBox("Numero da conta é: " & _dadosConta.Numero, MsgBoxStyle.Information)
+        'MsgBox("Numero da conta é: " & _dadosConta.Numero, MsgBoxStyle.Information)
+        EMensagem.Msg("Conta bancária cadastrada com sucesso, número: " & _dadosConta.Numero, EMensagemBase.tipo_mensagem.INFORMACAO)
 
         LblNumeroConta.Enabled = True
-            CmdSacar.Enabled = True
-            CmdDepositar.Enabled = True
+        CmdSacar.Enabled = True
+        CmdDepositar.Enabled = True
 
         'Else
 
@@ -71,6 +76,7 @@
     Private Sub CmdSacar_Click(sender As Object, e As EventArgs) Handles CmdSacar.Click
 
         Dim frmSaque As New FrmSaque(_dadosConta)
+        Dim modal As New EModal(frmSaque)
 
         frmSaque.ShowDialog()
 
@@ -87,12 +93,14 @@
         'End If
 
         Dim frmDeposito As New FrmDeposito(_dadosConta)
+        Dim modal As New EModal(frmDeposito)
         '_frm.Show()     'form normal - permite multi telas
         '_frm.ShowDialog()   'form modal
         'Dim objModal As New EModal(_frm)
         'objModal.ShowModal()
 
-        frmDeposito.ShowDialog()
+        'frmDeposito.ShowDialog()
+        modal.ShowModal()
 
         CarregarTransacoes()
 
@@ -219,6 +227,8 @@
 
             LblCpf.Text = "Digite o CPF:"
             TxtCpf.MaxLength = 11
+            TxtCpf.Text = String.Empty
+            TxtCpf.Focus()
             'ChkCpfCnpj.Text = "Pessoa jurídica"
 
         End If
@@ -231,6 +241,8 @@
 
             LblCpf.Text = "Digite o CNPJ:"
             TxtCpf.MaxLength = 14
+            TxtCpf.Text = String.Empty
+            TxtCpf.Focus()
             'ChkCpfCnpj.Text = "Pessoa física"
 
         End If

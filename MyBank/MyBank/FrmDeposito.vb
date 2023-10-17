@@ -18,8 +18,10 @@
         If Not IsNumeric(TxtVlrDeposito.Text) Then
 
             'Exibir mensagem para preencher o campo nome
-            MsgBox("É necessário informar um valor!", MsgBoxStyle.Exclamation, "Campo valor de depósito")
+            'MsgBox("É necessário informar um valor!", MsgBoxStyle.Exclamation, "Campo valor de depósito")
             Return False
+            EMensagem.Msg("É necessário informar um valor!", EMensagem.tipo_mensagem.AVISO)
+            TxtVlrDeposito.Focus()
 
         End If
 
@@ -50,12 +52,14 @@
             ' Atualizar o saldo
             LblVlrSaldo.Text = _dadosConta.Saldo.ToString("0.00")
 
-            ' Limpar o campo
-            'TxtVlrDeposito.Clear()
+        ' Limpar o campo
+        'TxtVlrDeposito.Clear()
+        TxtVlrDeposito.Text = String.Empty
 
-            FrmContaBancaria.CarregarTransacoes()
+        FrmContaBancaria.CarregarTransacoes()
 
-            MsgBox("Depósito realizado com sucesso!", MsgBoxStyle.Information)
+        'MsgBox("Depósito realizado com sucesso!", MsgBoxStyle.Information)
+        EMensagem.Msg("Depósito realizado com sucesso!", EMensagem.tipo_mensagem.INFORMACAO)
 
         Me.Close()
 

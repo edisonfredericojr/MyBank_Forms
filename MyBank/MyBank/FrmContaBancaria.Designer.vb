@@ -166,7 +166,7 @@ Partial Class FrmContaBancaria
         Me.TxtNome.SelecaoNoClique = False
         Me.TxtNome.SelecaoNoCliqueApenasValorZerado = False
         Me.TxtNome.Size = New System.Drawing.Size(187, 21)
-        Me.TxtNome.TabIndex = 1
+        Me.TxtNome.TabIndex = 0
         Me.TxtNome.TecladoVirtual = False
         Me.TxtNome.TextoDica = Nothing
         Me.TxtNome.TipoTecladoVirtual = EcleticaBox.EBox.TTeclado.Numerico
@@ -210,7 +210,7 @@ Partial Class FrmContaBancaria
         Me.OptCpf.Location = New System.Drawing.Point(20, 20)
         Me.OptCpf.Name = "OptCpf"
         Me.OptCpf.Size = New System.Drawing.Size(47, 20)
-        Me.OptCpf.TabIndex = 1
+        Me.OptCpf.TabIndex = 0
         Me.OptCpf.TabStop = True
         Me.OptCpf.Text = "CPF"
         Me.OptCpf.UseVisualStyleBackColor = True

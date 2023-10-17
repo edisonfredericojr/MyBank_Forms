@@ -16,7 +16,8 @@
 
         If Not IsNumeric(TxtVlrSaque.Text) Then
 
-            MsgBox("É necessário informar um valor!", MsgBoxStyle.Exclamation, "Campo valor de saque")
+            'MsgBox("É necessário informar um valor!", MsgBoxStyle.Exclamation, "Campo valor de saque")
+            EMensagem.Msg("É necessário informar um valor!", EMensagemBase.tipo_mensagem.AVISO)
             TxtVlrSaque.Focus()
             Return False
 
@@ -50,7 +51,8 @@
 
         If valorSaque > _dadosConta.Saldo Then
 
-            MsgBox("Saldo em conta insuficiente!", MsgBoxStyle.Exclamation, "Saldo Insuficiente")
+            'MsgBox("Saldo em conta insuficiente!", MsgBoxStyle.Exclamation, "Saldo Insuficiente")
+            EMensagem.Msg("Saldo em conta insuficiente!", EMensagem.tipo_mensagem.AVISO)
 
         Else
 
@@ -62,10 +64,12 @@
 
             ' Limpar o campo
             'TxtVlrSaque.Clear()
+            TxtVlrSaque.Text = String.Empty
 
             FrmContaBancaria.CarregarTransacoes()
 
-            MsgBox("Saque realizado com sucesso!", MsgBoxStyle.Information)
+            'MsgBox("Saque realizado com sucesso!", MsgBoxStyle.Information)
+            EMensagem.Msg("Saque realizado com sucesso!", EMensagem.tipo_mensagem.INFORMACAO)
 
             Me.Close()
 
