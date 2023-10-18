@@ -161,7 +161,7 @@ Partial Class FrmSaque
         Me.MenuBotoes.ItensCentralizados = True
         Me.MenuBotoes.Location = New System.Drawing.Point(0, 211)
         Me.MenuBotoes.Name = "MenuBotoes"
-        Me.MenuBotoes.Padding = New System.Windows.Forms.Padding(126, 0, 1, 0)
+        Me.MenuBotoes.Padding = New System.Windows.Forms.Padding(141, 0, 1, 0)
         Me.MenuBotoes.Size = New System.Drawing.Size(416, 60)
         Me.MenuBotoes.Stretch = True
         Me.MenuBotoes.TabIndex = 11
@@ -176,7 +176,7 @@ Partial Class FrmSaque
         Me.ClientSize = New System.Drawing.Size(420, 271)
         Me.Controls.Add(Me.GroupBox1)
         Me.Controls.Add(Me.MenuBotoes)
-        Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog
+        Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None
         Me.MaximizeBox = False
         Me.Name = "FrmSaque"
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent

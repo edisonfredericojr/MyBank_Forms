@@ -15,13 +15,13 @@
 
     Public Function Consiste()
 
-        If Not IsNumeric(TxtVlrDeposito.Text) Then
+        If Not IsNumeric(TxtVlrDeposito.Text) OrElse TxtVlrDeposito.Text = 0 Then
 
             'Exibir mensagem para preencher o campo nome
             'MsgBox("É necessário informar um valor!", MsgBoxStyle.Exclamation, "Campo valor de depósito")
-            Return False
-            EMensagem.Msg("É necessário informar um valor!", EMensagem.tipo_mensagem.AVISO)
+            EMensagem.Msg("É necessário informar um valor válido!", EMensagem.tipo_mensagem.AVISO)
             TxtVlrDeposito.Focus()
+            Return False
 
         End If
 

@@ -53,19 +53,25 @@ Partial Class FrmContaBancaria
         '
         'GrpNome
         '
+        Me.GrpNome.Anchor = CType((((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
+            Or System.Windows.Forms.AnchorStyles.Left) _
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.GrpNome.Controls.Add(Me.LstExtrato)
         Me.GrpNome.Controls.Add(Me.GroupBox1)
         Me.GrpNome.Font = New System.Drawing.Font("Arial", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.GrpNome.ForeColor = System.Drawing.Color.SlateGray
         Me.GrpNome.Location = New System.Drawing.Point(12, 12)
         Me.GrpNome.Name = "GrpNome"
-        Me.GrpNome.Size = New System.Drawing.Size(728, 584)
+        Me.GrpNome.Size = New System.Drawing.Size(983, 544)
         Me.GrpNome.TabIndex = 8
         Me.GrpNome.TabStop = False
         Me.GrpNome.Text = "Conta bancária"
         '
         'LstExtrato
         '
+        Me.LstExtrato.Anchor = CType((((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
+            Or System.Windows.Forms.AnchorStyles.Left) _
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.LstExtrato.BackColor = System.Drawing.Color.White
         Me.LstExtrato.Columns.AddRange(New System.Windows.Forms.ColumnHeader() {Me.Data, Me.Valor, Me.TipoTransacao, Me.Saldo})
         Me.LstExtrato.EspacamentoLinha = CType(0, Byte)
@@ -79,40 +85,44 @@ Partial Class FrmContaBancaria
         Me.LstExtrato.NomeAmigavel = Nothing
         Me.LstExtrato.Obrigatorio = False
         Me.LstExtrato.OwnerDraw = True
-        Me.LstExtrato.Size = New System.Drawing.Size(698, 356)
+        Me.LstExtrato.Size = New System.Drawing.Size(953, 316)
         Me.LstExtrato.TabIndex = 0
         Me.LstExtrato.UseCompatibleStateImageBehavior = False
+        Me.LstExtrato.View = System.Windows.Forms.View.Details
         Me.LstExtrato.Zebrada = True
         '
         'Data
         '
-        Me.Data.Tag = 24.92R
+        Me.Data.Tag = 16.16R
         Me.Data.Text = "Data"
-        Me.Data.Width = 150
+        Me.Data.Width = 154
         '
         'Valor
         '
-        Me.Valor.Tag = 24.92R
+        Me.Valor.Tag = 16.05R
         Me.Valor.Text = "Valor"
         Me.Valor.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
-        Me.Valor.Width = 150
+        Me.Valor.Width = 153
         '
         'TipoTransacao
         '
-        Me.TipoTransacao.Tag = 24.92R
+        Me.TipoTransacao.Tag = 51.52R
         Me.TipoTransacao.Text = "TipoTransacao"
         Me.TipoTransacao.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
-        Me.TipoTransacao.Width = 150
+        Me.TipoTransacao.Width = 491
         '
         'Saldo
         '
-        Me.Saldo.Tag = 9.97R
+        Me.Saldo.Tag = 15.74R
         Me.Saldo.Text = "Saldo"
         Me.Saldo.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         Me.Saldo.Width = 150
         '
         'GroupBox1
         '
+        Me.GroupBox1.Anchor = CType((((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
+            Or System.Windows.Forms.AnchorStyles.Left) _
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.GroupBox1.Controls.Add(Me.LblNumeroConta)
         Me.GroupBox1.Controls.Add(Me.TxtNome)
         Me.GroupBox1.Controls.Add(Me.GrpTipoBandeira)
@@ -124,7 +134,7 @@ Partial Class FrmContaBancaria
         Me.GroupBox1.ForeColor = System.Drawing.Color.SlateGray
         Me.GroupBox1.Location = New System.Drawing.Point(14, 36)
         Me.GroupBox1.Name = "GroupBox1"
-        Me.GroupBox1.Size = New System.Drawing.Size(698, 161)
+        Me.GroupBox1.Size = New System.Drawing.Size(953, 121)
         Me.GroupBox1.TabIndex = 9
         Me.GroupBox1.TabStop = False
         Me.GroupBox1.Text = "Dados cadastrais"
@@ -195,7 +205,7 @@ Partial Class FrmContaBancaria
         Me.OptCnpj.Location = New System.Drawing.Point(115, 20)
         Me.OptCnpj.Name = "OptCnpj"
         Me.OptCnpj.Size = New System.Drawing.Size(56, 20)
-        Me.OptCnpj.TabIndex = 1
+        Me.OptCnpj.TabIndex = 2
         Me.OptCnpj.Text = "CNPJ"
         Me.OptCnpj.UseVisualStyleBackColor = True
         '
@@ -210,7 +220,7 @@ Partial Class FrmContaBancaria
         Me.OptCpf.Location = New System.Drawing.Point(20, 20)
         Me.OptCpf.Name = "OptCpf"
         Me.OptCpf.Size = New System.Drawing.Size(47, 20)
-        Me.OptCpf.TabIndex = 0
+        Me.OptCpf.TabIndex = 1
         Me.OptCpf.TabStop = True
         Me.OptCpf.Text = "CPF"
         Me.OptCpf.UseVisualStyleBackColor = True
@@ -249,7 +259,7 @@ Partial Class FrmContaBancaria
         Me.TxtCpf.SelecaoNoClique = False
         Me.TxtCpf.SelecaoNoCliqueApenasValorZerado = False
         Me.TxtCpf.Size = New System.Drawing.Size(187, 21)
-        Me.TxtCpf.TabIndex = 1
+        Me.TxtCpf.TabIndex = 3
         Me.TxtCpf.TecladoVirtual = False
         Me.TxtCpf.TextoDica = Nothing
         Me.TxtCpf.TipoTecladoVirtual = EcleticaBox.EBox.TTeclado.Numerico
@@ -357,12 +367,12 @@ Partial Class FrmContaBancaria
         Me.MenuBotoes.GripStyle = System.Windows.Forms.ToolStripGripStyle.Hidden
         Me.MenuBotoes.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.CmdCadastrarConta, Me.CmdDepositar, Me.CmdSacar, Me.CmdSair})
         Me.MenuBotoes.ItensCentralizados = True
-        Me.MenuBotoes.Location = New System.Drawing.Point(0, 594)
+        Me.MenuBotoes.Location = New System.Drawing.Point(0, 550)
         Me.MenuBotoes.Name = "MenuBotoes"
-        Me.MenuBotoes.Padding = New System.Windows.Forms.Padding(229, 0, 1, 0)
-        Me.MenuBotoes.Size = New System.Drawing.Size(753, 60)
+        Me.MenuBotoes.Padding = New System.Windows.Forms.Padding(356, 0, 1, 0)
+        Me.MenuBotoes.Size = New System.Drawing.Size(1004, 60)
         Me.MenuBotoes.Stretch = True
-        Me.MenuBotoes.TabIndex = 0
+        Me.MenuBotoes.TabIndex = 4
         Me.MenuBotoes.TabStop = True
         Me.MenuBotoes.Text = "EMenustrip1"
         '
@@ -371,11 +381,12 @@ Partial Class FrmContaBancaria
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None
         Me.AutoSize = True
         Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(242, Byte), Integer), CType(CType(242, Byte), Integer), CType(CType(237, Byte), Integer))
-        Me.ClientSize = New System.Drawing.Size(753, 654)
+        Me.ClientSize = New System.Drawing.Size(1004, 610)
         Me.ControlBox = False
         Me.Controls.Add(Me.MenuBotoes)
         Me.Controls.Add(Me.GrpNome)
         Me.Font = New System.Drawing.Font("Arial", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle
         Me.KeyPreview = True
         Me.MinimizeBox = False
         Me.Name = "FrmContaBancaria"

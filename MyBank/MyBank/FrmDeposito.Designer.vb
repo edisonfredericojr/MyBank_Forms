@@ -45,7 +45,7 @@ Partial Class FrmDeposito
         Me.MenuBotoes.ItensCentralizados = True
         Me.MenuBotoes.Location = New System.Drawing.Point(0, 211)
         Me.MenuBotoes.Name = "MenuBotoes"
-        Me.MenuBotoes.Padding = New System.Windows.Forms.Padding(122, 0, 1, 0)
+        Me.MenuBotoes.Padding = New System.Windows.Forms.Padding(138, 0, 1, 0)
         Me.MenuBotoes.Size = New System.Drawing.Size(420, 60)
         Me.MenuBotoes.Stretch = True
         Me.MenuBotoes.TabIndex = 9
@@ -178,7 +178,7 @@ Partial Class FrmDeposito
         Me.Controls.Add(Me.GroupBox1)
         Me.Controls.Add(Me.MenuBotoes)
         Me.Font = New System.Drawing.Font("Arial", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog
+        Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None
         Me.MaximizeBox = False
         Me.Name = "FrmDeposito"
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent

@@ -29,6 +29,22 @@
 
         End If
 
+        If OptCpf.Checked AndAlso TxtCpf.Text.Length < 11 Then
+
+            EMensagem.Msg("Informe um número de CPF válido com 11 digítos!.", EMensagemBase.tipo_mensagem.AVISO, "Campo cpf")
+            TxtCpf.Focus()
+            Return False
+
+        End If
+
+        If OptCnpj.Checked AndAlso TxtCpf.Text.Length < 14 Then
+
+            EMensagem.Msg("Informe um número de CNPJ válido com 14 digítos!.", EMensagemBase.tipo_mensagem.AVISO)
+            TxtCpf.Focus()
+            Return False
+
+        End If
+
         If _dadosConta IsNot Nothing Then
 
             EMensagem.Msg("Conta já cadastrada. Número da conta: " & _dadosConta.Numero, EMensagemBase.tipo_mensagem.AVISO)
@@ -78,7 +94,7 @@
         Dim frmSaque As New FrmSaque(_dadosConta)
         Dim modal As New EModal(frmSaque)
 
-        frmSaque.ShowDialog()
+        modal.ShowModal()
 
         CarregarTransacoes()
 
@@ -146,7 +162,9 @@
 
     Public Sub FrmContaBancaria_Load(sender As Object, e As EventArgs) Handles MyBase.Load
 
-        ValidacoesSistema.RemoverBotaoFechar(Me)
+        TxtCpf.MaxLength = 11
+
+        'ValidacoesSistema.RemoverBotaoFechar(Me)
 
     End Sub
 
@@ -247,6 +265,13 @@
 
         End If
 
+    End Sub
+
+    Private Sub FrmContaBancaria_KeyPress(sender As Object, e As KeyPressEventArgs) Handles MyBase.KeyPress
+        If e.KeyChar = Convert.ToChar(13) Then
+            e.Handled = True
+            System.Windows.Forms.SendKeys.Send("{TAB}")
+        End If
     End Sub
 
 End Class
