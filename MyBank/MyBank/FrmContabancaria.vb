@@ -161,11 +161,7 @@
     End Sub
 
     Public Sub FrmContaBancaria_Load(sender As Object, e As EventArgs) Handles MyBase.Load
-
-        TxtCpf.MaxLength = 11
-
         'ValidacoesSistema.RemoverBotaoFechar(Me)
-
     End Sub
 
     Public Sub CarregarTransacoes()
@@ -243,7 +239,12 @@
 
         If OptCpf.Checked = True Then
 
-            LblCpf.Text = "Digite o CPF:"
+            LblCpf.Visible = True
+            LblNome.Visible = True
+
+            LblCNPJ.Visible = False
+            LblRazaoSocial.Visible = False
+
             TxtCpf.MaxLength = 11
             TxtCpf.Text = String.Empty
             TxtCpf.Focus()
@@ -257,7 +258,12 @@
 
         If OptCnpj.Checked = True Then
 
-            LblCpf.Text = "Digite o CNPJ:"
+            LblCNPJ.Visible = True
+            LblRazaoSocial.Visible = True
+
+            LblCpf.Visible = False
+            LblNome.Visible = False
+
             TxtCpf.MaxLength = 14
             TxtCpf.Text = String.Empty
             TxtCpf.Focus()

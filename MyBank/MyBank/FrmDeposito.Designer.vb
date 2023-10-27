@@ -48,7 +48,7 @@ Partial Class FrmDeposito
         Me.MenuBotoes.Padding = New System.Windows.Forms.Padding(138, 0, 1, 0)
         Me.MenuBotoes.Size = New System.Drawing.Size(420, 60)
         Me.MenuBotoes.Stretch = True
-        Me.MenuBotoes.TabIndex = 9
+        Me.MenuBotoes.TabIndex = 1
         Me.MenuBotoes.TabStop = True
         Me.MenuBotoes.Text = "EMenustrip1"
         '
@@ -119,7 +119,7 @@ Partial Class FrmDeposito
         Me.TxtVlrDeposito.SelecaoNoClique = False
         Me.TxtVlrDeposito.SelecaoNoCliqueApenasValorZerado = False
         Me.TxtVlrDeposito.Size = New System.Drawing.Size(162, 21)
-        Me.TxtVlrDeposito.TabIndex = 6
+        Me.TxtVlrDeposito.TabIndex = 0
         Me.TxtVlrDeposito.TecladoVirtual = False
         Me.TxtVlrDeposito.TextoDica = Nothing
         Me.TxtVlrDeposito.TipoTecladoVirtual = EcleticaBox.EBox.TTeclado.Numerico
@@ -136,7 +136,7 @@ Partial Class FrmDeposito
         Me.GroupBox1.Location = New System.Drawing.Point(12, 12)
         Me.GroupBox1.Name = "GroupBox1"
         Me.GroupBox1.Size = New System.Drawing.Size(396, 201)
-        Me.GroupBox1.TabIndex = 10
+        Me.GroupBox1.TabIndex = 0
         Me.GroupBox1.TabStop = False
         Me.GroupBox1.Text = "Transação de depósito"
         '
@@ -151,7 +151,7 @@ Partial Class FrmDeposito
         Me.LblVlrSaldo.NomeAmigavel = Nothing
         Me.LblVlrSaldo.Obrigatorio = False
         Me.LblVlrSaldo.Size = New System.Drawing.Size(162, 23)
-        Me.LblVlrSaldo.TabIndex = 12
+        Me.LblVlrSaldo.TabIndex = 1
         Me.LblVlrSaldo.Text = "0,00"
         Me.LblVlrSaldo.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
         '

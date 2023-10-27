@@ -45,7 +45,7 @@ Partial Class FrmSaque
         Me.GroupBox1.Location = New System.Drawing.Point(12, 12)
         Me.GroupBox1.Name = "GroupBox1"
         Me.GroupBox1.Size = New System.Drawing.Size(396, 201)
-        Me.GroupBox1.TabIndex = 12
+        Me.GroupBox1.TabIndex = 0
         Me.GroupBox1.TabStop = False
         Me.GroupBox1.Text = "Transação de saque"
         '
@@ -85,7 +85,7 @@ Partial Class FrmSaque
         Me.TxtVlrSaque.SelecaoNoClique = False
         Me.TxtVlrSaque.SelecaoNoCliqueApenasValorZerado = False
         Me.TxtVlrSaque.Size = New System.Drawing.Size(162, 21)
-        Me.TxtVlrSaque.TabIndex = 6
+        Me.TxtVlrSaque.TabIndex = 0
         Me.TxtVlrSaque.TecladoVirtual = False
         Me.TxtVlrSaque.TextoDica = Nothing
         Me.TxtVlrSaque.TipoTecladoVirtual = EcleticaBox.EBox.TTeclado.Numerico
@@ -164,7 +164,7 @@ Partial Class FrmSaque
         Me.MenuBotoes.Padding = New System.Windows.Forms.Padding(141, 0, 1, 0)
         Me.MenuBotoes.Size = New System.Drawing.Size(416, 60)
         Me.MenuBotoes.Stretch = True
-        Me.MenuBotoes.TabIndex = 11
+        Me.MenuBotoes.TabIndex = 1
         Me.MenuBotoes.TabStop = True
         Me.MenuBotoes.Text = "EMenustrip1"
         '
