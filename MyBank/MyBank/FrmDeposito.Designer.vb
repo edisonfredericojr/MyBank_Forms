@@ -135,7 +135,7 @@ Partial Class FrmDeposito
         Me.GroupBox1.ForeColor = System.Drawing.Color.SlateGray
         Me.GroupBox1.Location = New System.Drawing.Point(12, 12)
         Me.GroupBox1.Name = "GroupBox1"
-        Me.GroupBox1.Size = New System.Drawing.Size(396, 201)
+        Me.GroupBox1.Size = New System.Drawing.Size(396, 185)
         Me.GroupBox1.TabIndex = 0
         Me.GroupBox1.TabStop = False
         Me.GroupBox1.Text = "Transação de depósito"
