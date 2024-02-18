@@ -26,9 +26,11 @@ Partial Class FrmContaBancaria
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FrmContaBancaria))
         Me.GrpNome = New System.Windows.Forms.GroupBox()
         Me.GroupBox3 = New System.Windows.Forms.GroupBox()
-        Me.ECombo2 = New EcleticaBox.ECombo()
+        Me.TxtAgencia = New EcleticaBox.EBox()
+        Me.ELabel14 = New EcleticaBox.ELabel()
+        Me.CmbTipoCliente = New EcleticaBox.ECombo()
         Me.ELabel13 = New EcleticaBox.ELabel()
-        Me.ECombo1 = New EcleticaBox.ECombo()
+        Me.CmbTipoConta = New EcleticaBox.ECombo()
         Me.LblNumeroConta = New EcleticaBox.ELabel()
         Me.ELabel1 = New EcleticaBox.ELabel()
         Me.ELabel19 = New EcleticaBox.ELabel()
@@ -50,18 +52,18 @@ Partial Class FrmContaBancaria
         Me.ELabel5 = New EcleticaBox.ELabel()
         Me.LblLogradouro = New EcleticaBox.ELabel()
         Me.GroupBox1 = New System.Windows.Forms.GroupBox()
-        Me.EBox2 = New EcleticaBox.EBox()
+        Me.TxtCelular = New EcleticaBox.EBox()
         Me.ELabel12 = New EcleticaBox.ELabel()
         Me.LblCpf = New EcleticaBox.ELabel()
         Me.LblCNPJ = New EcleticaBox.ELabel()
         Me.OptCnpj = New EcleticaBox.ERadioButton(Me.components)
-        Me.EBox1 = New EcleticaBox.EBox()
+        Me.TxtTelefone = New EcleticaBox.EBox()
         Me.OptCpf = New EcleticaBox.ERadioButton(Me.components)
         Me.ELabel11 = New EcleticaBox.ELabel()
         Me.TxtEmail = New EcleticaBox.EBox()
         Me.ELabel3 = New EcleticaBox.ELabel()
         Me.GrpTipoBandeira = New System.Windows.Forms.GroupBox()
-        Me.PictureBox1 = New System.Windows.Forms.PictureBox()
+        Me.PicFoto = New System.Windows.Forms.PictureBox()
         Me.TxtNome = New EcleticaBox.EBox()
         Me.TxtCpf = New EcleticaBox.EBox()
         Me.LblNome = New EcleticaBox.ELabel()
@@ -85,7 +87,7 @@ Partial Class FrmContaBancaria
         Me.GroupBox2.SuspendLayout()
         Me.GroupBox1.SuspendLayout()
         Me.GrpTipoBandeira.SuspendLayout()
-        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.PicFoto, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.MenuBotoes.SuspendLayout()
         Me.GroupBox4.SuspendLayout()
         Me.SuspendLayout()
@@ -111,12 +113,11 @@ Partial Class FrmContaBancaria
         '
         'GroupBox3
         '
-        Me.GroupBox3.Anchor = CType((((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
-            Or System.Windows.Forms.AnchorStyles.Left) _
-            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.GroupBox3.Controls.Add(Me.ECombo2)
+        Me.GroupBox3.Controls.Add(Me.TxtAgencia)
+        Me.GroupBox3.Controls.Add(Me.ELabel14)
+        Me.GroupBox3.Controls.Add(Me.CmbTipoCliente)
         Me.GroupBox3.Controls.Add(Me.ELabel13)
-        Me.GroupBox3.Controls.Add(Me.ECombo1)
+        Me.GroupBox3.Controls.Add(Me.CmbTipoConta)
         Me.GroupBox3.Controls.Add(Me.LblNumeroConta)
         Me.GroupBox3.Controls.Add(Me.ELabel1)
         Me.GroupBox3.Controls.Add(Me.ELabel19)
@@ -130,27 +131,69 @@ Partial Class FrmContaBancaria
         Me.GroupBox3.TabStop = False
         Me.GroupBox3.Text = "Dados bancários"
         '
-        'ECombo2
+        'TxtAgencia
         '
-        Me.ECombo2.BackColor = System.Drawing.Color.White
-        Me.ECombo2.CaractereInput = EcleticaBox.ECombo.TDados.Caracteres
-        Me.ECombo2.Coluna = Nothing
-        Me.ECombo2.DisplayMember = "Value"
-        Me.ECombo2.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed
-        Me.ECombo2.ExibirBotaoRefresh = False
-        Me.ECombo2.Font = New System.Drawing.Font("Arial", 9.0!)
-        Me.ECombo2.ForeColor = System.Drawing.Color.Black
-        Me.ECombo2.FormattingEnabled = True
-        Me.ECombo2.ItemHeight = 15
-        Me.ECombo2.Items.AddRange(New Object() {"BRONZE", "PRATA", "GOLD", "DIAMANTE"})
-        Me.ECombo2.Location = New System.Drawing.Point(636, 34)
-        Me.ECombo2.MaxLength = 50
-        Me.ECombo2.Name = "ECombo2"
-        Me.ECombo2.NomeAmigavel = Nothing
-        Me.ECombo2.Obrigatorio = False
-        Me.ECombo2.Size = New System.Drawing.Size(167, 21)
-        Me.ECombo2.TabIndex = 18
-        Me.ECombo2.ValueMember = "Key"
+        Me.TxtAgencia.BackColor = System.Drawing.SystemColors.Window
+        Me.TxtAgencia.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.TxtAgencia.CaractereInput = EcleticaBox.EBox.TDados.Caracteres
+        Me.TxtAgencia.CaracteresPermitidos = Nothing
+        Me.TxtAgencia.CasasDecimais = CType(2, Byte)
+        Me.TxtAgencia.Coluna = Nothing
+        Me.TxtAgencia.Font = New System.Drawing.Font("Arial", 9.0!)
+        Me.TxtAgencia.ForeColor = System.Drawing.Color.Black
+        Me.TxtAgencia.FormatacaoObrigatoria = True
+        Me.TxtAgencia.Location = New System.Drawing.Point(636, 75)
+        Me.TxtAgencia.MaxLength = 4
+        Me.TxtAgencia.Name = "TxtAgencia"
+        Me.TxtAgencia.NomeAmigavel = Nothing
+        Me.TxtAgencia.Obrigatorio = False
+        Me.TxtAgencia.PermitirCopiarColar = False
+        Me.TxtAgencia.PermitirZerosEsquerda = True
+        Me.TxtAgencia.SelecaoNoClique = False
+        Me.TxtAgencia.SelecaoNoCliqueApenasValorZerado = False
+        Me.TxtAgencia.Size = New System.Drawing.Size(167, 21)
+        Me.TxtAgencia.TabIndex = 18
+        Me.TxtAgencia.TecladoVirtual = False
+        Me.TxtAgencia.TextoDica = Nothing
+        Me.TxtAgencia.TipoTecladoVirtual = EcleticaBox.EBox.TTeclado.Numerico
+        Me.TxtAgencia.TransformaMaiusculos = False
+        '
+        'ELabel14
+        '
+        Me.ELabel14.AutoSize = True
+        Me.ELabel14.BackColor = System.Drawing.Color.Transparent
+        Me.ELabel14.Font = New System.Drawing.Font("Arial", 9.0!)
+        Me.ELabel14.ForeColor = System.Drawing.Color.Black
+        Me.ELabel14.Location = New System.Drawing.Point(575, 77)
+        Me.ELabel14.Name = "ELabel14"
+        Me.ELabel14.NomeAmigavel = Nothing
+        Me.ELabel14.Obrigatorio = False
+        Me.ELabel14.Size = New System.Drawing.Size(51, 15)
+        Me.ELabel14.TabIndex = 19
+        Me.ELabel14.Text = "Agência"
+        Me.ELabel14.TextAlign = System.Drawing.ContentAlignment.MiddleRight
+        '
+        'CmbTipoCliente
+        '
+        Me.CmbTipoCliente.BackColor = System.Drawing.Color.White
+        Me.CmbTipoCliente.CaractereInput = EcleticaBox.ECombo.TDados.Caracteres
+        Me.CmbTipoCliente.Coluna = Nothing
+        Me.CmbTipoCliente.DisplayMember = "Value"
+        Me.CmbTipoCliente.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed
+        Me.CmbTipoCliente.ExibirBotaoRefresh = False
+        Me.CmbTipoCliente.Font = New System.Drawing.Font("Arial", 9.0!)
+        Me.CmbTipoCliente.ForeColor = System.Drawing.Color.Black
+        Me.CmbTipoCliente.FormattingEnabled = True
+        Me.CmbTipoCliente.ItemHeight = 15
+        Me.CmbTipoCliente.Items.AddRange(New Object() {"BRONZE", "PRATA", "OURO", "DIAMANTE"})
+        Me.CmbTipoCliente.Location = New System.Drawing.Point(636, 34)
+        Me.CmbTipoCliente.MaxLength = 50
+        Me.CmbTipoCliente.Name = "CmbTipoCliente"
+        Me.CmbTipoCliente.NomeAmigavel = Nothing
+        Me.CmbTipoCliente.Obrigatorio = False
+        Me.CmbTipoCliente.Size = New System.Drawing.Size(167, 21)
+        Me.CmbTipoCliente.TabIndex = 1
+        Me.CmbTipoCliente.ValueMember = "Key"
         '
         'ELabel13
         '
@@ -167,27 +210,27 @@ Partial Class FrmContaBancaria
         Me.ELabel13.Text = "Tipo de cliente"
         Me.ELabel13.TextAlign = System.Drawing.ContentAlignment.MiddleRight
         '
-        'ECombo1
+        'CmbTipoConta
         '
-        Me.ECombo1.BackColor = System.Drawing.Color.White
-        Me.ECombo1.CaractereInput = EcleticaBox.ECombo.TDados.Caracteres
-        Me.ECombo1.Coluna = Nothing
-        Me.ECombo1.DisplayMember = "Value"
-        Me.ECombo1.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed
-        Me.ECombo1.ExibirBotaoRefresh = False
-        Me.ECombo1.Font = New System.Drawing.Font("Arial", 9.0!)
-        Me.ECombo1.ForeColor = System.Drawing.Color.Black
-        Me.ECombo1.FormattingEnabled = True
-        Me.ECombo1.ItemHeight = 15
-        Me.ECombo1.Items.AddRange(New Object() {"CORRENTE", "POUPANÇA"})
-        Me.ECombo1.Location = New System.Drawing.Point(141, 34)
-        Me.ECombo1.MaxLength = 50
-        Me.ECombo1.Name = "ECombo1"
-        Me.ECombo1.NomeAmigavel = Nothing
-        Me.ECombo1.Obrigatorio = False
-        Me.ECombo1.Size = New System.Drawing.Size(167, 21)
-        Me.ECombo1.TabIndex = 16
-        Me.ECombo1.ValueMember = "Key"
+        Me.CmbTipoConta.BackColor = System.Drawing.Color.White
+        Me.CmbTipoConta.CaractereInput = EcleticaBox.ECombo.TDados.Caracteres
+        Me.CmbTipoConta.Coluna = Nothing
+        Me.CmbTipoConta.DisplayMember = "Value"
+        Me.CmbTipoConta.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed
+        Me.CmbTipoConta.ExibirBotaoRefresh = False
+        Me.CmbTipoConta.Font = New System.Drawing.Font("Arial", 9.0!)
+        Me.CmbTipoConta.ForeColor = System.Drawing.Color.Black
+        Me.CmbTipoConta.FormattingEnabled = True
+        Me.CmbTipoConta.ItemHeight = 15
+        Me.CmbTipoConta.Items.AddRange(New Object() {"CORRENTE", "POUPANÇA"})
+        Me.CmbTipoConta.Location = New System.Drawing.Point(141, 34)
+        Me.CmbTipoConta.MaxLength = 50
+        Me.CmbTipoConta.Name = "CmbTipoConta"
+        Me.CmbTipoConta.NomeAmigavel = Nothing
+        Me.CmbTipoConta.Obrigatorio = False
+        Me.CmbTipoConta.Size = New System.Drawing.Size(167, 21)
+        Me.CmbTipoConta.TabIndex = 0
+        Me.CmbTipoConta.ValueMember = "Key"
         '
         'LblNumeroConta
         '
@@ -236,9 +279,6 @@ Partial Class FrmContaBancaria
         '
         'GroupBox2
         '
-        Me.GroupBox2.Anchor = CType((((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
-            Or System.Windows.Forms.AnchorStyles.Left) _
-            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.GroupBox2.Controls.Add(Me.CmbEstado)
         Me.GroupBox2.Controls.Add(Me.ELabel10)
         Me.GroupBox2.Controls.Add(Me.TxtCidade)
@@ -277,8 +317,9 @@ Partial Class FrmContaBancaria
         Me.CmbEstado.ForeColor = System.Drawing.Color.Black
         Me.CmbEstado.FormattingEnabled = True
         Me.CmbEstado.ItemHeight = 15
+        Me.CmbEstado.Items.AddRange(New Object() {"AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO", "MT", "MA", "MS", "MG", "PA", "PB", "PR", "PE", "PI", "RJ", "RN", "RS", "RO", "RR", "SC", "SP", "SE", "TO"})
         Me.CmbEstado.Location = New System.Drawing.Point(636, 162)
-        Me.CmbEstado.MaxLength = 50
+        Me.CmbEstado.MaxLength = 2
         Me.CmbEstado.Name = "CmbEstado"
         Me.CmbEstado.NomeAmigavel = Nothing
         Me.CmbEstado.Obrigatorio = True
@@ -322,7 +363,7 @@ Partial Class FrmContaBancaria
         Me.TxtCidade.SelecaoNoClique = False
         Me.TxtCidade.SelecaoNoCliqueApenasValorZerado = False
         Me.TxtCidade.Size = New System.Drawing.Size(272, 21)
-        Me.TxtCidade.TabIndex = 11
+        Me.TxtCidade.TabIndex = 6
         Me.TxtCidade.TecladoVirtual = False
         Me.TxtCidade.TextoDica = Nothing
         Me.TxtCidade.TipoTecladoVirtual = EcleticaBox.EBox.TTeclado.Numerico
@@ -364,7 +405,7 @@ Partial Class FrmContaBancaria
         Me.TxtBairro.SelecaoNoClique = False
         Me.TxtBairro.SelecaoNoCliqueApenasValorZerado = False
         Me.TxtBairro.Size = New System.Drawing.Size(272, 21)
-        Me.TxtBairro.TabIndex = 9
+        Me.TxtBairro.TabIndex = 5
         Me.TxtBairro.TecladoVirtual = False
         Me.TxtBairro.TextoDica = Nothing
         Me.TxtBairro.TipoTecladoVirtual = EcleticaBox.EBox.TTeclado.Numerico
@@ -406,7 +447,7 @@ Partial Class FrmContaBancaria
         Me.TxtReferencia.SelecaoNoClique = False
         Me.TxtReferencia.SelecaoNoCliqueApenasValorZerado = False
         Me.TxtReferencia.Size = New System.Drawing.Size(401, 21)
-        Me.TxtReferencia.TabIndex = 7
+        Me.TxtReferencia.TabIndex = 4
         Me.TxtReferencia.TecladoVirtual = False
         Me.TxtReferencia.TextoDica = Nothing
         Me.TxtReferencia.TipoTecladoVirtual = EcleticaBox.EBox.TTeclado.Numerico
@@ -448,7 +489,7 @@ Partial Class FrmContaBancaria
         Me.TxtComplemento.SelecaoNoClique = False
         Me.TxtComplemento.SelecaoNoCliqueApenasValorZerado = False
         Me.TxtComplemento.Size = New System.Drawing.Size(207, 21)
-        Me.TxtComplemento.TabIndex = 5
+        Me.TxtComplemento.TabIndex = 3
         Me.TxtComplemento.TecladoVirtual = False
         Me.TxtComplemento.TextoDica = Nothing
         Me.TxtComplemento.TipoTecladoVirtual = EcleticaBox.EBox.TTeclado.Numerico
@@ -490,7 +531,7 @@ Partial Class FrmContaBancaria
         Me.TxtNumero.SelecaoNoClique = False
         Me.TxtNumero.SelecaoNoCliqueApenasValorZerado = False
         Me.TxtNumero.Size = New System.Drawing.Size(77, 21)
-        Me.TxtNumero.TabIndex = 4
+        Me.TxtNumero.TabIndex = 2
         Me.TxtNumero.TecladoVirtual = False
         Me.TxtNumero.TextoDica = Nothing
         Me.TxtNumero.TipoTecladoVirtual = EcleticaBox.EBox.TTeclado.Numerico
@@ -523,7 +564,7 @@ Partial Class FrmContaBancaria
         Me.TxtCep.ForeColor = System.Drawing.Color.Black
         Me.TxtCep.FormatacaoObrigatoria = True
         Me.TxtCep.Location = New System.Drawing.Point(141, 35)
-        Me.TxtCep.MaxLength = 50
+        Me.TxtCep.MaxLength = 8
         Me.TxtCep.Name = "TxtCep"
         Me.TxtCep.NomeAmigavel = Nothing
         Me.TxtCep.Obrigatorio = True
@@ -532,7 +573,7 @@ Partial Class FrmContaBancaria
         Me.TxtCep.SelecaoNoClique = False
         Me.TxtCep.SelecaoNoCliqueApenasValorZerado = False
         Me.TxtCep.Size = New System.Drawing.Size(163, 21)
-        Me.TxtCep.TabIndex = 2
+        Me.TxtCep.TabIndex = 1
         Me.TxtCep.TecladoVirtual = False
         Me.TxtCep.TextoDica = Nothing
         Me.TxtCep.TipoTecladoVirtual = EcleticaBox.EBox.TTeclado.Numerico
@@ -597,15 +638,12 @@ Partial Class FrmContaBancaria
         '
         'GroupBox1
         '
-        Me.GroupBox1.Anchor = CType((((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
-            Or System.Windows.Forms.AnchorStyles.Left) _
-            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.GroupBox1.Controls.Add(Me.EBox2)
+        Me.GroupBox1.Controls.Add(Me.TxtCelular)
         Me.GroupBox1.Controls.Add(Me.ELabel12)
         Me.GroupBox1.Controls.Add(Me.LblCpf)
         Me.GroupBox1.Controls.Add(Me.LblCNPJ)
         Me.GroupBox1.Controls.Add(Me.OptCnpj)
-        Me.GroupBox1.Controls.Add(Me.EBox1)
+        Me.GroupBox1.Controls.Add(Me.TxtTelefone)
         Me.GroupBox1.Controls.Add(Me.OptCpf)
         Me.GroupBox1.Controls.Add(Me.ELabel11)
         Me.GroupBox1.Controls.Add(Me.TxtEmail)
@@ -625,32 +663,32 @@ Partial Class FrmContaBancaria
         Me.GroupBox1.TabStop = False
         Me.GroupBox1.Text = "Dados pessoais"
         '
-        'EBox2
+        'TxtCelular
         '
-        Me.EBox2.BackColor = System.Drawing.SystemColors.Window
-        Me.EBox2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.EBox2.CaractereInput = EcleticaBox.EBox.TDados.Caracteres
-        Me.EBox2.CaracteresPermitidos = Nothing
-        Me.EBox2.CasasDecimais = CType(2, Byte)
-        Me.EBox2.Coluna = Nothing
-        Me.EBox2.Font = New System.Drawing.Font("Arial", 9.0!)
-        Me.EBox2.ForeColor = System.Drawing.Color.Black
-        Me.EBox2.FormatacaoObrigatoria = True
-        Me.EBox2.Location = New System.Drawing.Point(379, 167)
-        Me.EBox2.MaxLength = 50
-        Me.EBox2.Name = "EBox2"
-        Me.EBox2.NomeAmigavel = Nothing
-        Me.EBox2.Obrigatorio = False
-        Me.EBox2.PermitirCopiarColar = False
-        Me.EBox2.PermitirZerosEsquerda = True
-        Me.EBox2.SelecaoNoClique = False
-        Me.EBox2.SelecaoNoCliqueApenasValorZerado = False
-        Me.EBox2.Size = New System.Drawing.Size(163, 21)
-        Me.EBox2.TabIndex = 9
-        Me.EBox2.TecladoVirtual = False
-        Me.EBox2.TextoDica = Nothing
-        Me.EBox2.TipoTecladoVirtual = EcleticaBox.EBox.TTeclado.Numerico
-        Me.EBox2.TransformaMaiusculos = False
+        Me.TxtCelular.BackColor = System.Drawing.SystemColors.Window
+        Me.TxtCelular.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.TxtCelular.CaractereInput = EcleticaBox.EBox.TDados.Caracteres
+        Me.TxtCelular.CaracteresPermitidos = Nothing
+        Me.TxtCelular.CasasDecimais = CType(2, Byte)
+        Me.TxtCelular.Coluna = Nothing
+        Me.TxtCelular.Font = New System.Drawing.Font("Arial", 9.0!)
+        Me.TxtCelular.ForeColor = System.Drawing.Color.Black
+        Me.TxtCelular.FormatacaoObrigatoria = True
+        Me.TxtCelular.Location = New System.Drawing.Point(379, 167)
+        Me.TxtCelular.MaxLength = 11
+        Me.TxtCelular.Name = "TxtCelular"
+        Me.TxtCelular.NomeAmigavel = Nothing
+        Me.TxtCelular.Obrigatorio = True
+        Me.TxtCelular.PermitirCopiarColar = False
+        Me.TxtCelular.PermitirZerosEsquerda = True
+        Me.TxtCelular.SelecaoNoClique = False
+        Me.TxtCelular.SelecaoNoCliqueApenasValorZerado = False
+        Me.TxtCelular.Size = New System.Drawing.Size(163, 21)
+        Me.TxtCelular.TabIndex = 6
+        Me.TxtCelular.TecladoVirtual = False
+        Me.TxtCelular.TextoDica = Nothing
+        Me.TxtCelular.TipoTecladoVirtual = EcleticaBox.EBox.TTeclado.Numerico
+        Me.TxtCelular.TransformaMaiusculos = False
         '
         'ELabel12
         '
@@ -663,7 +701,7 @@ Partial Class FrmContaBancaria
         Me.ELabel12.NomeAmigavel = Nothing
         Me.ELabel12.Obrigatorio = False
         Me.ELabel12.Size = New System.Drawing.Size(47, 15)
-        Me.ELabel12.TabIndex = 10
+        Me.ELabel12.TabIndex = 6
         Me.ELabel12.Text = "Celular"
         Me.ELabel12.TextAlign = System.Drawing.ContentAlignment.MiddleRight
         '
@@ -671,6 +709,7 @@ Partial Class FrmContaBancaria
         '
         Me.LblCpf.AutoSize = True
         Me.LblCpf.BackColor = System.Drawing.Color.Transparent
+        Me.LblCpf.Enabled = False
         Me.LblCpf.Font = New System.Drawing.Font("Arial", 9.0!)
         Me.LblCpf.ForeColor = System.Drawing.Color.Black
         Me.LblCpf.Location = New System.Drawing.Point(332, 37)
@@ -681,11 +720,13 @@ Partial Class FrmContaBancaria
         Me.LblCpf.TabIndex = 4
         Me.LblCpf.Text = "CPF"
         Me.LblCpf.TextAlign = System.Drawing.ContentAlignment.MiddleRight
+        Me.LblCpf.Visible = False
         '
         'LblCNPJ
         '
         Me.LblCNPJ.AutoSize = True
         Me.LblCNPJ.BackColor = System.Drawing.Color.Transparent
+        Me.LblCNPJ.Enabled = False
         Me.LblCNPJ.Font = New System.Drawing.Font("Arial", 9.0!)
         Me.LblCNPJ.ForeColor = System.Drawing.Color.Black
         Me.LblCNPJ.Location = New System.Drawing.Point(324, 37)
@@ -708,36 +749,36 @@ Partial Class FrmContaBancaria
         Me.OptCnpj.Location = New System.Drawing.Point(71, 34)
         Me.OptCnpj.Name = "OptCnpj"
         Me.OptCnpj.Size = New System.Drawing.Size(57, 20)
-        Me.OptCnpj.TabIndex = 2
+        Me.OptCnpj.TabIndex = 1
         Me.OptCnpj.Text = "CNPJ"
         Me.OptCnpj.UseVisualStyleBackColor = True
         '
-        'EBox1
+        'TxtTelefone
         '
-        Me.EBox1.BackColor = System.Drawing.SystemColors.Window
-        Me.EBox1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.EBox1.CaractereInput = EcleticaBox.EBox.TDados.Caracteres
-        Me.EBox1.CaracteresPermitidos = Nothing
-        Me.EBox1.CasasDecimais = CType(2, Byte)
-        Me.EBox1.Coluna = Nothing
-        Me.EBox1.Font = New System.Drawing.Font("Arial", 9.0!)
-        Me.EBox1.ForeColor = System.Drawing.Color.Black
-        Me.EBox1.FormatacaoObrigatoria = True
-        Me.EBox1.Location = New System.Drawing.Point(141, 167)
-        Me.EBox1.MaxLength = 50
-        Me.EBox1.Name = "EBox1"
-        Me.EBox1.NomeAmigavel = Nothing
-        Me.EBox1.Obrigatorio = True
-        Me.EBox1.PermitirCopiarColar = False
-        Me.EBox1.PermitirZerosEsquerda = True
-        Me.EBox1.SelecaoNoClique = False
-        Me.EBox1.SelecaoNoCliqueApenasValorZerado = False
-        Me.EBox1.Size = New System.Drawing.Size(163, 21)
-        Me.EBox1.TabIndex = 7
-        Me.EBox1.TecladoVirtual = False
-        Me.EBox1.TextoDica = Nothing
-        Me.EBox1.TipoTecladoVirtual = EcleticaBox.EBox.TTeclado.Numerico
-        Me.EBox1.TransformaMaiusculos = False
+        Me.TxtTelefone.BackColor = System.Drawing.SystemColors.Window
+        Me.TxtTelefone.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.TxtTelefone.CaractereInput = EcleticaBox.EBox.TDados.Caracteres
+        Me.TxtTelefone.CaracteresPermitidos = Nothing
+        Me.TxtTelefone.CasasDecimais = CType(2, Byte)
+        Me.TxtTelefone.Coluna = Nothing
+        Me.TxtTelefone.Font = New System.Drawing.Font("Arial", 9.0!)
+        Me.TxtTelefone.ForeColor = System.Drawing.Color.Black
+        Me.TxtTelefone.FormatacaoObrigatoria = True
+        Me.TxtTelefone.Location = New System.Drawing.Point(141, 167)
+        Me.TxtTelefone.MaxLength = 10
+        Me.TxtTelefone.Name = "TxtTelefone"
+        Me.TxtTelefone.NomeAmigavel = Nothing
+        Me.TxtTelefone.Obrigatorio = False
+        Me.TxtTelefone.PermitirCopiarColar = False
+        Me.TxtTelefone.PermitirZerosEsquerda = True
+        Me.TxtTelefone.SelecaoNoClique = False
+        Me.TxtTelefone.SelecaoNoCliqueApenasValorZerado = False
+        Me.TxtTelefone.Size = New System.Drawing.Size(163, 21)
+        Me.TxtTelefone.TabIndex = 5
+        Me.TxtTelefone.TecladoVirtual = False
+        Me.TxtTelefone.TextoDica = Nothing
+        Me.TxtTelefone.TipoTecladoVirtual = EcleticaBox.EBox.TTeclado.Numerico
+        Me.TxtTelefone.TransformaMaiusculos = False
         '
         'OptCpf
         '
@@ -750,7 +791,7 @@ Partial Class FrmContaBancaria
         Me.OptCpf.Location = New System.Drawing.Point(14, 34)
         Me.OptCpf.Name = "OptCpf"
         Me.OptCpf.Size = New System.Drawing.Size(49, 20)
-        Me.OptCpf.TabIndex = 1
+        Me.OptCpf.TabIndex = 0
         Me.OptCpf.TabStop = True
         Me.OptCpf.Text = "CPF"
         Me.OptCpf.UseVisualStyleBackColor = True
@@ -791,7 +832,7 @@ Partial Class FrmContaBancaria
         Me.TxtEmail.SelecaoNoClique = False
         Me.TxtEmail.SelecaoNoCliqueApenasValorZerado = False
         Me.TxtEmail.Size = New System.Drawing.Size(163, 21)
-        Me.TxtEmail.TabIndex = 5
+        Me.TxtEmail.TabIndex = 4
         Me.TxtEmail.TecladoVirtual = False
         Me.TxtEmail.TextoDica = Nothing
         Me.TxtEmail.TipoTecladoVirtual = EcleticaBox.EBox.TTeclado.Numerico
@@ -814,23 +855,25 @@ Partial Class FrmContaBancaria
         '
         'GrpTipoBandeira
         '
-        Me.GrpTipoBandeira.Controls.Add(Me.PictureBox1)
+        Me.GrpTipoBandeira.Controls.Add(Me.PicFoto)
         Me.GrpTipoBandeira.Font = New System.Drawing.Font("Arial", 9.0!, System.Drawing.FontStyle.Bold)
         Me.GrpTipoBandeira.ForeColor = System.Drawing.Color.SlateGray
         Me.GrpTipoBandeira.Location = New System.Drawing.Point(636, 0)
         Me.GrpTipoBandeira.Name = "GrpTipoBandeira"
-        Me.GrpTipoBandeira.Size = New System.Drawing.Size(168, 188)
+        Me.GrpTipoBandeira.Size = New System.Drawing.Size(168, 205)
         Me.GrpTipoBandeira.TabIndex = 2
         Me.GrpTipoBandeira.TabStop = False
         Me.GrpTipoBandeira.Text = "Foto"
         '
-        'PictureBox1
+        'PicFoto
         '
-        Me.PictureBox1.Location = New System.Drawing.Point(6, 18)
-        Me.PictureBox1.Name = "PictureBox1"
-        Me.PictureBox1.Size = New System.Drawing.Size(156, 164)
-        Me.PictureBox1.TabIndex = 9
-        Me.PictureBox1.TabStop = False
+        Me.PicFoto.Image = CType(resources.GetObject("PicFoto.Image"), System.Drawing.Image)
+        Me.PicFoto.Location = New System.Drawing.Point(20, 20)
+        Me.PicFoto.Name = "PicFoto"
+        Me.PicFoto.Size = New System.Drawing.Size(130, 172)
+        Me.PicFoto.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage
+        Me.PicFoto.TabIndex = 9
+        Me.PicFoto.TabStop = False
         '
         'TxtNome
         '
@@ -853,7 +896,7 @@ Partial Class FrmContaBancaria
         Me.TxtNome.SelecaoNoClique = False
         Me.TxtNome.SelecaoNoCliqueApenasValorZerado = False
         Me.TxtNome.Size = New System.Drawing.Size(401, 21)
-        Me.TxtNome.TabIndex = 1
+        Me.TxtNome.TabIndex = 3
         Me.TxtNome.TecladoVirtual = False
         Me.TxtNome.TextoDica = Nothing
         Me.TxtNome.TipoTecladoVirtual = EcleticaBox.EBox.TTeclado.Numerico
@@ -879,7 +922,7 @@ Partial Class FrmContaBancaria
         Me.TxtCpf.SelecaoNoClique = False
         Me.TxtCpf.SelecaoNoCliqueApenasValorZerado = False
         Me.TxtCpf.Size = New System.Drawing.Size(163, 21)
-        Me.TxtCpf.TabIndex = 3
+        Me.TxtCpf.TabIndex = 2
         Me.TxtCpf.TecladoVirtual = False
         Me.TxtCpf.TextoDica = Nothing
         Me.TxtCpf.TipoTecladoVirtual = EcleticaBox.EBox.TTeclado.Numerico
@@ -929,7 +972,7 @@ Partial Class FrmContaBancaria
         Me.CmbConta.FormattingEnabled = True
         Me.CmbConta.ItemHeight = 15
         Me.CmbConta.Location = New System.Drawing.Point(157, 39)
-        Me.CmbConta.MaxLength = 50
+        Me.CmbConta.MaxLength = 9
         Me.CmbConta.Name = "CmbConta"
         Me.CmbConta.NomeAmigavel = Nothing
         Me.CmbConta.Obrigatorio = False
@@ -979,27 +1022,27 @@ Partial Class FrmContaBancaria
         '
         'Data
         '
-        Me.Data.Tag = 20.19R
+        Me.Data.Tag = 20.36R
         Me.Data.Text = "Data"
         Me.Data.Width = 171
         '
         'Valor
         '
-        Me.Valor.Tag = 24.68R
+        Me.Valor.Tag = 24.88R
         Me.Valor.Text = "Valor"
         Me.Valor.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         Me.Valor.Width = 209
         '
         'TipoTransacao
         '
-        Me.TipoTransacao.Tag = 33.88R
+        Me.TipoTransacao.Tag = 34.17R
         Me.TipoTransacao.Text = "TipoTransacao"
         Me.TipoTransacao.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         Me.TipoTransacao.Width = 287
         '
         'Saldo
         '
-        Me.Saldo.Tag = 19.36R
+        Me.Saldo.Tag = 19.52R
         Me.Saldo.Text = "Saldo"
         Me.Saldo.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         Me.Saldo.Width = 164
@@ -1132,10 +1175,12 @@ Partial Class FrmContaBancaria
         Me.Font = New System.Drawing.Font("Arial", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle
         Me.KeyPreview = True
+        Me.MaximizeBox = False
         Me.Name = "FrmContaBancaria"
         Me.ShowIcon = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "Conta bancária"
+        Me.WindowState = System.Windows.Forms.FormWindowState.Maximized
         Me.GrpNome.ResumeLayout(False)
         Me.GrpNome.PerformLayout()
         Me.GroupBox3.ResumeLayout(False)
@@ -1145,7 +1190,7 @@ Partial Class FrmContaBancaria
         Me.GroupBox1.ResumeLayout(False)
         Me.GroupBox1.PerformLayout()
         Me.GrpTipoBandeira.ResumeLayout(False)
-        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.PicFoto, System.ComponentModel.ISupportInitialize).EndInit()
         Me.MenuBotoes.ResumeLayout(False)
         Me.MenuBotoes.PerformLayout()
         Me.GroupBox4.ResumeLayout(False)
@@ -1197,15 +1242,17 @@ Partial Class FrmContaBancaria
     Friend WithEvents TxtBairro As EBox
     Friend WithEvents ELabel8 As ELabel
     Friend WithEvents CmbEstado As ECombo
-    Friend WithEvents EBox1 As EBox
+    Friend WithEvents TxtTelefone As EBox
     Friend WithEvents ELabel11 As ELabel
-    Friend WithEvents EBox2 As EBox
+    Friend WithEvents TxtCelular As EBox
     Friend WithEvents ELabel12 As ELabel
-    Friend WithEvents PictureBox1 As PictureBox
+    Friend WithEvents PicFoto As PictureBox
     Friend WithEvents GroupBox3 As GroupBox
     Friend WithEvents ELabel19 As ELabel
-    Friend WithEvents ECombo1 As ECombo
-    Friend WithEvents ECombo2 As ECombo
+    Friend WithEvents CmbTipoConta As ECombo
+    Friend WithEvents CmbTipoCliente As ECombo
     Friend WithEvents ELabel13 As ELabel
     Friend WithEvents GroupBox4 As GroupBox
+    Friend WithEvents TxtAgencia As EBox
+    Friend WithEvents ELabel14 As ELabel
 End Class

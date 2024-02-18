@@ -2,9 +2,36 @@
     Dim _dadosConta As ContaBancaria
     Private Function Consiste() As Boolean
 
+        'Dados Pessoais
+
+        If Not IsNumeric(TxtCpf.Text) Then
+
+            EMensagem.Msg("É necessário preencher o campo ""CPF / CNPJ""!", EMensagemBase.tipo_mensagem.AVISO, "Campo cpf")
+            'MsgBox("É necessário preencher o campo cpf.", MsgBoxStyle.Exclamation, "Campo cpf")
+            TxtCpf.Focus()
+            Return False
+
+        End If
+
+        If OptCpf.Checked AndAlso TxtCpf.Text.Length < 11 Then
+
+            EMensagem.Msg("Informe um número de CPF válido com 11 digítos!", EMensagemBase.tipo_mensagem.AVISO, "Campo cpf")
+            TxtCpf.Focus()
+            Return False
+
+        End If
+
+        If OptCnpj.Checked AndAlso TxtCpf.Text.Length < 14 Then
+
+            EMensagem.Msg("Informe um número de CNPJ válido com 14 digítos!", EMensagemBase.tipo_mensagem.AVISO)
+            TxtCpf.Focus()
+            Return False
+
+        End If
+
         If String.IsNullOrWhiteSpace(TxtNome.Text) Then
 
-            EMensagem.Msg("É necessário preencher o campo nome", EMensagemBase.tipo_mensagem.AVISO, "Campo nome")
+            EMensagem.Msg("É necessário preencher o campo ""NOME""!", EMensagemBase.tipo_mensagem.AVISO, "Campo nome")
             'MsgBox("É necessário preencher o campo nome.", MsgBoxStyle.Exclamation, "Campo nome")
             TxtNome.Focus()
             Return False
@@ -20,38 +47,121 @@
 
         End If
 
-        If Not IsNumeric(TxtCpf.Text) Then
+        If String.IsNullOrWhiteSpace(TxtEmail.Text) Then
 
-            EMensagem.Msg("É necessário preencher o campo cpf.", EMensagemBase.tipo_mensagem.AVISO, "Campo cpf")
+            EMensagem.Msg("É necessário preencher o campo ""E-MAIL""!", EMensagemBase.tipo_mensagem.AVISO, "Campo e-mail")
+            'MsgBox("É necessário preencher o campo nome.", MsgBoxStyle.Exclamation, "Campo nome")
+            TxtEmail.Focus()
+            Return False
+
+        End If
+
+        If Not IsNumeric(TxtCelular.Text) Then
+
+            EMensagem.Msg("É necessário preencher o campo ""CELULAR""!", EMensagemBase.tipo_mensagem.AVISO, "Campo celular")
             'MsgBox("É necessário preencher o campo cpf.", MsgBoxStyle.Exclamation, "Campo cpf")
-            TxtCpf.Focus()
+            TxtCelular.Focus()
             Return False
 
         End If
 
-        If OptCpf.Checked AndAlso TxtCpf.Text.Length < 11 Then
+        If TxtCelular.Text.Length < 11 Then
 
-            EMensagem.Msg("Informe um número de CPF válido com 11 digítos!.", EMensagemBase.tipo_mensagem.AVISO, "Campo cpf")
-            TxtCpf.Focus()
-            Return False
-
-        End If
-
-        If OptCnpj.Checked AndAlso TxtCpf.Text.Length < 14 Then
-
-            EMensagem.Msg("Informe um número de CNPJ válido com 14 digítos!.", EMensagemBase.tipo_mensagem.AVISO)
-            TxtCpf.Focus()
+            EMensagem.Msg("Informe um número de celular válido com (DDD) + 09 números!", EMensagemBase.tipo_mensagem.AVISO, "Campo celular")
+            TxtCelular.Focus()
             Return False
 
         End If
 
         If _dadosConta IsNot Nothing Then
 
-            EMensagem.Msg("Conta já cadastrada. Número da conta: " & _dadosConta.Numero, EMensagemBase.tipo_mensagem.AVISO)
+            EMensagem.Msg("Conta já cadastrada! Número da conta: " & _dadosConta.Numero, EMensagemBase.tipo_mensagem.AVISO)
             'MsgBox("Conta já cadastrada. Número da conta: " & _dadosConta.Numero, MsgBoxStyle.Information, "Cadastro de conta")
             Return False
 
         End If
+
+        'Endereço
+
+        If Not IsNumeric(TxtCep.Text) Then
+
+            EMensagem.Msg("É necessário preencher o campo ""CEP""!", EMensagemBase.tipo_mensagem.AVISO, "Campo cep")
+            'MsgBox("É necessário preencher o campo cpf.", MsgBoxStyle.Exclamation, "Campo cpf")
+            TxtCep.Focus()
+            Return False
+
+        End If
+
+        If TxtCep.Text.Length < 8 Then
+
+            EMensagem.Msg("Informe um número de CEP válido com 08 digítos!", EMensagemBase.tipo_mensagem.AVISO, "Campo cep")
+            TxtCep.Focus()
+            Return False
+
+        End If
+
+        If String.IsNullOrWhiteSpace(TxtEndereco.Text) Then
+
+            EMensagem.Msg("É necessário preencher o campo ""ENDEREÇO""!", EMensagemBase.tipo_mensagem.AVISO, "Campo endereço")
+            'MsgBox("É necessário preencher o campo nome.", MsgBoxStyle.Exclamation, "Campo nome")
+            TxtEndereco.Focus()
+            Return False
+
+        End If
+
+        If Not IsNumeric(TxtNumero.Text) Then
+
+            EMensagem.Msg("É necessário preencher o campo ""NUMERO""!", EMensagemBase.tipo_mensagem.AVISO, "Campo número")
+            'MsgBox("É necessário preencher o campo cpf.", MsgBoxStyle.Exclamation, "Campo cpf")
+            TxtNumero.Focus()
+            Return False
+
+        End If
+
+        If String.IsNullOrWhiteSpace(TxtBairro.Text) Then
+
+            EMensagem.Msg("É necessário preencher o campo ""BAIRRO""!", EMensagemBase.tipo_mensagem.AVISO, "Campo bairro")
+            'MsgBox("É necessário preencher o campo nome.", MsgBoxStyle.Exclamation, "Campo nome")
+            TxtBairro.Focus()
+            Return False
+
+        End If
+
+        If String.IsNullOrWhiteSpace(TxtCidade.Text) Then
+
+            EMensagem.Msg("É necessário preencher o campo ""CIDADE""!", EMensagemBase.tipo_mensagem.AVISO, "Campo cidade")
+            'MsgBox("É necessário preencher o campo nome.", MsgBoxStyle.Exclamation, "Campo nome")
+            TxtCidade.Focus()
+            Return False
+
+        End If
+
+        If String.IsNullOrWhiteSpace(CmbEstado.Text) Then
+
+            EMensagem.Msg("É necessário preencher o campo ""ESTADO""!", EMensagemBase.tipo_mensagem.AVISO, "Campo estado")
+            'MsgBox("É necessário preencher o campo nome.", MsgBoxStyle.Exclamation, "Campo nome")
+            CmbEstado.Focus()
+            Return False
+
+        End If
+
+        If CmbEstado.Text.Length < 2 Then
+
+            EMensagem.Msg("Informe um Estado com 02 caracteres válidos!", EMensagemBase.tipo_mensagem.AVISO, "Campo estado")
+            CmbEstado.Focus()
+            Return False
+
+        End If
+
+        'Dados bancários
+
+        'If TxtAgencia.Text.Length < 4 Then
+
+        '    EMensagem.Msg("Informe um número de agência válida com 04 digítos!", EMensagemBase.tipo_mensagem.AVISO, "Campo agência")
+        '    TxtAgencia.Focus()
+        '    Return False
+
+        'End If
 
         Return True
 
@@ -239,16 +349,16 @@
 
         If OptCpf.Checked = True Then
 
-            LblCpf.Visible = True
+            'LblCpf.Visible = True
             LblNome.Visible = True
 
-            LblCNPJ.Visible = False
+            'LblCNPJ.Visible = False
             LblRazaoSocial.Visible = False
 
             TxtCpf.MaxLength = 11
             TxtCpf.Text = String.Empty
             TxtCpf.Focus()
-            'ChkCpfCnpj.Text = "Pessoa jurídica"
+            ''ChkCpfCnpj.Text = "Pessoa jurídica"
 
         End If
 
@@ -258,16 +368,16 @@
 
         If OptCnpj.Checked = True Then
 
-            LblCNPJ.Visible = True
+            'LblCNPJ.Visible = True
             LblRazaoSocial.Visible = True
 
-            LblCpf.Visible = False
+            'LblCpf.Visible = False
             LblNome.Visible = False
 
             TxtCpf.MaxLength = 14
             TxtCpf.Text = String.Empty
             TxtCpf.Focus()
-            'ChkCpfCnpj.Text = "Pessoa física"
+            ''ChkCpfCnpj.Text = "Pessoa física"
 
         End If
 
@@ -280,4 +390,86 @@
         End If
     End Sub
 
+    Private Sub TxtCelular_KeyPress(sender As Object, e As KeyPressEventArgs) Handles TxtCelular.KeyPress
+        ' Verifique se o caractere digitado não é um número (0-9) ou o backspace.
+        If Not Char.IsDigit(e.KeyChar) AndAlso e.KeyChar <> ControlChars.Back Then
+
+            ' Caractere inválido, não permita que ele seja inserido.
+            e.Handled = True
+
+        End If
+    End Sub
+
+    Private Sub TxtTelefone_KeyPress(sender As Object, e As KeyPressEventArgs) Handles TxtTelefone.KeyPress
+
+        ' Verifique se o caractere digitado não é um número (0-9) ou o backspace.
+        If Not Char.IsDigit(e.KeyChar) AndAlso e.KeyChar <> ControlChars.Back Then
+
+            ' Caractere inválido, não permita que ele seja inserido.
+            e.Handled = True
+
+        End If
+
+    End Sub
+
+    Private Sub TxtCep_KeyPress(sender As Object, e As KeyPressEventArgs) Handles TxtCep.KeyPress
+
+        ' Verifique se o caractere digitado não é um número (0-9) ou o backspace.
+        If Not Char.IsDigit(e.KeyChar) AndAlso e.KeyChar <> ControlChars.Back Then
+
+            ' Caractere inválido, não permita que ele seja inserido.
+            e.Handled = True
+
+        End If
+
+    End Sub
+
+    Private Sub TxtNumero_KeyPress(sender As Object, e As KeyPressEventArgs) Handles TxtNumero.KeyPress
+
+        ' Verifique se o caractere digitado não é um número (0-9) ou o backspace.
+        If Not Char.IsDigit(e.KeyChar) AndAlso e.KeyChar <> ControlChars.Back Then
+
+            ' Caractere inválido, não permita que ele seja inserido.
+            e.Handled = True
+
+        End If
+
+    End Sub
+
+    Private Sub CmbEstado_KeyPress(sender As Object, e As KeyPressEventArgs) Handles CmbEstado.KeyPress
+
+        ' Verifica se o caractere digitado não é uma letra ou espaço.
+
+        If Not Char.IsLetter(e.KeyChar) AndAlso Not Char.IsWhiteSpace(e.KeyChar) AndAlso e.KeyChar <> ControlChars.Back Then
+
+            ' Se não for uma letra, espaço ou tecla de backspace, cancela a entrada.
+            e.Handled = True
+
+        End If
+
+    End Sub
+
+    Private Sub CmbConta_KeyPress(sender As Object, e As KeyPressEventArgs) Handles CmbConta.KeyPress
+
+        ' Verifique se o caractere digitado não é um número (0-9) ou o backspace.
+        If Not Char.IsDigit(e.KeyChar) AndAlso e.KeyChar <> ControlChars.Back Then
+
+            ' Caractere inválido, não permita que ele seja inserido.
+            e.Handled = True
+
+        End If
+
+    End Sub
+
+    Private Sub TxtAgencia_KeyPress(sender As Object, e As KeyPressEventArgs) Handles TxtAgencia.KeyPress
+
+        ' Verifique se o caractere digitado não é um número (0-9) ou o backspace.
+        If Not Char.IsDigit(e.KeyChar) AndAlso e.KeyChar <> ControlChars.Back Then
+
+            ' Caractere inválido, não permita que ele seja inserido.
+            e.Handled = True
+
+        End If
+
+    End Sub
 End Class
