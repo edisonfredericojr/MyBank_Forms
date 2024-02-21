@@ -135,7 +135,7 @@ Partial Class FrmContaBancaria
         '
         Me.TxtAgencia.BackColor = System.Drawing.SystemColors.Window
         Me.TxtAgencia.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.TxtAgencia.CaractereInput = EcleticaBox.EBox.TDados.Caracteres
+        Me.TxtAgencia.CaractereInput = EcleticaBox.EBox.TDados.Numeros
         Me.TxtAgencia.CaracteresPermitidos = Nothing
         Me.TxtAgencia.CasasDecimais = CType(2, Byte)
         Me.TxtAgencia.Coluna = Nothing
@@ -145,7 +145,7 @@ Partial Class FrmContaBancaria
         Me.TxtAgencia.Location = New System.Drawing.Point(636, 75)
         Me.TxtAgencia.MaxLength = 4
         Me.TxtAgencia.Name = "TxtAgencia"
-        Me.TxtAgencia.NomeAmigavel = Nothing
+        Me.TxtAgencia.NomeAmigavel = "Agência"
         Me.TxtAgencia.Obrigatorio = False
         Me.TxtAgencia.PermitirCopiarColar = False
         Me.TxtAgencia.PermitirZerosEsquerda = True
@@ -180,7 +180,8 @@ Partial Class FrmContaBancaria
         Me.CmbTipoCliente.Coluna = Nothing
         Me.CmbTipoCliente.DisplayMember = "Value"
         Me.CmbTipoCliente.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed
-        Me.CmbTipoCliente.ExibirBotaoRefresh = False
+        Me.CmbTipoCliente.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
+        Me.CmbTipoCliente.ExibirBotaoRefresh = True
         Me.CmbTipoCliente.Font = New System.Drawing.Font("Arial", 9.0!)
         Me.CmbTipoCliente.ForeColor = System.Drawing.Color.Black
         Me.CmbTipoCliente.FormattingEnabled = True
@@ -189,7 +190,7 @@ Partial Class FrmContaBancaria
         Me.CmbTipoCliente.Location = New System.Drawing.Point(636, 34)
         Me.CmbTipoCliente.MaxLength = 50
         Me.CmbTipoCliente.Name = "CmbTipoCliente"
-        Me.CmbTipoCliente.NomeAmigavel = Nothing
+        Me.CmbTipoCliente.NomeAmigavel = "Tipo de cliente"
         Me.CmbTipoCliente.Obrigatorio = False
         Me.CmbTipoCliente.Size = New System.Drawing.Size(167, 21)
         Me.CmbTipoCliente.TabIndex = 1
@@ -217,6 +218,7 @@ Partial Class FrmContaBancaria
         Me.CmbTipoConta.Coluna = Nothing
         Me.CmbTipoConta.DisplayMember = "Value"
         Me.CmbTipoConta.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed
+        Me.CmbTipoConta.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.CmbTipoConta.ExibirBotaoRefresh = False
         Me.CmbTipoConta.Font = New System.Drawing.Font("Arial", 9.0!)
         Me.CmbTipoConta.ForeColor = System.Drawing.Color.Black
@@ -226,7 +228,7 @@ Partial Class FrmContaBancaria
         Me.CmbTipoConta.Location = New System.Drawing.Point(141, 34)
         Me.CmbTipoConta.MaxLength = 50
         Me.CmbTipoConta.Name = "CmbTipoConta"
-        Me.CmbTipoConta.NomeAmigavel = Nothing
+        Me.CmbTipoConta.NomeAmigavel = "Tipo de conta"
         Me.CmbTipoConta.Obrigatorio = False
         Me.CmbTipoConta.Size = New System.Drawing.Size(167, 21)
         Me.CmbTipoConta.TabIndex = 0
@@ -312,6 +314,7 @@ Partial Class FrmContaBancaria
         Me.CmbEstado.Coluna = Nothing
         Me.CmbEstado.DisplayMember = "Value"
         Me.CmbEstado.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed
+        Me.CmbEstado.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.CmbEstado.ExibirBotaoRefresh = False
         Me.CmbEstado.Font = New System.Drawing.Font("Arial", 9.0!)
         Me.CmbEstado.ForeColor = System.Drawing.Color.Black
@@ -321,7 +324,7 @@ Partial Class FrmContaBancaria
         Me.CmbEstado.Location = New System.Drawing.Point(636, 162)
         Me.CmbEstado.MaxLength = 2
         Me.CmbEstado.Name = "CmbEstado"
-        Me.CmbEstado.NomeAmigavel = Nothing
+        Me.CmbEstado.NomeAmigavel = "Estado"
         Me.CmbEstado.Obrigatorio = True
         Me.CmbEstado.Size = New System.Drawing.Size(75, 21)
         Me.CmbEstado.TabIndex = 7
@@ -356,7 +359,7 @@ Partial Class FrmContaBancaria
         Me.TxtCidade.Location = New System.Drawing.Point(636, 119)
         Me.TxtCidade.MaxLength = 50
         Me.TxtCidade.Name = "TxtCidade"
-        Me.TxtCidade.NomeAmigavel = Nothing
+        Me.TxtCidade.NomeAmigavel = "Cidade"
         Me.TxtCidade.Obrigatorio = True
         Me.TxtCidade.PermitirCopiarColar = False
         Me.TxtCidade.PermitirZerosEsquerda = True
@@ -398,7 +401,7 @@ Partial Class FrmContaBancaria
         Me.TxtBairro.Location = New System.Drawing.Point(636, 75)
         Me.TxtBairro.MaxLength = 50
         Me.TxtBairro.Name = "TxtBairro"
-        Me.TxtBairro.NomeAmigavel = Nothing
+        Me.TxtBairro.NomeAmigavel = "Bairro"
         Me.TxtBairro.Obrigatorio = True
         Me.TxtBairro.PermitirCopiarColar = False
         Me.TxtBairro.PermitirZerosEsquerda = True
@@ -440,7 +443,7 @@ Partial Class FrmContaBancaria
         Me.TxtReferencia.Location = New System.Drawing.Point(141, 163)
         Me.TxtReferencia.MaxLength = 50
         Me.TxtReferencia.Name = "TxtReferencia"
-        Me.TxtReferencia.NomeAmigavel = Nothing
+        Me.TxtReferencia.NomeAmigavel = "Referência"
         Me.TxtReferencia.Obrigatorio = False
         Me.TxtReferencia.PermitirCopiarColar = False
         Me.TxtReferencia.PermitirZerosEsquerda = True
@@ -482,7 +485,7 @@ Partial Class FrmContaBancaria
         Me.TxtComplemento.Location = New System.Drawing.Point(335, 119)
         Me.TxtComplemento.MaxLength = 50
         Me.TxtComplemento.Name = "TxtComplemento"
-        Me.TxtComplemento.NomeAmigavel = Nothing
+        Me.TxtComplemento.NomeAmigavel = "Complemento"
         Me.TxtComplemento.Obrigatorio = False
         Me.TxtComplemento.PermitirCopiarColar = False
         Me.TxtComplemento.PermitirZerosEsquerda = True
@@ -514,7 +517,7 @@ Partial Class FrmContaBancaria
         '
         Me.TxtNumero.BackColor = System.Drawing.SystemColors.Window
         Me.TxtNumero.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.TxtNumero.CaractereInput = EcleticaBox.EBox.TDados.Caracteres
+        Me.TxtNumero.CaractereInput = EcleticaBox.EBox.TDados.Numeros
         Me.TxtNumero.CaracteresPermitidos = Nothing
         Me.TxtNumero.CasasDecimais = CType(2, Byte)
         Me.TxtNumero.Coluna = Nothing
@@ -524,7 +527,7 @@ Partial Class FrmContaBancaria
         Me.TxtNumero.Location = New System.Drawing.Point(141, 119)
         Me.TxtNumero.MaxLength = 50
         Me.TxtNumero.Name = "TxtNumero"
-        Me.TxtNumero.NomeAmigavel = Nothing
+        Me.TxtNumero.NomeAmigavel = "Número"
         Me.TxtNumero.Obrigatorio = True
         Me.TxtNumero.PermitirCopiarColar = False
         Me.TxtNumero.PermitirZerosEsquerda = True
@@ -556,7 +559,7 @@ Partial Class FrmContaBancaria
         '
         Me.TxtCep.BackColor = System.Drawing.SystemColors.Window
         Me.TxtCep.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.TxtCep.CaractereInput = EcleticaBox.EBox.TDados.Caracteres
+        Me.TxtCep.CaractereInput = EcleticaBox.EBox.TDados.Cep
         Me.TxtCep.CaracteresPermitidos = Nothing
         Me.TxtCep.CasasDecimais = CType(2, Byte)
         Me.TxtCep.Coluna = Nothing
@@ -566,7 +569,7 @@ Partial Class FrmContaBancaria
         Me.TxtCep.Location = New System.Drawing.Point(141, 35)
         Me.TxtCep.MaxLength = 8
         Me.TxtCep.Name = "TxtCep"
-        Me.TxtCep.NomeAmigavel = Nothing
+        Me.TxtCep.NomeAmigavel = "CEP"
         Me.TxtCep.Obrigatorio = True
         Me.TxtCep.PermitirCopiarColar = False
         Me.TxtCep.PermitirZerosEsquerda = True
@@ -593,7 +596,7 @@ Partial Class FrmContaBancaria
         Me.TxtEndereco.Location = New System.Drawing.Point(141, 75)
         Me.TxtEndereco.MaxLength = 50
         Me.TxtEndereco.Name = "TxtEndereco"
-        Me.TxtEndereco.NomeAmigavel = Nothing
+        Me.TxtEndereco.NomeAmigavel = "Endereço"
         Me.TxtEndereco.Obrigatorio = True
         Me.TxtEndereco.PermitirCopiarColar = False
         Me.TxtEndereco.PermitirZerosEsquerda = True
@@ -667,7 +670,7 @@ Partial Class FrmContaBancaria
         '
         Me.TxtCelular.BackColor = System.Drawing.SystemColors.Window
         Me.TxtCelular.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.TxtCelular.CaractereInput = EcleticaBox.EBox.TDados.Caracteres
+        Me.TxtCelular.CaractereInput = EcleticaBox.EBox.TDados.NumerosUnsigned
         Me.TxtCelular.CaracteresPermitidos = Nothing
         Me.TxtCelular.CasasDecimais = CType(2, Byte)
         Me.TxtCelular.Coluna = Nothing
@@ -677,7 +680,7 @@ Partial Class FrmContaBancaria
         Me.TxtCelular.Location = New System.Drawing.Point(379, 167)
         Me.TxtCelular.MaxLength = 11
         Me.TxtCelular.Name = "TxtCelular"
-        Me.TxtCelular.NomeAmigavel = Nothing
+        Me.TxtCelular.NomeAmigavel = "Número de celular"
         Me.TxtCelular.Obrigatorio = True
         Me.TxtCelular.PermitirCopiarColar = False
         Me.TxtCelular.PermitirZerosEsquerda = True
@@ -757,7 +760,7 @@ Partial Class FrmContaBancaria
         '
         Me.TxtTelefone.BackColor = System.Drawing.SystemColors.Window
         Me.TxtTelefone.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.TxtTelefone.CaractereInput = EcleticaBox.EBox.TDados.Caracteres
+        Me.TxtTelefone.CaractereInput = EcleticaBox.EBox.TDados.NumerosUnsigned
         Me.TxtTelefone.CaracteresPermitidos = Nothing
         Me.TxtTelefone.CasasDecimais = CType(2, Byte)
         Me.TxtTelefone.Coluna = Nothing
@@ -767,7 +770,7 @@ Partial Class FrmContaBancaria
         Me.TxtTelefone.Location = New System.Drawing.Point(141, 167)
         Me.TxtTelefone.MaxLength = 10
         Me.TxtTelefone.Name = "TxtTelefone"
-        Me.TxtTelefone.NomeAmigavel = Nothing
+        Me.TxtTelefone.NomeAmigavel = "Número de telefone"
         Me.TxtTelefone.Obrigatorio = False
         Me.TxtTelefone.PermitirCopiarColar = False
         Me.TxtTelefone.PermitirZerosEsquerda = True
@@ -815,9 +818,10 @@ Partial Class FrmContaBancaria
         '
         Me.TxtEmail.BackColor = System.Drawing.SystemColors.Window
         Me.TxtEmail.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.TxtEmail.CaractereInput = EcleticaBox.EBox.TDados.Caracteres
+        Me.TxtEmail.CaractereInput = EcleticaBox.EBox.TDados.Email
         Me.TxtEmail.CaracteresPermitidos = Nothing
         Me.TxtEmail.CasasDecimais = CType(2, Byte)
+        Me.TxtEmail.CharacterCasing = System.Windows.Forms.CharacterCasing.Lower
         Me.TxtEmail.Coluna = Nothing
         Me.TxtEmail.Font = New System.Drawing.Font("Arial", 9.0!)
         Me.TxtEmail.ForeColor = System.Drawing.Color.Black
@@ -825,7 +829,7 @@ Partial Class FrmContaBancaria
         Me.TxtEmail.Location = New System.Drawing.Point(141, 127)
         Me.TxtEmail.MaxLength = 50
         Me.TxtEmail.Name = "TxtEmail"
-        Me.TxtEmail.NomeAmigavel = Nothing
+        Me.TxtEmail.NomeAmigavel = "E-mail"
         Me.TxtEmail.Obrigatorio = True
         Me.TxtEmail.PermitirCopiarColar = False
         Me.TxtEmail.PermitirZerosEsquerda = True
@@ -889,7 +893,7 @@ Partial Class FrmContaBancaria
         Me.TxtNome.Location = New System.Drawing.Point(141, 83)
         Me.TxtNome.MaxLength = 50
         Me.TxtNome.Name = "TxtNome"
-        Me.TxtNome.NomeAmigavel = Nothing
+        Me.TxtNome.NomeAmigavel = "Nome / Razão Social"
         Me.TxtNome.Obrigatorio = True
         Me.TxtNome.PermitirCopiarColar = False
         Me.TxtNome.PermitirZerosEsquerda = True
@@ -905,7 +909,7 @@ Partial Class FrmContaBancaria
         'TxtCpf
         '
         Me.TxtCpf.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.TxtCpf.CaractereInput = EcleticaBox.EBox.TDados.Caracteres
+        Me.TxtCpf.CaractereInput = EcleticaBox.EBox.TDados.Cpf
         Me.TxtCpf.CaracteresPermitidos = Nothing
         Me.TxtCpf.CasasDecimais = CType(2, Byte)
         Me.TxtCpf.Coluna = Nothing
@@ -915,7 +919,7 @@ Partial Class FrmContaBancaria
         Me.TxtCpf.Location = New System.Drawing.Point(141, 35)
         Me.TxtCpf.MaxLength = 11
         Me.TxtCpf.Name = "TxtCpf"
-        Me.TxtCpf.NomeAmigavel = Nothing
+        Me.TxtCpf.NomeAmigavel = "CPF / CNPJ"
         Me.TxtCpf.Obrigatorio = True
         Me.TxtCpf.PermitirCopiarColar = False
         Me.TxtCpf.PermitirZerosEsquerda = True
@@ -962,7 +966,7 @@ Partial Class FrmContaBancaria
         'CmbConta
         '
         Me.CmbConta.BackColor = System.Drawing.Color.White
-        Me.CmbConta.CaractereInput = EcleticaBox.ECombo.TDados.Caracteres
+        Me.CmbConta.CaractereInput = EcleticaBox.ECombo.TDados.Numeros
         Me.CmbConta.Coluna = Nothing
         Me.CmbConta.DisplayMember = "Value"
         Me.CmbConta.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed
@@ -974,7 +978,7 @@ Partial Class FrmContaBancaria
         Me.CmbConta.Location = New System.Drawing.Point(157, 39)
         Me.CmbConta.MaxLength = 9
         Me.CmbConta.Name = "CmbConta"
-        Me.CmbConta.NomeAmigavel = Nothing
+        Me.CmbConta.NomeAmigavel = "Número da conta bancária"
         Me.CmbConta.Obrigatorio = False
         Me.CmbConta.Size = New System.Drawing.Size(163, 21)
         Me.CmbConta.TabIndex = 0

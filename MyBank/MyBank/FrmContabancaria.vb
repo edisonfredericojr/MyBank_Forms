@@ -472,4 +472,44 @@
         End If
 
     End Sub
+
+    Private Sub PicFoto_Click(sender As Object, e As EventArgs) Handles PicFoto.Click
+
+        ' Cria uma instância do OpenFileDialog
+        Dim foto_perfil As New OpenFileDialog()
+
+        ' Configurações do OpenFileDialog
+        foto_perfil.Title = "Selecione uma imagem"
+        foto_perfil.Filter = "Arquivos de imagem|*.jpg;*.jpeg;*.png;*.bmp"
+        'arquivo_imagem.Filter = "Arquivos de imagem|*.jpg;*.jpeg;*.png;*.bmp|Todos os Arquivos|*.*"
+        foto_perfil.InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyPictures)
+        foto_perfil.Multiselect = False
+
+        ' Exibe o diálogo de seleção de arquivo
+        If foto_perfil.ShowDialog() = DialogResult.OK Then
+
+            ' Obtém o caminho do arquivo selecionado
+            Dim caminhoDaImagem As String = foto_perfil.FileName
+
+            ' Carrega a imagem selecionada no PictureBox
+            PicFoto.Image = Image.FromFile(caminhoDaImagem)
+
+        End If
+
+    End Sub
+
+    Private Sub PicFoto_MouseEnter(sender As Object, e As EventArgs) Handles PicFoto.MouseEnter
+
+        ' Altera o cursor do mouse para uma mão ao passar por cima da PictureBox
+        Me.Cursor = Cursors.Hand
+
+    End Sub
+
+    Private Sub PicFoto_MouseLeave(sender As Object, e As EventArgs) Handles PicFoto.MouseLeave
+
+        ' Restaura o cursor do mouse ao sair da PictureBox
+        Me.Cursor = Cursors.Default
+
+    End Sub
+
 End Class
