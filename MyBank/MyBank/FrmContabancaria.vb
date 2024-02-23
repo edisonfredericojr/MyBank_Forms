@@ -1,10 +1,20 @@
 ﻿Public Class FrmContaBancaria
     Dim _dadosConta As ContaBancaria
+
+    'Private Function ConsisteCpf() As Boolean
+
+    '    If ValidarCpfCnpj() = False Then
+    '        Return False
+    '    End If
+
+    '    Return True
+
+    'End Function
     Private Function Consiste() As Boolean
 
         'Dados Pessoais
 
-        If Not IsNumeric(TxtCpf.Text) Then
+        If String.IsNullOrWhiteSpace(TxtCpf.Text) Then
 
             EMensagem.Msg("É necessário preencher o campo ""CPF / CNPJ""!", EMensagemBase.tipo_mensagem.AVISO, "Campo cpf")
             'MsgBox("É necessário preencher o campo cpf.", MsgBoxStyle.Exclamation, "Campo cpf")
@@ -169,6 +179,10 @@
 
     Private Sub CmdCadastrarConta_Click(sender As Object, e As EventArgs) Handles CmdCadastrarConta.Click
 
+        If ValidarCpfCnpj() = False Then
+            Exit Sub
+        End If
+
         If Consiste() = False Then
             Exit Sub
         End If
@@ -177,7 +191,7 @@
 
         _dadosConta = New ContaBancaria(TxtNome.Text, TxtCpf.Text, 0.00)
 
-            LblNumeroConta.Text = (_dadosConta.Numero.ToString())
+        LblNumeroConta.Text = (_dadosConta.Numero.ToString())
         'MsgBox("Numero da conta é: " & _dadosConta.Numero, MsgBoxStyle.Information)
         EMensagem.Msg("Conta bancária cadastrada com sucesso, número: " & _dadosConta.Numero, EMensagemBase.tipo_mensagem.INFORMACAO)
 
@@ -272,6 +286,7 @@
 
     Public Sub FrmContaBancaria_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         'ValidacoesSistema.RemoverBotaoFechar(Me)
+        CmbConta.Focus()
     End Sub
 
     Public Sub CarregarTransacoes()
@@ -511,5 +526,63 @@
         Me.Cursor = Cursors.Default
 
     End Sub
+
+    Private Function ValidarCpfCnpj()
+
+        Dim cpf As String = TxtCpf.Text
+        Dim cpf_digito_01 As String = cpf.Substring(0, 1)
+        Dim cpf_digito_02 As String = cpf.Substring(1, 1)
+        Dim cpf_digito_03 As String = cpf.Substring(2, 1)
+        Dim cpf_digito_04 As String = cpf.Substring(3, 1)
+        Dim cpf_digito_05 As String = cpf.Substring(4, 1)
+        Dim cpf_digito_06 As String = cpf.Substring(5, 1)
+        Dim cpf_digito_07 As String = cpf.Substring(6, 1)
+        Dim cpf_digito_08 As String = cpf.Substring(7, 1)
+        Dim cpf_digito_09 As String = cpf.Substring(8, 1)
+        Dim digito_verificador_01 As String = cpf.Substring(9, 1)
+        Dim digito_verificador_02 As String = cpf.Substring(10, 1)
+        Dim soma_verificador_01, soma_verificador_02 As String
+
+        soma_verificador_01 = (cpf_digito_01 * 10) + (cpf_digito_02 * 9) + (cpf_digito_03 * 8) + (cpf_digito_04 * 7) + (cpf_digito_05 * 6) + (cpf_digito_06 * 5) +
+                              (cpf_digito_07 * 4) + (cpf_digito_08 * 3) + (cpf_digito_09 * 2)
+
+        Dim validacao_verificador_01 As String = (soma_verificador_01 * 10) Mod 11
+
+        If validacao_verificador_01 = 10 Then
+
+            validacao_verificador_01 = 0
+
+        End If
+
+        If validacao_verificador_01 <> digito_verificador_01 Then
+
+            EMensagem.Msg("Digite um ""CPF / CNPJ"" válido!", EMensagemBase.tipo_mensagem.AVISO, "Campo cpf")
+            TxtCpf.Focus()
+            Return False
+
+        End If
+
+        soma_verificador_02 = (cpf_digito_01 * 11) + (cpf_digito_02 * 10) + (cpf_digito_03 * 9) + (cpf_digito_04 * 8) + (cpf_digito_05 * 7) + (cpf_digito_06 * 6) +
+                                 (cpf_digito_07 * 5) + (cpf_digito_08 * 4) + (cpf_digito_09 * 3) + (digito_verificador_01 * 2)
+
+        Dim validacao_verificador_02 As String = (soma_verificador_02 * 10) Mod 11
+
+        If validacao_verificador_02 = 10 Then
+
+            validacao_verificador_02 = 0
+
+        End If
+
+        If validacao_verificador_02 <> digito_verificador_02 Then
+
+            EMensagem.Msg("Digite um ""CPF / CNPJ"" válido!", EMensagemBase.tipo_mensagem.AVISO, "Campo cpf")
+            TxtCpf.Focus()
+            Return False
+
+        End If
+
+        Return True
+
+    End Function
 
 End Class
