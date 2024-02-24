@@ -179,8 +179,20 @@
 
     Private Sub CmdCadastrarConta_Click(sender As Object, e As EventArgs) Handles CmdCadastrarConta.Click
 
-        If ValidarCpfCnpj() = False Then
-            Exit Sub
+        If OptCpf.Checked = True Then
+
+            If ValidarCpf() = False Then
+                Exit Sub
+            End If
+
+        End If
+
+        If OptCnpj.Checked = True Then
+
+            If ValidarCnpj() = False Then
+                Exit Sub
+            End If
+
         End If
 
         If Consiste() = False Then
@@ -527,7 +539,7 @@
 
     End Sub
 
-    Private Function ValidarCpfCnpj()
+    Private Function ValidarCpf()
 
         Dim cpf As String = TxtCpf.Text
         Dim cpf_digito_01 As String = cpf.Substring(0, 1)
@@ -539,22 +551,26 @@
         Dim cpf_digito_07 As String = cpf.Substring(6, 1)
         Dim cpf_digito_08 As String = cpf.Substring(7, 1)
         Dim cpf_digito_09 As String = cpf.Substring(8, 1)
-        Dim digito_verificador_01 As String = cpf.Substring(9, 1)
-        Dim digito_verificador_02 As String = cpf.Substring(10, 1)
-        Dim soma_verificador_01, soma_verificador_02 As String
+        Dim cpf_digito_verificador_01 As String = cpf.Substring(9, 1)
+        Dim cpf_digito_verificador_02 As String = cpf.Substring(10, 1)
+        Dim soma_cpf_dig_verificador_01, soma_cpf_dig_verificador_02 As String
 
-        soma_verificador_01 = (cpf_digito_01 * 10) + (cpf_digito_02 * 9) + (cpf_digito_03 * 8) + (cpf_digito_04 * 7) + (cpf_digito_05 * 6) + (cpf_digito_06 * 5) +
-                              (cpf_digito_07 * 4) + (cpf_digito_08 * 3) + (cpf_digito_09 * 2)
+        'Algoritimo para validar o primeiro digito verificador do CPF :
+        'Multiplica-se os 09 primeiros dígitos do CPF pela sequência decrescente de números de 10 à 02:
+        '10,9,8,7,6,7,4,3,2
 
-        Dim validacao_verificador_01 As String = (soma_verificador_01 * 10) Mod 11
+        soma_cpf_dig_verificador_01 = (cpf_digito_01 * 10) + (cpf_digito_02 * 9) + (cpf_digito_03 * 8) + (cpf_digito_04 * 7) +
+                                      (cpf_digito_05 * 6) + (cpf_digito_06 * 5) + (cpf_digito_07 * 4) + (cpf_digito_08 * 3) + (cpf_digito_09 * 2)
 
-        If validacao_verificador_01 = 10 Then
+        Dim sobra_cpf_dig_verificador_01 As String = (soma_cpf_dig_verificador_01 * 10) Mod 11
 
-            validacao_verificador_01 = 0
+        If sobra_cpf_dig_verificador_01 = 10 Then
+
+            sobra_cpf_dig_verificador_01 = 0
 
         End If
 
-        If validacao_verificador_01 <> digito_verificador_01 Then
+        If sobra_cpf_dig_verificador_01 <> cpf_digito_verificador_01 Then
 
             EMensagem.Msg("Digite um ""CPF / CNPJ"" válido!", EMensagemBase.tipo_mensagem.AVISO, "Campo cpf")
             TxtCpf.Focus()
@@ -562,18 +578,106 @@
 
         End If
 
-        soma_verificador_02 = (cpf_digito_01 * 11) + (cpf_digito_02 * 10) + (cpf_digito_03 * 9) + (cpf_digito_04 * 8) + (cpf_digito_05 * 7) + (cpf_digito_06 * 6) +
-                                 (cpf_digito_07 * 5) + (cpf_digito_08 * 4) + (cpf_digito_09 * 3) + (digito_verificador_01 * 2)
+        'Algoritimo para validar o segundo digito verificador do CPF :
+        'Multiplica-se os 09 primeiros dígitos E o primeiro digito verificador do CPF,
+        'pela sequência decrescente de números de 11 à 02:
+        '11,10,9,8,7,6,7,4,3,2
 
-        Dim validacao_verificador_02 As String = (soma_verificador_02 * 10) Mod 11
+        soma_cpf_dig_verificador_02 = (cpf_digito_01 * 11) + (cpf_digito_02 * 10) + (cpf_digito_03 * 9) +
+                                      (cpf_digito_04 * 8) + (cpf_digito_05 * 7) + (cpf_digito_06 * 6) +
+                                      (cpf_digito_07 * 5) + (cpf_digito_08 * 4) + (cpf_digito_09 * 3) + (cpf_digito_verificador_01 * 2)
 
-        If validacao_verificador_02 = 10 Then
+        Dim sobra_cpf_dig_verificador_02 As String = (soma_cpf_dig_verificador_02 * 10) Mod 11
 
-            validacao_verificador_02 = 0
+        If sobra_cpf_dig_verificador_02 = 10 Then
+
+            sobra_cpf_dig_verificador_02 = 0
 
         End If
 
-        If validacao_verificador_02 <> digito_verificador_02 Then
+        If sobra_cpf_dig_verificador_02 <> cpf_digito_verificador_02 Then
+
+            EMensagem.Msg("Digite um ""CPF / CNPJ"" válido!", EMensagemBase.tipo_mensagem.AVISO, "Campo cpf")
+            TxtCpf.Focus()
+            Return False
+
+        End If
+
+        Return True
+
+    End Function
+
+    Private Function ValidarCnpj()
+
+        Dim cnpj As String = TxtCpf.Text
+        Dim cnpj_digito_01 As String = cnpj.Substring(0, 1)
+        Dim cnpj_digito_02 As String = cnpj.Substring(1, 1)
+        Dim cnpj_digito_03 As String = cnpj.Substring(2, 1)
+        Dim cnpj_digito_04 As String = cnpj.Substring(3, 1)
+        Dim cnpj_digito_05 As String = cnpj.Substring(4, 1)
+        Dim cnpj_digito_06 As String = cnpj.Substring(5, 1)
+        Dim cnpj_digito_07 As String = cnpj.Substring(6, 1)
+        Dim cnpj_digito_08 As String = cnpj.Substring(7, 1)
+        Dim cnpj_digito_09 As String = cnpj.Substring(8, 1)
+        Dim cnpj_digito_10 As String = cnpj.Substring(9, 1)
+        Dim cnpj_digito_11 As String = cnpj.Substring(10, 1)
+        Dim cnpj_digito_12 As String = cnpj.Substring(11, 1)
+        Dim cnpj_dig_vericador_01 As String = cnpj.Substring(12, 1)
+        Dim cnpj_dig_vericador_02 As String = cnpj.Substring(13, 1)
+        Dim soma_cnpj_dig_verificador_01, soma_cnpj_dig_verificador_02 As String
+
+        'Algoritimo para validar o primeiro digito verificar de CNPJ:
+        'Distribua os 12 primeiros dígitos do CNPJ, multiplicando-os na sequencia:
+        '5,4,3,2,9,8,7,6,5,4,3,2
+
+        soma_cnpj_dig_verificador_01 = (cnpj_digito_01 * 5) + (cnpj_digito_02 * 4) + (cnpj_digito_03 * 3) + (cnpj_digito_04 * 2) +
+                              (cnpj_digito_05 * 9) + (cnpj_digito_06 * 8) + (cnpj_digito_07 * 7) + (cnpj_digito_08 * 6) +
+                              (cnpj_digito_09 * 5) + (cnpj_digito_10 * 4) + (cnpj_digito_11 * 3) + (cnpj_digito_12 * 2)
+
+        Dim sobra_cnpj_dig_verificador_01 As String = soma_cnpj_dig_verificador_01 Mod 11
+
+        If sobra_cnpj_dig_verificador_01 < 2 Then
+
+            sobra_cnpj_dig_verificador_01 = 0
+
+        Else
+
+            sobra_cnpj_dig_verificador_01 = (11 - (sobra_cnpj_dig_verificador_01))
+
+        End If
+
+        If sobra_cnpj_dig_verificador_01 <> cnpj_dig_vericador_01 Then
+
+            EMensagem.Msg("Digite um ""CPF / CNPJ"" válido!", EMensagemBase.tipo_mensagem.AVISO, "Campo cpf")
+            TxtCpf.Focus()
+            Return False
+
+        End If
+
+        'Algoritimo para validar o segundo digito verificar de CNPJ:
+        'Distribua os 12 primeiros dígitos E o primeiro digito verificador do CNPJ , multiplicando-os na sequencia:
+        '6,5,4,3,2,9,8,7,6,5,4,3,2
+
+        soma_cnpj_dig_verificador_02 = (cnpj_digito_01 * 6) + (cnpj_digito_02 * 5) + (cnpj_digito_03 * 4) + (cnpj_digito_04 * 3) +
+                                (cnpj_digito_05 * 2) + (cnpj_digito_06 * 9) + (cnpj_digito_07 * 8) + (cnpj_digito_08 * 7) +
+                                (cnpj_digito_09 * 6) + (cnpj_digito_10 * 5) + (cnpj_digito_11 * 4) + (cnpj_digito_12 * 3) +
+                                (cnpj_dig_vericador_01 * 2)
+
+        'Dim sobra_cnpj_dig_verificador_02 As String = (soma_cnpj_dig_verificador_02 / 11) Mod 11
+
+        Dim sobra_cnpj_dig_verificador_02 As String = soma_cnpj_dig_verificador_02 Mod 11
+
+        If sobra_cnpj_dig_verificador_02 < 2 Then
+
+            sobra_cnpj_dig_verificador_02 = 0
+
+        Else
+
+            sobra_cnpj_dig_verificador_02 = (11 - (sobra_cnpj_dig_verificador_02))
+
+        End If
+
+        If sobra_cnpj_dig_verificador_02 <> cnpj_dig_vericador_02 Then
 
             EMensagem.Msg("Digite um ""CPF / CNPJ"" válido!", EMensagemBase.tipo_mensagem.AVISO, "Campo cpf")
             TxtCpf.Focus()
