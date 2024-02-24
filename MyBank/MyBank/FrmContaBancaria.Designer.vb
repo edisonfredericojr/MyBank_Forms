@@ -567,7 +567,7 @@ Partial Class FrmContaBancaria
         Me.TxtCep.ForeColor = System.Drawing.Color.Black
         Me.TxtCep.FormatacaoObrigatoria = True
         Me.TxtCep.Location = New System.Drawing.Point(141, 35)
-        Me.TxtCep.MaxLength = 8
+        Me.TxtCep.MaxLength = 9
         Me.TxtCep.Name = "TxtCep"
         Me.TxtCep.NomeAmigavel = "CEP"
         Me.TxtCep.Obrigatorio = True

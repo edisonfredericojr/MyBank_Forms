@@ -4,7 +4,7 @@
     'Private Function ConsisteCpf() As Boolean
 
     '    If ValidarCpfCnpj() = False Then
-    '        Return False
+    '        Exit Sub
     '    End If
 
     '    Return True
@@ -179,6 +179,10 @@
 
     Private Sub CmdCadastrarConta_Click(sender As Object, e As EventArgs) Handles CmdCadastrarConta.Click
 
+        If Consiste() = False Then
+            Exit Sub
+        End If
+
         If OptCpf.Checked = True Then
 
             If ValidarCpf() = False Then
@@ -193,10 +197,6 @@
                 Exit Sub
             End If
 
-        End If
-
-        If Consiste() = False Then
-            Exit Sub
         End If
 
         'If _dadosConta Is Nothing Then (coloquei dentro do CONSISTE - apenas para estudo mantive o comentario
