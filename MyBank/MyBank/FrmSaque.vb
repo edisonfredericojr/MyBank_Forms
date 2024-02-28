@@ -29,7 +29,7 @@
 
     Private Sub FrmSaque_Load(sender As Object, e As EventArgs) Handles MyBase.Load
 
-        ValidacoesSistema.RemoverBotaoFechar(Me)
+        ValidacoesForm.RemoverBotaoFechar(Me)
 
         LblVlrSaldo.Text = (_dadosConta.Saldo.ToString("0.00"))
 

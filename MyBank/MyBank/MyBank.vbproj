@@ -135,7 +135,8 @@
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
     </Compile>
     <Compile Include="Transacao.vb" />
-    <Compile Include="ValidacoesSistema.vb" />
+    <Compile Include="ValidacoesCpfCnpj.vb" />
+    <Compile Include="ValidacoesForm.vb" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="FrmContaBancaria.resx">

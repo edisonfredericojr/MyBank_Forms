@@ -1,50 +1,63 @@
 ﻿Public Class FrmContaBancaria
-    Dim _dadosConta As ContaBancaria
+    '_dadosConta = Variável
+    '2 tipos de variavel - Tipos Primitivos (string, integer, decimal, boolean, date), Tipos Complexos = objetos em geral
+    'NULL => Ausência de valor 
+    'Dim nome As Date 'DEFAULT
 
-    'Private Function ConsisteCpf() As Boolean
+    Private _dadosConta As ContaBancaria
 
-    '    If ValidarCpfCnpj() = False Then
-    '        Exit Sub
-    '    End If
-
-    '    Return True
-
-    'End Function
     Private Function Consiste() As Boolean
 
-        'Dados Pessoais
+        Dim metodos As New Metodos
+        Dim msg As String = metodos.Valida_Controles(Me.Controls)
 
-        If String.IsNullOrWhiteSpace(TxtCpf.Text) Then
+        If msg <> "" Then
 
-            EMensagem.Msg("É necessário preencher o campo ""CPF / CNPJ""!", EMensagemBase.tipo_mensagem.AVISO, "Campo cpf")
-            'MsgBox("É necessário preencher o campo cpf.", MsgBoxStyle.Exclamation, "Campo cpf")
-            TxtCpf.Focus()
+            EMensagem.Msg("Os seguintes campos não foram preenchidos: " & vbNewLine & msg, EMensagemBase.tipo_mensagem.AVISO)
             Return False
 
         End If
 
-        If OptCpf.Checked AndAlso TxtCpf.Text.Length < 11 Then
+        'If OptCpf.Checked AndAlso TxtCpf.Text.Length < 11 Then
 
-            EMensagem.Msg("Informe um número de CPF válido com 11 digítos!", EMensagemBase.tipo_mensagem.AVISO, "Campo cpf")
-            TxtCpf.Focus()
-            Return False
+        '    EMensagem.Msg("Informe um número de CPF válido com 11 digítos!", EMensagemBase.tipo_mensagem.AVISO, "Campo cpf")
+        '    TxtCpf.Focus()
+        '    Return False
+
+        'End If
+
+        'If OptCnpj.Checked AndAlso TxtCpf.Text.Length < 14 Then
+
+        '    EMensagem.Msg("Informe um número de CNPJ válido com 14 digítos!", EMensagemBase.tipo_mensagem.AVISO)
+        '    TxtCpf.Focus()
+        '    Return False
+
+        'End If
+        'escopo de variaveis e funções
+        'privado, pulbico (global)
+        Dim validacao As New ValidacoesCpfCnpj()
+
+        If OptCpf.Checked = True Then
+
+            If validacao.ValidarCpf(TxtCpf.Text) = False Then
+
+                EMensagem.Msg("Digite um ""CPF / CNPJ"" válido!", EMensagemBase.tipo_mensagem.AVISO, "Campo cpf")
+                TxtCpf.Focus()
+                Return False
+
+            End If
 
         End If
 
-        If OptCnpj.Checked AndAlso TxtCpf.Text.Length < 14 Then
+        If OptCnpj.Checked = True Then
 
-            EMensagem.Msg("Informe um número de CNPJ válido com 14 digítos!", EMensagemBase.tipo_mensagem.AVISO)
-            TxtCpf.Focus()
-            Return False
+            If validacao.ValidarCnpj(TxtCpf.Text) = False Then
 
-        End If
+                EMensagem.Msg("Digite um ""CPF / CNPJ"" válido!", EMensagemBase.tipo_mensagem.AVISO, "Campo Cnpj")
+                TxtCpf.Focus()
+                Return False
 
-        If String.IsNullOrWhiteSpace(TxtNome.Text) Then
-
-            EMensagem.Msg("É necessário preencher o campo ""NOME""!", EMensagemBase.tipo_mensagem.AVISO, "Campo nome")
-            'MsgBox("É necessário preencher o campo nome.", MsgBoxStyle.Exclamation, "Campo nome")
-            TxtNome.Focus()
-            Return False
+            End If
 
         End If
 
@@ -53,24 +66,6 @@
             EMensagem.Msg("O nome deve conter pelo menos 03 caracteres e não pode consistir apenas de espaços!", EMensagemBase.tipo_mensagem.AVISO)
             'MsgBox("O nome deve conter pelo menos 03 caracteres e não pode consistir apenas de espaços!", MsgBoxStyle.Exclamation)
             TxtNome.Focus()
-            Return False
-
-        End If
-
-        If String.IsNullOrWhiteSpace(TxtEmail.Text) Then
-
-            EMensagem.Msg("É necessário preencher o campo ""E-MAIL""!", EMensagemBase.tipo_mensagem.AVISO, "Campo e-mail")
-            'MsgBox("É necessário preencher o campo nome.", MsgBoxStyle.Exclamation, "Campo nome")
-            TxtEmail.Focus()
-            Return False
-
-        End If
-
-        If Not IsNumeric(TxtCelular.Text) Then
-
-            EMensagem.Msg("É necessário preencher o campo ""CELULAR""!", EMensagemBase.tipo_mensagem.AVISO, "Campo celular")
-            'MsgBox("É necessário preencher o campo cpf.", MsgBoxStyle.Exclamation, "Campo cpf")
-            TxtCelular.Focus()
             Return False
 
         End If
@@ -93,64 +88,10 @@
 
         'Endereço
 
-        If Not IsNumeric(TxtCep.Text) Then
-
-            EMensagem.Msg("É necessário preencher o campo ""CEP""!", EMensagemBase.tipo_mensagem.AVISO, "Campo cep")
-            'MsgBox("É necessário preencher o campo cpf.", MsgBoxStyle.Exclamation, "Campo cpf")
-            TxtCep.Focus()
-            Return False
-
-        End If
-
         If TxtCep.Text.Length < 8 Then
 
             EMensagem.Msg("Informe um número de CEP válido com 08 digítos!", EMensagemBase.tipo_mensagem.AVISO, "Campo cep")
             TxtCep.Focus()
-            Return False
-
-        End If
-
-        If String.IsNullOrWhiteSpace(TxtEndereco.Text) Then
-
-            EMensagem.Msg("É necessário preencher o campo ""ENDEREÇO""!", EMensagemBase.tipo_mensagem.AVISO, "Campo endereço")
-            'MsgBox("É necessário preencher o campo nome.", MsgBoxStyle.Exclamation, "Campo nome")
-            TxtEndereco.Focus()
-            Return False
-
-        End If
-
-        If Not IsNumeric(TxtNumero.Text) Then
-
-            EMensagem.Msg("É necessário preencher o campo ""NUMERO""!", EMensagemBase.tipo_mensagem.AVISO, "Campo número")
-            'MsgBox("É necessário preencher o campo cpf.", MsgBoxStyle.Exclamation, "Campo cpf")
-            TxtNumero.Focus()
-            Return False
-
-        End If
-
-        If String.IsNullOrWhiteSpace(TxtBairro.Text) Then
-
-            EMensagem.Msg("É necessário preencher o campo ""BAIRRO""!", EMensagemBase.tipo_mensagem.AVISO, "Campo bairro")
-            'MsgBox("É necessário preencher o campo nome.", MsgBoxStyle.Exclamation, "Campo nome")
-            TxtBairro.Focus()
-            Return False
-
-        End If
-
-        If String.IsNullOrWhiteSpace(TxtCidade.Text) Then
-
-            EMensagem.Msg("É necessário preencher o campo ""CIDADE""!", EMensagemBase.tipo_mensagem.AVISO, "Campo cidade")
-            'MsgBox("É necessário preencher o campo nome.", MsgBoxStyle.Exclamation, "Campo nome")
-            TxtCidade.Focus()
-            Return False
-
-        End If
-
-        If String.IsNullOrWhiteSpace(CmbEstado.Text) Then
-
-            EMensagem.Msg("É necessário preencher o campo ""ESTADO""!", EMensagemBase.tipo_mensagem.AVISO, "Campo estado")
-            'MsgBox("É necessário preencher o campo nome.", MsgBoxStyle.Exclamation, "Campo nome")
-            CmbEstado.Focus()
             Return False
 
         End If
@@ -183,24 +124,7 @@
             Exit Sub
         End If
 
-        If OptCpf.Checked = True Then
-
-            If ValidarCpf() = False Then
-                Exit Sub
-            End If
-
-        End If
-
-        If OptCnpj.Checked = True Then
-
-            If ValidarCnpj() = False Then
-                Exit Sub
-            End If
-
-        End If
-
         'If _dadosConta Is Nothing Then (coloquei dentro do CONSISTE - apenas para estudo mantive o comentario
-
         _dadosConta = New ContaBancaria(TxtNome.Text, TxtCpf.Text, 0.00)
 
         LblNumeroConta.Text = (_dadosConta.Numero.ToString())
@@ -268,31 +192,6 @@
 
         ' Remove espaços em branco extras no início e no final da entrada
         Dim textoSemEspacos = TxtNome.Text.Trim()
-
-    End Sub
-
-    Private Sub TxtNome_KeyPress(sender As Object, e As KeyPressEventArgs) Handles TxtNome.KeyPress
-
-        ' Verifica se o caractere digitado não é uma letra ou espaço.
-
-        If Not Char.IsLetter(e.KeyChar) AndAlso Not Char.IsWhiteSpace(e.KeyChar) AndAlso e.KeyChar <> ControlChars.Back Then
-
-            ' Se não for uma letra, espaço ou tecla de backspace, cancela a entrada.
-            e.Handled = True
-
-        End If
-
-    End Sub
-
-    Private Sub TxtCpf_KeyPress(sender As Object, e As KeyPressEventArgs) Handles TxtCpf.KeyPress
-
-        ' Verifique se o caractere digitado não é um número (0-9) ou o backspace.
-        If Not Char.IsDigit(e.KeyChar) AndAlso e.KeyChar <> ControlChars.Back Then
-
-            ' Caractere inválido, não permita que ele seja inserido.
-            e.Handled = True
-
-        End If
 
     End Sub
 
@@ -410,96 +309,6 @@
 
     End Sub
 
-    Private Sub FrmContaBancaria_KeyPress(sender As Object, e As KeyPressEventArgs) Handles MyBase.KeyPress
-        If e.KeyChar = Convert.ToChar(13) Then
-            e.Handled = True
-            System.Windows.Forms.SendKeys.Send("{TAB}")
-        End If
-    End Sub
-
-    Private Sub TxtCelular_KeyPress(sender As Object, e As KeyPressEventArgs) Handles TxtCelular.KeyPress
-        ' Verifique se o caractere digitado não é um número (0-9) ou o backspace.
-        If Not Char.IsDigit(e.KeyChar) AndAlso e.KeyChar <> ControlChars.Back Then
-
-            ' Caractere inválido, não permita que ele seja inserido.
-            e.Handled = True
-
-        End If
-    End Sub
-
-    Private Sub TxtTelefone_KeyPress(sender As Object, e As KeyPressEventArgs) Handles TxtTelefone.KeyPress
-
-        ' Verifique se o caractere digitado não é um número (0-9) ou o backspace.
-        If Not Char.IsDigit(e.KeyChar) AndAlso e.KeyChar <> ControlChars.Back Then
-
-            ' Caractere inválido, não permita que ele seja inserido.
-            e.Handled = True
-
-        End If
-
-    End Sub
-
-    Private Sub TxtCep_KeyPress(sender As Object, e As KeyPressEventArgs) Handles TxtCep.KeyPress
-
-        ' Verifique se o caractere digitado não é um número (0-9) ou o backspace.
-        If Not Char.IsDigit(e.KeyChar) AndAlso e.KeyChar <> ControlChars.Back Then
-
-            ' Caractere inválido, não permita que ele seja inserido.
-            e.Handled = True
-
-        End If
-
-    End Sub
-
-    Private Sub TxtNumero_KeyPress(sender As Object, e As KeyPressEventArgs) Handles TxtNumero.KeyPress
-
-        ' Verifique se o caractere digitado não é um número (0-9) ou o backspace.
-        If Not Char.IsDigit(e.KeyChar) AndAlso e.KeyChar <> ControlChars.Back Then
-
-            ' Caractere inválido, não permita que ele seja inserido.
-            e.Handled = True
-
-        End If
-
-    End Sub
-
-    Private Sub CmbEstado_KeyPress(sender As Object, e As KeyPressEventArgs) Handles CmbEstado.KeyPress
-
-        ' Verifica se o caractere digitado não é uma letra ou espaço.
-
-        If Not Char.IsLetter(e.KeyChar) AndAlso Not Char.IsWhiteSpace(e.KeyChar) AndAlso e.KeyChar <> ControlChars.Back Then
-
-            ' Se não for uma letra, espaço ou tecla de backspace, cancela a entrada.
-            e.Handled = True
-
-        End If
-
-    End Sub
-
-    Private Sub CmbConta_KeyPress(sender As Object, e As KeyPressEventArgs) Handles CmbConta.KeyPress
-
-        ' Verifique se o caractere digitado não é um número (0-9) ou o backspace.
-        If Not Char.IsDigit(e.KeyChar) AndAlso e.KeyChar <> ControlChars.Back Then
-
-            ' Caractere inválido, não permita que ele seja inserido.
-            e.Handled = True
-
-        End If
-
-    End Sub
-
-    Private Sub TxtAgencia_KeyPress(sender As Object, e As KeyPressEventArgs) Handles TxtAgencia.KeyPress
-
-        ' Verifique se o caractere digitado não é um número (0-9) ou o backspace.
-        If Not Char.IsDigit(e.KeyChar) AndAlso e.KeyChar <> ControlChars.Back Then
-
-            ' Caractere inválido, não permita que ele seja inserido.
-            e.Handled = True
-
-        End If
-
-    End Sub
-
     Private Sub PicFoto_Click(sender As Object, e As EventArgs) Handles PicFoto.Click
 
         ' Cria uma instância do OpenFileDialog
@@ -524,169 +333,5 @@
         End If
 
     End Sub
-
-    Private Sub PicFoto_MouseEnter(sender As Object, e As EventArgs) Handles PicFoto.MouseEnter
-
-        ' Altera o cursor do mouse para uma mão ao passar por cima da PictureBox
-        Me.Cursor = Cursors.Hand
-
-    End Sub
-
-    Private Sub PicFoto_MouseLeave(sender As Object, e As EventArgs) Handles PicFoto.MouseLeave
-
-        ' Restaura o cursor do mouse ao sair da PictureBox
-        Me.Cursor = Cursors.Default
-
-    End Sub
-
-    Private Function ValidarCpf()
-
-        Dim cpf As String = TxtCpf.Text
-        Dim cpf_digito_01 As String = cpf.Substring(0, 1)
-        Dim cpf_digito_02 As String = cpf.Substring(1, 1)
-        Dim cpf_digito_03 As String = cpf.Substring(2, 1)
-        Dim cpf_digito_04 As String = cpf.Substring(3, 1)
-        Dim cpf_digito_05 As String = cpf.Substring(4, 1)
-        Dim cpf_digito_06 As String = cpf.Substring(5, 1)
-        Dim cpf_digito_07 As String = cpf.Substring(6, 1)
-        Dim cpf_digito_08 As String = cpf.Substring(7, 1)
-        Dim cpf_digito_09 As String = cpf.Substring(8, 1)
-        Dim cpf_digito_verificador_01 As String = cpf.Substring(9, 1)
-        Dim cpf_digito_verificador_02 As String = cpf.Substring(10, 1)
-        Dim soma_cpf_dig_verificador_01, soma_cpf_dig_verificador_02 As String
-
-        'Algoritimo para validar o primeiro digito verificador do CPF :
-        'Multiplica-se os 09 primeiros dígitos do CPF pela sequência decrescente de números de 10 à 02:
-        '10,9,8,7,6,7,4,3,2
-
-        soma_cpf_dig_verificador_01 = (cpf_digito_01 * 10) + (cpf_digito_02 * 9) + (cpf_digito_03 * 8) + (cpf_digito_04 * 7) +
-                                      (cpf_digito_05 * 6) + (cpf_digito_06 * 5) + (cpf_digito_07 * 4) + (cpf_digito_08 * 3) + (cpf_digito_09 * 2)
-
-        Dim sobra_cpf_dig_verificador_01 As String = (soma_cpf_dig_verificador_01 * 10) Mod 11
-
-        If sobra_cpf_dig_verificador_01 = 10 Then
-
-            sobra_cpf_dig_verificador_01 = 0
-
-        End If
-
-        If sobra_cpf_dig_verificador_01 <> cpf_digito_verificador_01 Then
-
-            EMensagem.Msg("Digite um ""CPF / CNPJ"" válido!", EMensagemBase.tipo_mensagem.AVISO, "Campo cpf")
-            TxtCpf.Focus()
-            Return False
-
-        End If
-
-        'Algoritimo para validar o segundo digito verificador do CPF :
-        'Multiplica-se os 09 primeiros dígitos E o primeiro digito verificador do CPF,
-        'pela sequência decrescente de números de 11 à 02:
-        '11,10,9,8,7,6,7,4,3,2
-
-        soma_cpf_dig_verificador_02 = (cpf_digito_01 * 11) + (cpf_digito_02 * 10) + (cpf_digito_03 * 9) +
-                                      (cpf_digito_04 * 8) + (cpf_digito_05 * 7) + (cpf_digito_06 * 6) +
-                                      (cpf_digito_07 * 5) + (cpf_digito_08 * 4) + (cpf_digito_09 * 3) + (cpf_digito_verificador_01 * 2)
-
-        Dim sobra_cpf_dig_verificador_02 As String = (soma_cpf_dig_verificador_02 * 10) Mod 11
-
-        If sobra_cpf_dig_verificador_02 = 10 Then
-
-            sobra_cpf_dig_verificador_02 = 0
-
-        End If
-
-        If sobra_cpf_dig_verificador_02 <> cpf_digito_verificador_02 Then
-
-            EMensagem.Msg("Digite um ""CPF / CNPJ"" válido!", EMensagemBase.tipo_mensagem.AVISO, "Campo cpf")
-            TxtCpf.Focus()
-            Return False
-
-        End If
-
-        Return True
-
-    End Function
-
-    Private Function ValidarCnpj()
-
-        Dim cnpj As String = TxtCpf.Text
-        Dim cnpj_digito_01 As String = cnpj.Substring(0, 1)
-        Dim cnpj_digito_02 As String = cnpj.Substring(1, 1)
-        Dim cnpj_digito_03 As String = cnpj.Substring(2, 1)
-        Dim cnpj_digito_04 As String = cnpj.Substring(3, 1)
-        Dim cnpj_digito_05 As String = cnpj.Substring(4, 1)
-        Dim cnpj_digito_06 As String = cnpj.Substring(5, 1)
-        Dim cnpj_digito_07 As String = cnpj.Substring(6, 1)
-        Dim cnpj_digito_08 As String = cnpj.Substring(7, 1)
-        Dim cnpj_digito_09 As String = cnpj.Substring(8, 1)
-        Dim cnpj_digito_10 As String = cnpj.Substring(9, 1)
-        Dim cnpj_digito_11 As String = cnpj.Substring(10, 1)
-        Dim cnpj_digito_12 As String = cnpj.Substring(11, 1)
-        Dim cnpj_dig_vericador_01 As String = cnpj.Substring(12, 1)
-        Dim cnpj_dig_vericador_02 As String = cnpj.Substring(13, 1)
-        Dim soma_cnpj_dig_verificador_01, soma_cnpj_dig_verificador_02 As String
-
-        'Algoritimo para validar o primeiro digito verificar de CNPJ:
-        'Distribua os 12 primeiros dígitos do CNPJ, multiplicando-os na sequencia:
-        '5,4,3,2,9,8,7,6,5,4,3,2
-
-        soma_cnpj_dig_verificador_01 = (cnpj_digito_01 * 5) + (cnpj_digito_02 * 4) + (cnpj_digito_03 * 3) + (cnpj_digito_04 * 2) +
-                              (cnpj_digito_05 * 9) + (cnpj_digito_06 * 8) + (cnpj_digito_07 * 7) + (cnpj_digito_08 * 6) +
-                              (cnpj_digito_09 * 5) + (cnpj_digito_10 * 4) + (cnpj_digito_11 * 3) + (cnpj_digito_12 * 2)
-
-        Dim sobra_cnpj_dig_verificador_01 As String = soma_cnpj_dig_verificador_01 Mod 11
-
-        If sobra_cnpj_dig_verificador_01 < 2 Then
-
-            sobra_cnpj_dig_verificador_01 = 0
-
-        Else
-
-            sobra_cnpj_dig_verificador_01 = (11 - (sobra_cnpj_dig_verificador_01))
-
-        End If
-
-        If sobra_cnpj_dig_verificador_01 <> cnpj_dig_vericador_01 Then
-
-            EMensagem.Msg("Digite um ""CPF / CNPJ"" válido!", EMensagemBase.tipo_mensagem.AVISO, "Campo cpf")
-            TxtCpf.Focus()
-            Return False
-
-        End If
-
-        'Algoritimo para validar o segundo digito verificar de CNPJ:
-        'Distribua os 12 primeiros dígitos E o primeiro digito verificador do CNPJ , multiplicando-os na sequencia:
-        '6,5,4,3,2,9,8,7,6,5,4,3,2
-
-        soma_cnpj_dig_verificador_02 = (cnpj_digito_01 * 6) + (cnpj_digito_02 * 5) + (cnpj_digito_03 * 4) + (cnpj_digito_04 * 3) +
-                                (cnpj_digito_05 * 2) + (cnpj_digito_06 * 9) + (cnpj_digito_07 * 8) + (cnpj_digito_08 * 7) +
-                                (cnpj_digito_09 * 6) + (cnpj_digito_10 * 5) + (cnpj_digito_11 * 4) + (cnpj_digito_12 * 3) +
-                                (cnpj_dig_vericador_01 * 2)
-
-        'Dim sobra_cnpj_dig_verificador_02 As String = (soma_cnpj_dig_verificador_02 / 11) Mod 11
-
-        Dim sobra_cnpj_dig_verificador_02 As String = soma_cnpj_dig_verificador_02 Mod 11
-
-        If sobra_cnpj_dig_verificador_02 < 2 Then
-
-            sobra_cnpj_dig_verificador_02 = 0
-
-        Else
-
-            sobra_cnpj_dig_verificador_02 = (11 - (sobra_cnpj_dig_verificador_02))
-
-        End If
-
-        If sobra_cnpj_dig_verificador_02 <> cnpj_dig_vericador_02 Then
-
-            EMensagem.Msg("Digite um ""CPF / CNPJ"" válido!", EMensagemBase.tipo_mensagem.AVISO, "Campo cpf")
-            TxtCpf.Focus()
-            Return False
-
-        End If
-
-        Return True
-
-    End Function
 
 End Class
