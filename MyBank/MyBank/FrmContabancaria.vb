@@ -9,11 +9,11 @@
     Private Function Consiste() As Boolean
 
         Dim metodos As New Metodos
-        Dim msg As String = metodos.Valida_Controles(Me.Controls)
+        Dim valida_campos As String = metodos.Valida_Controles(Me.Controls)
 
-        If msg <> "" Then
+        If valida_campos <> "" Then
 
-            EMensagem.Msg("Os seguintes campos não foram preenchidos: " & vbNewLine & msg, EMensagemBase.tipo_mensagem.AVISO)
+            EMensagem.Msg("Os seguintes campos não foram preenchidos: " & vbNewLine & valida_campos, EMensagemBase.tipo_mensagem.AVISO)
             Return False
 
         End If
@@ -70,7 +70,7 @@
 
         End If
 
-        If TxtCelular.Text.Length < 11 Then
+        If TxtCelular.Text.Length <> 11 Then
 
             EMensagem.Msg("Informe um número de celular válido com (DDD) + 09 números!", EMensagemBase.tipo_mensagem.AVISO, "Campo celular")
             TxtCelular.Focus()
@@ -88,7 +88,9 @@
 
         'Endereço
 
-        If TxtCep.Text.Length < 8 Then
+        Dim cep As String = RetornaNumeros(TxtCep.Text)
+
+        If cep.Length <> 8 Then
 
             EMensagem.Msg("Informe um número de CEP válido com 08 digítos!", EMensagemBase.tipo_mensagem.AVISO, "Campo cep")
             TxtCep.Focus()
@@ -96,7 +98,7 @@
 
         End If
 
-        If CmbEstado.Text.Length < 2 Then
+        If CmbEstado.Text.Length <> 2 Then
 
             EMensagem.Msg("Informe um Estado com 02 caracteres válidos!", EMensagemBase.tipo_mensagem.AVISO, "Campo estado")
             CmbEstado.Focus()

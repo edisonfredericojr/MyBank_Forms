@@ -5,7 +5,9 @@
 
         'Dim cpf As String = TxtCpf.Text
 
-        If cpf.Length < 11 Then
+        cpf = RetornaNumeros(cpf)
+
+        If cpf.Length <> 11 Then
 
             Return False
 
@@ -76,7 +78,9 @@
 
     Public Function ValidarCnpj(cnpj As String)
 
-        If cnpj.Length < 14 Then
+        cnpj = RetornaNumeros(cnpj)
+
+        If cnpj.Length <> 14 Then
 
             Return False
 
