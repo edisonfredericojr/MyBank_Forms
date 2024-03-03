@@ -5,6 +5,7 @@
     'Dim nome As Date 'DEFAULT
 
     Private _dadosConta As ContaBancaria
+    Private _cadClientes As New CadastroClientes
 
     Private Function Consiste() As Boolean
 
@@ -18,7 +19,7 @@
 
         End If
 
-        'If OptCpf.Checked AndAlso TxtCpf.Text.Length < 11 Then
+        'If OptCpf.Checked AndAlso _dadosclientes.CpfCnpj.Length < 11 Then
 
         '    EMensagem.Msg("Informe um número de CPF válido com 11 digítos!", EMensagemBase.tipo_mensagem.AVISO, "Campo cpf")
         '    TxtCpf.Focus()
@@ -35,11 +36,36 @@
         'End If
         'escopo de variaveis e funções
         'privado, pulbico (global)
-        Dim validacao As New ValidacoesCpfCnpj()
+
+        'Variaves dados pessoais
+        _cadClientes.CpfCnpj = RetornaNumeros(TxtCpf.Text)
+        _cadClientes.Proprietario = TxtNome.Text
+        _cadClientes.Email = TxtEmail.Text
+        _cadClientes.Telefone = RetornaNumeros(TxtTelefone.Text)
+        _cadClientes.Celular = RetornaNumeros(TxtCelular.Text)
+        _cadClientes.Foto = PicFoto.ImageLocation
+
+        'Variaveis Endereço
+        _cadClientes.Cep = RetornaNumeros(TxtCep.Text)
+        _cadClientes.Endereco = TxtEndereco.Text
+        _cadClientes.Numero = RetornaNumeros(TxtNumero.Text)
+        _cadClientes.Complemento = TxtComplemento.Text
+        _cadClientes.Referencia = TxtReferencia.Text
+        _cadClientes.Bairro = TxtBairro.Text
+        _cadClientes.Cidade = TxtCidade.Text
+        _cadClientes.Estado = CmbEstado.Text
+
+        'Variaveis dados da conta bancária
+
+        _cadClientes.TipoConta = CmbTipoConta.Text
+        _cadClientes.TipoCliente = CmbTipoCliente.Text
+        _cadClientes.Agencia = RetornaNumeros(TxtAgencia.Text)
+
+        Dim validacao As New ValidacoesCadastrais()
 
         If OptCpf.Checked = True Then
 
-            If validacao.ValidarCpf(TxtCpf.Text) = False Then
+            If validacao.ValidarCpf(_cadClientes.CpfCnpj) = False Then
 
                 EMensagem.Msg("Digite um ""CPF / CNPJ"" válido!", EMensagemBase.tipo_mensagem.AVISO, "Campo cpf")
                 TxtCpf.Focus()
@@ -51,7 +77,7 @@
 
         If OptCnpj.Checked = True Then
 
-            If validacao.ValidarCnpj(TxtCpf.Text) = False Then
+            If validacao.ValidarCnpj(_cadClientes.CpfCnpj) = False Then
 
                 EMensagem.Msg("Digite um ""CPF / CNPJ"" válido!", EMensagemBase.tipo_mensagem.AVISO, "Campo Cnpj")
                 TxtCpf.Focus()
@@ -61,7 +87,7 @@
 
         End If
 
-        If TxtNome.Text.Length < 3 OrElse TxtNome.Text.All(Function(c) c = " "c) Then
+        If validacao.ValidarNome(_cadClientes.Proprietario) = False Then
 
             EMensagem.Msg("O nome deve conter pelo menos 03 caracteres e não pode consistir apenas de espaços!", EMensagemBase.tipo_mensagem.AVISO)
             'MsgBox("O nome deve conter pelo menos 03 caracteres e não pode consistir apenas de espaços!", MsgBoxStyle.Exclamation)
@@ -70,7 +96,7 @@
 
         End If
 
-        If TxtCelular.Text.Length <> 11 Then
+        If validacao.ValidarNumeroTelefone(_cadClientes.Celular) = False Then
 
             EMensagem.Msg("Informe um número de celular válido com (DDD) + 09 números!", EMensagemBase.tipo_mensagem.AVISO, "Campo celular")
             TxtCelular.Focus()
@@ -78,19 +104,12 @@
 
         End If
 
-        If _dadosConta IsNot Nothing Then
-
-            EMensagem.Msg("Conta já cadastrada! Número da conta: " & _dadosConta.Numero, EMensagemBase.tipo_mensagem.AVISO)
-            'MsgBox("Conta já cadastrada. Número da conta: " & _dadosConta.Numero, MsgBoxStyle.Information, "Cadastro de conta")
-            Return False
-
-        End If
-
         'Endereço
 
-        Dim cep As String = RetornaNumeros(TxtCep.Text)
+        '_dadosCliente = New CadastroClientes
+        '_cep = RetornaNumeros(TxtCep.Text)
 
-        If cep.Length <> 8 Then
+        If validacao.ValidarCep(_cadClientes.Cep) = False Then
 
             EMensagem.Msg("Informe um número de CEP válido com 08 digítos!", EMensagemBase.tipo_mensagem.AVISO, "Campo cep")
             TxtCep.Focus()
@@ -98,15 +117,23 @@
 
         End If
 
-        If CmbEstado.Text.Length <> 2 Then
+        'If CmbEstado.Text.Length <> 2 Then
 
-            EMensagem.Msg("Informe um Estado com 02 caracteres válidos!", EMensagemBase.tipo_mensagem.AVISO, "Campo estado")
-            CmbEstado.Focus()
+        '    EMensagem.Msg("Informe um Estado com 02 caracteres válidos!", EMensagemBase.tipo_mensagem.AVISO, "Campo estado")
+        '    CmbEstado.Focus()
+        '    Return False
+
+        'End If
+
+        'Dados bancários
+
+        If _dadosConta IsNot Nothing Then
+
+            EMensagem.Msg("Conta já cadastrada! Número da conta: " & _dadosConta.NumeroContaBancaria, EMensagemBase.tipo_mensagem.AVISO)
+            'MsgBox("Conta já cadastrada. Número da conta: " & _dadosConta.Numero, MsgBoxStyle.Information, "Cadastro de conta")
             Return False
 
         End If
-
-        'Dados bancários
 
         'If TxtAgencia.Text.Length < 4 Then
 
@@ -120,6 +147,10 @@
 
     End Function
 
+    'Private Function _dadosclientes() As CadastroClientes
+    '    Throw New NotImplementedException()
+    'End Function
+
     Private Sub CmdCadastrarConta_Click(sender As Object, e As EventArgs) Handles CmdCadastrarConta.Click
 
         If Consiste() = False Then
@@ -127,11 +158,12 @@
         End If
 
         'If _dadosConta Is Nothing Then (coloquei dentro do CONSISTE - apenas para estudo mantive o comentario
-        _dadosConta = New ContaBancaria(TxtNome.Text, TxtCpf.Text, 0.00)
+        _dadosConta = New ContaBancaria(_cadClientes.Proprietario, _cadClientes.CpfCnpj, 0.00)
 
-        LblNumeroConta.Text = (_dadosConta.Numero.ToString())
+        LblNumeroConta.Text = (_dadosConta.NumeroContaBancaria.ToString())
+        '_cadClientes.NumeroConta = (_dadosConta.NumeroContaBancaria)
         'MsgBox("Numero da conta é: " & _dadosConta.Numero, MsgBoxStyle.Information)
-        EMensagem.Msg("Conta bancária cadastrada com sucesso, número: " & _dadosConta.Numero, EMensagemBase.tipo_mensagem.INFORMACAO)
+        EMensagem.Msg("Conta bancária cadastrada com sucesso, número: " & _dadosConta.NumeroContaBancaria, EMensagemBase.tipo_mensagem.INFORMACAO)
 
         LblNumeroConta.Enabled = True
         CmdSacar.Enabled = True
@@ -283,7 +315,7 @@
             'LblCNPJ.Visible = False
             LblRazaoSocial.Visible = False
 
-            TxtCpf.MaxLength = 11
+            'TxtCpf.MaxLength = 14
             TxtCpf.Text = String.Empty
             TxtCpf.Focus()
             ''ChkCpfCnpj.Text = "Pessoa jurídica"
@@ -302,7 +334,7 @@
             'LblCpf.Visible = False
             LblNome.Visible = False
 
-            TxtCpf.MaxLength = 14
+            'TxtCpf.MaxLength = 18
             TxtCpf.Text = String.Empty
             TxtCpf.Focus()
             ''ChkCpfCnpj.Text = "Pessoa física"
@@ -333,6 +365,36 @@
             PicFoto.Image = Image.FromFile(caminhoDaImagem)
 
         End If
+
+    End Sub
+
+    Private Sub CmdNovoCadastro_Click(sender As Object, e As EventArgs) Handles CmdNovoCadastro.Click
+        LimparCamposNovoCadastro()
+    End Sub
+
+    Private Sub LimparCamposNovoCadastro()
+
+        CmbConta.Focus()
+
+        CmbConta.Text = String.Empty
+        LblNumeroConta.Text = "Não Cadastrada"
+        TxtCpf.Text = String.Empty
+        TxtNome.Text = String.Empty
+        TxtEmail.Text = String.Empty
+        TxtTelefone.Text = String.Empty
+        TxtCelular.Text = String.Empty
+        PicFoto.Text = String.Empty
+        TxtCep.Text = String.Empty
+        TxtEndereco.Text = String.Empty
+        TxtNumero.Text = String.Empty
+        TxtComplemento.Text = String.Empty
+        TxtReferencia.Text = String.Empty
+        TxtBairro.Text = String.Empty
+        TxtCidade.Text = String.Empty
+        CmbEstado.Text = String.Empty
+        CmbTipoConta.Text = String.Empty
+        CmbTipoCliente.Text = String.Empty
+        TxtAgencia.Text = String.Empty
 
     End Sub
 

@@ -99,6 +99,7 @@
     <Import Include="System.Threading.Tasks" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="CadastroClientes.vb" />
     <Compile Include="ContaBancaria.vb" />
     <Compile Include="FrmContaBancaria.designer.vb">
       <DependentUpon>FrmContaBancaria.vb</DependentUpon>
@@ -135,7 +136,7 @@
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
     </Compile>
     <Compile Include="Transacao.vb" />
-    <Compile Include="ValidacoesCpfCnpj.vb" />
+    <Compile Include="ValidacoesCadastrais.vb" />
     <Compile Include="ValidacoesForm.vb" />
   </ItemGroup>
   <ItemGroup>

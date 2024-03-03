@@ -82,6 +82,7 @@ Partial Class FrmContaBancaria
         Me.EToolStripButton1 = New EcleticaBox.EToolStripButton()
         Me.CmdSair = New EcleticaBox.EToolStripButton()
         Me.MenuBotoes = New EcleticaBox.EMenustrip()
+        Me.CmdNovoCadastro = New EcleticaBox.EToolStripButton()
         Me.GrpNome.SuspendLayout()
         Me.GroupBox3.SuspendLayout()
         Me.GroupBox2.SuspendLayout()
@@ -237,6 +238,7 @@ Partial Class FrmContaBancaria
         'LblNumeroConta
         '
         Me.LblNumeroConta.BackColor = System.Drawing.Color.White
+        Me.LblNumeroConta.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.LblNumeroConta.Enabled = False
         Me.LblNumeroConta.Font = New System.Drawing.Font("Arial", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.LblNumeroConta.ForeColor = System.Drawing.Color.Black
@@ -320,7 +322,7 @@ Partial Class FrmContaBancaria
         Me.CmbEstado.ForeColor = System.Drawing.Color.Black
         Me.CmbEstado.FormattingEnabled = True
         Me.CmbEstado.ItemHeight = 15
-        Me.CmbEstado.Items.AddRange(New Object() {"AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO", "MT", "MA", "MS", "MG", "PA", "PB", "PR", "PE", "PI", "RJ", "RN", "RS", "RO", "RR", "SC", "SP", "SE", "TO"})
+        Me.CmbEstado.Items.AddRange(New Object() {"", "AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO", "MT", "MA", "MS", "MG", "PA", "PB", "PR", "PE", "PI", "RJ", "RN", "RS", "RO", "RR", "SC", "SP", "SE", "TO"})
         Me.CmbEstado.Location = New System.Drawing.Point(636, 162)
         Me.CmbEstado.MaxLength = 2
         Me.CmbEstado.Name = "CmbEstado"
@@ -918,7 +920,7 @@ Partial Class FrmContaBancaria
         Me.TxtCpf.ForeColor = System.Drawing.Color.Black
         Me.TxtCpf.FormatacaoObrigatoria = True
         Me.TxtCpf.Location = New System.Drawing.Point(141, 35)
-        Me.TxtCpf.MaxLength = 14
+        Me.TxtCpf.MaxLength = 18
         Me.TxtCpf.Name = "TxtCpf"
         Me.TxtCpf.NomeAmigavel = "CPF / CNPJ"
         Me.TxtCpf.Obrigatorio = True
@@ -971,6 +973,7 @@ Partial Class FrmContaBancaria
         Me.CmbConta.Coluna = Nothing
         Me.CmbConta.DisplayMember = "Value"
         Me.CmbConta.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed
+        Me.CmbConta.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.CmbConta.ExibirBotaoRefresh = False
         Me.CmbConta.Font = New System.Drawing.Font("Arial", 9.0!)
         Me.CmbConta.ForeColor = System.Drawing.Color.Black
@@ -1079,11 +1082,11 @@ Partial Class FrmContaBancaria
         Me.CmdCadastrarConta.ImageTransparentColor = System.Drawing.Color.Magenta
         Me.CmdCadastrarConta.Margin = New System.Windows.Forms.Padding(3, 0, 3, 0)
         Me.CmdCadastrarConta.Name = "CmdCadastrarConta"
-        Me.CmdCadastrarConta.Size = New System.Drawing.Size(89, 57)
-        Me.CmdCadastrarConta.Text = "&Cadastrar conta"
+        Me.CmdCadastrarConta.Size = New System.Drawing.Size(75, 57)
+        Me.CmdCadastrarConta.Text = "&Gravar conta"
         Me.CmdCadastrarConta.TextAlign = System.Drawing.ContentAlignment.BottomCenter
         Me.CmdCadastrarConta.TextImageRelation = System.Windows.Forms.TextImageRelation.Overlay
-        Me.CmdCadastrarConta.ToolTipText = "Cadastre uma conta bancária"
+        Me.CmdCadastrarConta.ToolTipText = "Grava as informações da conta bancária"
         '
         'CmdDepositar
         '
@@ -1158,16 +1161,31 @@ Partial Class FrmContaBancaria
         Me.MenuBotoes.CanOverflow = False
         Me.MenuBotoes.Dock = System.Windows.Forms.DockStyle.Bottom
         Me.MenuBotoes.GripStyle = System.Windows.Forms.ToolStripGripStyle.Hidden
-        Me.MenuBotoes.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.CmdCadastrarConta, Me.CmdDepositar, Me.CmdSacar, Me.EToolStripButton1, Me.CmdSair})
+        Me.MenuBotoes.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.CmdNovoCadastro, Me.CmdCadastrarConta, Me.CmdDepositar, Me.CmdSacar, Me.EToolStripButton1, Me.CmdSair})
         Me.MenuBotoes.ItensCentralizados = True
         Me.MenuBotoes.Location = New System.Drawing.Point(0, 694)
         Me.MenuBotoes.Name = "MenuBotoes"
-        Me.MenuBotoes.Padding = New System.Windows.Forms.Padding(730, 0, 1, 0)
+        Me.MenuBotoes.Padding = New System.Windows.Forms.Padding(693, 0, 1, 0)
         Me.MenuBotoes.Size = New System.Drawing.Size(1884, 57)
         Me.MenuBotoes.Stretch = True
         Me.MenuBotoes.TabIndex = 0
         Me.MenuBotoes.TabStop = True
         Me.MenuBotoes.Text = "EMenustrip1"
+        '
+        'CmdNovoCadastro
+        '
+        Me.CmdNovoCadastro.Font = New System.Drawing.Font("Arial", 8.0!)
+        Me.CmdNovoCadastro.ForeColor = System.Drawing.Color.Black
+        Me.CmdNovoCadastro.Image = CType(resources.GetObject("CmdNovoCadastro.Image"), System.Drawing.Image)
+        Me.CmdNovoCadastro.ImageAlign = System.Drawing.ContentAlignment.TopCenter
+        Me.CmdNovoCadastro.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None
+        Me.CmdNovoCadastro.ImageTransparentColor = System.Drawing.Color.Magenta
+        Me.CmdNovoCadastro.Margin = New System.Windows.Forms.Padding(3, 0, 3, 0)
+        Me.CmdNovoCadastro.Name = "CmdNovoCadastro"
+        Me.CmdNovoCadastro.Size = New System.Drawing.Size(82, 57)
+        Me.CmdNovoCadastro.Text = "&Novo cadastro"
+        Me.CmdNovoCadastro.TextAlign = System.Drawing.ContentAlignment.BottomCenter
+        Me.CmdNovoCadastro.TextImageRelation = System.Windows.Forms.TextImageRelation.Overlay
         '
         'FrmContaBancaria
         '
@@ -1261,4 +1279,5 @@ Partial Class FrmContaBancaria
     Friend WithEvents EToolStripButton1 As EToolStripButton
     Friend WithEvents CmdSair As EToolStripButton
     Friend WithEvents MenuBotoes As EMenustrip
+    Friend WithEvents CmdNovoCadastro As EToolStripButton
 End Class

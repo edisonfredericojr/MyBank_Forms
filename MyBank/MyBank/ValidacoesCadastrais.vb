@@ -1,4 +1,4 @@
-﻿Public Class ValidacoesCpfCnpj
+﻿Public Class ValidacoesCadastrais
     Public Function ValidarCpf(cpf As String)
         'Object Null Reference - Objeto não está instanciado, ou seja, o valor dele é NULL
         'NULL É DIFERENTE DE VAZIO!!!!!!!!!!!!!!!!
@@ -158,6 +158,42 @@
 
             'EMensagem.Msg("Digite um ""CPF / CNPJ"" válido!", EMensagemBase.tipo_mensagem.AVISO, "Campo cpf")
             'TxtCpf.Focus()
+            Return False
+
+        End If
+
+        Return True
+
+    End Function
+
+    Public Function ValidarNome(nome As String)
+
+        If nome.Length < 3 OrElse nome.All(Function(c) c = " "c) Then
+
+            Return False
+
+        End If
+
+        Return True
+
+    End Function
+
+    Public Function ValidarNumeroTelefone(telefone As String)
+
+        If telefone.Length <> 11 Then
+
+            Return False
+
+        End If
+
+        Return True
+
+    End Function
+
+    Public Function ValidarCep(cep As String)
+
+        If cep.Length <> 8 Then
+
             Return False
 
         End If

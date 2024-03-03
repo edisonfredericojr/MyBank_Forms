@@ -1,6 +1,6 @@
 ﻿Public Class ContaBancaria
 
-    Public Property Numero As String
+    Public Property NumeroContaBancaria As String
     Public Property Cpf As String
     Public Property Proprietario As String
     Public Property Saldo As Decimal = 0.00
@@ -19,7 +19,7 @@
         Me.Proprietario = name
         Me.Cpf = cpf
         Me.Saldo = saldo_abertura_conta
-        Me.Numero = CStr(_accountNumberSeed)
+        Me.NumeroContaBancaria = CStr(_accountNumberSeed)
 
         _accountNumberSeed += _accountNumberSeed ''soma ele com ele mesmo estourando o MaxValue Do Int32
         'accountNumberSeed = accountNumberSeed + 1 ''esse soma 1
