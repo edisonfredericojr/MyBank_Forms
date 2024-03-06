@@ -1,65 +1,39 @@
 ﻿Public Class FrmContaBancaria
+    Private Const V As String = ""
     '_dadosConta = Variável
     '2 tipos de variavel - Tipos Primitivos (string, integer, decimal, boolean, date), Tipos Complexos = objetos em geral
     'NULL => Ausência de valor 
     'Dim nome As Date 'DEFAULT
 
     Private _dadosConta As ContaBancaria
-    Private _cadClientes As New CadastroClientes
+    Private _cadClientes As CadastroClientes
+    Private _clientes As New List(Of CadastroClientes)
 
     Private Function Consiste() As Boolean
 
-        Dim metodos As New Metodos
-        Dim valida_campos As String = metodos.Valida_Controles(Me.Controls)
+        'Dim metodos As New Metodos
+        'Dim valida_campos As String = metodos.Valida_Controles(Me.Controls)
 
-        If valida_campos <> "" Then
+        'If valida_campos <> "" Then
 
-            EMensagem.Msg("Os seguintes campos não foram preenchidos: " & vbNewLine & valida_campos, EMensagemBase.tipo_mensagem.AVISO)
+        '    EMensagem.Msg("Os seguintes campos não foram preenchidos: " & vbNewLine & valida_campos, EMensagemBase.tipo_mensagem.AVISO)
+        '    Return False
+
+        'End If
+
+        Dim validacoes As New ValidacoesCadastrais
+
+        If validacoes.ValidarComponentes() = False Then
+
+            'EMensagem.Msg("Os seguintes campos não foram preenchidos: " & vbNewLine & validacoes.ToString, EMensagemBase.tipo_mensagem.AVISO)
             Return False
 
         End If
 
-        'If OptCpf.Checked AndAlso _dadosclientes.CpfCnpj.Length < 11 Then
-
-        '    EMensagem.Msg("Informe um número de CPF válido com 11 digítos!", EMensagemBase.tipo_mensagem.AVISO, "Campo cpf")
-        '    TxtCpf.Focus()
-        '    Return False
-
-        'End If
-
-        'If OptCnpj.Checked AndAlso TxtCpf.Text.Length < 14 Then
-
-        '    EMensagem.Msg("Informe um número de CNPJ válido com 14 digítos!", EMensagemBase.tipo_mensagem.AVISO)
-        '    TxtCpf.Focus()
-        '    Return False
-
-        'End If
         'escopo de variaveis e funções
         'privado, pulbico (global)
 
-        'Variaves dados pessoais
-        _cadClientes.CpfCnpj = RetornaNumeros(TxtCpf.Text)
-        _cadClientes.Proprietario = TxtNome.Text
-        _cadClientes.Email = TxtEmail.Text
-        _cadClientes.Telefone = RetornaNumeros(TxtTelefone.Text)
-        _cadClientes.Celular = RetornaNumeros(TxtCelular.Text)
-        _cadClientes.Foto = PicFoto.ImageLocation
-
-        'Variaveis Endereço
-        _cadClientes.Cep = RetornaNumeros(TxtCep.Text)
-        _cadClientes.Endereco = TxtEndereco.Text
-        _cadClientes.Numero = RetornaNumeros(TxtNumero.Text)
-        _cadClientes.Complemento = TxtComplemento.Text
-        _cadClientes.Referencia = TxtReferencia.Text
-        _cadClientes.Bairro = TxtBairro.Text
-        _cadClientes.Cidade = TxtCidade.Text
-        _cadClientes.Estado = CmbEstado.Text
-
-        'Variaveis dados da conta bancária
-
-        _cadClientes.TipoConta = CmbTipoConta.Text
-        _cadClientes.TipoCliente = CmbTipoCliente.Text
-        _cadClientes.Agencia = RetornaNumeros(TxtAgencia.Text)
+        _cadClientes = New CadastroClientes
 
         Dim validacao As New ValidacoesCadastrais()
 
@@ -106,9 +80,6 @@
 
         'Endereço
 
-        '_dadosCliente = New CadastroClientes
-        '_cep = RetornaNumeros(TxtCep.Text)
-
         If validacao.ValidarCep(_cadClientes.Cep) = False Then
 
             EMensagem.Msg("Informe um número de CEP válido com 08 digítos!", EMensagemBase.tipo_mensagem.AVISO, "Campo cep")
@@ -116,14 +87,6 @@
             Return False
 
         End If
-
-        'If CmbEstado.Text.Length <> 2 Then
-
-        '    EMensagem.Msg("Informe um Estado com 02 caracteres válidos!", EMensagemBase.tipo_mensagem.AVISO, "Campo estado")
-        '    CmbEstado.Focus()
-        '    Return False
-
-        'End If
 
         'Dados bancários
 
@@ -134,14 +97,6 @@
             Return False
 
         End If
-
-        'If TxtAgencia.Text.Length < 4 Then
-
-        '    EMensagem.Msg("Informe um número de agência válida com 04 digítos!", EMensagemBase.tipo_mensagem.AVISO, "Campo agência")
-        '    TxtAgencia.Focus()
-        '    Return False
-
-        'End If
 
         Return True
 
@@ -163,11 +118,16 @@
         LblNumeroConta.Text = (_dadosConta.NumeroContaBancaria.ToString())
         '_cadClientes.NumeroConta = (_dadosConta.NumeroContaBancaria)
         'MsgBox("Numero da conta é: " & _dadosConta.Numero, MsgBoxStyle.Information)
-        EMensagem.Msg("Conta bancária cadastrada com sucesso, número: " & _dadosConta.NumeroContaBancaria, EMensagemBase.tipo_mensagem.INFORMACAO)
 
         LblNumeroConta.Enabled = True
         CmdSacar.Enabled = True
         CmdDepositar.Enabled = True
+
+        GravarCadastroContaBancaria()
+
+        EMensagem.Msg("Conta bancária cadastrada com sucesso, número: " & _dadosConta.NumeroContaBancaria, EMensagemBase.tipo_mensagem.INFORMACAO)
+
+        CmdCadastrarConta.Text = If(LblNumeroConta.Text = "NÃO CADASTRADA", "&Gravar conta", "&Editar conta")
 
         'Else
 
@@ -231,7 +191,7 @@
 
     Public Sub FrmContaBancaria_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         'ValidacoesSistema.RemoverBotaoFechar(Me)
-        CmbConta.Focus()
+        CmbNumeroConta.Focus()
     End Sub
 
     Public Sub CarregarTransacoes()
@@ -369,32 +329,71 @@
     End Sub
 
     Private Sub CmdNovoCadastro_Click(sender As Object, e As EventArgs) Handles CmdNovoCadastro.Click
-        LimparCamposNovoCadastro()
+
+        Try
+
+            LimparCampos()
+            CmbNumeroConta.Focus()
+            CmdDepositar.Enabled = False
+            CmdSacar.Enabled = False
+            Dim caminhoDaImagemPadrao As String = "C:\Users\Edison\Pictures\perfil-de-usuario_128_128.png"
+            PicFoto.Image = Image.FromFile(caminhoDaImagemPadrao)
+            LblNumeroConta.Text = "Não Cadastrada"
+            CmdCadastrarConta.Text = "&Gravar conta"
+
+        Catch ex As Exception
+
+            Dim num_erro As Integer = GravarErro(ex, Err.Number, My.Application.Info.AssemblyName)
+            EMensagemErro.Msg(ex, MontaMensagemErro(num_erro))
+
+        End Try
+
     End Sub
 
-    Private Sub LimparCamposNovoCadastro()
+    Private Sub LimparCampos()
+        Try
 
-        CmbConta.Focus()
+            Dim limpar As New Metodos
+            limpar.Limpar(Me.Controls, CmbNumeroConta)
 
-        CmbConta.Text = String.Empty
-        LblNumeroConta.Text = "Não Cadastrada"
-        TxtCpf.Text = String.Empty
-        TxtNome.Text = String.Empty
-        TxtEmail.Text = String.Empty
-        TxtTelefone.Text = String.Empty
-        TxtCelular.Text = String.Empty
-        PicFoto.Text = String.Empty
-        TxtCep.Text = String.Empty
-        TxtEndereco.Text = String.Empty
-        TxtNumero.Text = String.Empty
-        TxtComplemento.Text = String.Empty
-        TxtReferencia.Text = String.Empty
-        TxtBairro.Text = String.Empty
-        TxtCidade.Text = String.Empty
-        CmbEstado.Text = String.Empty
-        CmbTipoConta.Text = String.Empty
-        CmbTipoCliente.Text = String.Empty
-        TxtAgencia.Text = String.Empty
+        Catch ex As Exception
+
+            Throw
+
+        End Try
+
+    End Sub
+
+    Private Sub GravarCadastroContaBancaria()
+
+        Dim cliente As New CadastroClientes
+
+        'Variaves dados pessoais
+        cliente.NumeroConta = _dadosConta.NumeroContaBancaria
+        cliente.CpfCnpj = RetornaNumeros(TxtCpf.Text)
+        cliente.Proprietario = TxtNome.Text
+        cliente.Email = TxtEmail.Text
+        cliente.Telefone = RetornaNumeros(TxtTelefone.Text)
+        cliente.Celular = RetornaNumeros(TxtCelular.Text)
+        cliente.Foto = PicFoto.ImageLocation
+
+        'Variaveis Endereço
+        cliente.Cep = RetornaNumeros(TxtCep.Text)
+        cliente.Endereco = TxtEndereco.Text
+        cliente.Numero = RetornaNumeros(TxtNumero.Text)
+        cliente.Complemento = TxtComplemento.Text
+        cliente.Referencia = TxtReferencia.Text
+        cliente.Bairro = TxtBairro.Text
+        cliente.Cidade = TxtCidade.Text
+        cliente.Estado = CmbEstado.Text
+
+        'Variaveis dados da conta bancária
+
+        cliente.TipoConta = CmbTipoConta.Text
+        cliente.TipoCliente = CmbTipoCliente.Text
+        cliente.Agencia = RetornaNumeros(TxtAgencia.Text)
+
+        _clientes.Add(cliente)
 
     End Sub
 

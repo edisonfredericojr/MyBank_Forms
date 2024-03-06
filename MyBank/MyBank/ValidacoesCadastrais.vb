@@ -202,4 +202,55 @@
 
     End Function
 
+    Public Function ValidarComponentes()
+
+        Dim metodos As New Metodos
+        Dim valida_campos As String = metodos.Valida_Controles(FrmContaBancaria.Controls)
+
+        If valida_campos <> "" Then
+
+            Return False
+
+        End If
+
+        Return True
+
+    End Function
+
+    'If TxtAgencia.Text.Length < 4 Then
+
+    '    EMensagem.Msg("Informe um número de agência válida com 04 digítos!", EMensagemBase.tipo_mensagem.AVISO, "Campo agência")
+    '    TxtAgencia.Focus()
+    '    Return False
+
+    'End If
+
+    'If CmbEstado.Text.Length <> 2 Then
+
+    '    EMensagem.Msg("Informe um Estado com 02 caracteres válidos!", EMensagemBase.tipo_mensagem.AVISO, "Campo estado")
+    '    CmbEstado.Focus()
+    '    Return False
+
+    'End If
+
+    'If OptCpf.Checked AndAlso _dadosclientes.CpfCnpj.Length < 11 Then
+
+    '    EMensagem.Msg("Informe um número de CPF válido com 11 digítos!", EMensagemBase.tipo_mensagem.AVISO, "Campo cpf")
+    '    TxtCpf.Focus()
+    '    Return False
+
+    'End If
+
+    'If OptCnpj.Checked AndAlso TxtCpf.Text.Length < 14 Then
+
+    '    EMensagem.Msg("Informe um número de CNPJ válido com 14 digítos!", EMensagemBase.tipo_mensagem.AVISO)
+    '    TxtCpf.Focus()
+    '    Return False
+
+    'End If
+
+    Private Function Controls() As Object
+        Throw New NotImplementedException()
+    End Function
+
 End Class
