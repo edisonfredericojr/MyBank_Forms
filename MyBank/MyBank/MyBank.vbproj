@@ -99,12 +99,12 @@
     <Import Include="System.Threading.Tasks" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="CadastroClientes.vb" />
     <Compile Include="ContaBancaria.vb" />
-    <Compile Include="FrmContaBancaria.designer.vb">
-      <DependentUpon>FrmContaBancaria.vb</DependentUpon>
+    <Compile Include="LogicaContaBancaria.vb" />
+    <Compile Include="FrmCadastroConta.designer.vb">
+      <DependentUpon>FrmCadastroConta.vb</DependentUpon>
     </Compile>
-    <Compile Include="FrmContaBancaria.vb">
+    <Compile Include="FrmCadastroConta.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="FrmDeposito.designer.vb">
@@ -140,8 +140,8 @@
     <Compile Include="ValidacoesForm.vb" />
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="FrmContaBancaria.resx">
-      <DependentUpon>FrmContaBancaria.vb</DependentUpon>
+    <EmbeddedResource Include="FrmCadastroConta.resx">
+      <DependentUpon>FrmCadastroConta.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FrmDeposito.resx">
       <DependentUpon>FrmDeposito.vb</DependentUpon>
@@ -182,6 +182,9 @@
   </ItemGroup>
   <ItemGroup>
     <WCFMetadata Include="Connected Services\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\perfil-de-usuario_128_128.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
 </Project>

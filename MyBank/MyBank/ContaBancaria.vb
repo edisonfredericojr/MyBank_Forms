@@ -1,56 +1,28 @@
 ﻿Public Class ContaBancaria
 
-    Public Property NumeroContaBancaria As String
-    Public Property Cpf As String
-    Public Property Proprietario As String
+    'Variaveis dados pessoais
+    Public Property CpfCnpj As String = String.Empty
+    Public Property Proprietario As String = String.Empty
+    Public Property Email As String = String.Empty
+    Public Property Telefone As String = String.Empty
+    Public Property Celular As String = String.Empty
+    Public Property Foto As String = String.Empty
+
+    'Variaveis de endereço
+    Public Property Cep As String = String.Empty
+    Public Property Endereco As String = String.Empty
+    Public Property Numero As String = String.Empty
+    Public Property Complemento As String = String.Empty
+    Public Property Referencia As String = String.Empty
+    Public Property Bairro As String = String.Empty
+    Public Property Cidade As String = String.Empty
+    Public Property Estado As String = String.Empty
+
+    'Variaveis da conta bancária
+    Public Property NumeroConta As String = String.Empty
+    Public Property TipoConta As String = String.Empty
+    Public Property TipoCliente As String = String.Empty
+    Public Property Agencia As String = String.Empty
     Public Property Saldo As Decimal = 0.00
 
-    Public ReadOnly Property ListaTransacoes As List(Of Transacao)
-        Get
-            Return _listaTransacoes
-        End Get
-    End Property
-
-    Private _listaTransacoes As New List(Of Transacao)
-    Private Shared _accountNumberSeed As UInt64 = 1234567890
-
-    Public Sub New(name As String, cpf As String, saldo_abertura_conta As Decimal)
-
-        Me.Proprietario = name
-        Me.Cpf = cpf
-        Me.Saldo = saldo_abertura_conta
-        Me.NumeroContaBancaria = CStr(_accountNumberSeed)
-
-        _accountNumberSeed += _accountNumberSeed ''soma ele com ele mesmo estourando o MaxValue Do Int32
-        'accountNumberSeed = accountNumberSeed + 1 ''esse soma 1
-        'accountNumberSeed += 1  'esse soma, versão resumida
-
-        'accountNumberSeed++ só existe no C# e é igual a accountNumberSeed +=1
-        'No VB accountNumberSeed +=1
-    End Sub
-    Public Sub RealizarDeposito(quantia As Decimal, note As String)
-
-        Dim transacao As New Transacao(quantia, "Credito", "")
-        transacao.Data = Date.Now
-
-        'Adiciona a transação à lista de transações
-        _listaTransacoes.Add(transacao)
-
-        Me.Saldo += quantia
-
-    End Sub
-
-    Public Sub RealizarSaque(quantia As Decimal, tipo As String)
-
-        Dim transacao As New Transacao(quantia, "Debito", "")
-        transacao.Data = Date.Now
-
-        'Adiciona a transação à lista de transações
-        _listaTransacoes.Add(transacao)
-
-        Me.Saldo -= quantia
-
-    End Sub
-
 End Class
-

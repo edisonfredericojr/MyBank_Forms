@@ -2,14 +2,15 @@
 
     'Passar/injetar objeto via propriedade
     'Public DadosConta As ContaBancaria
+    Dim _conta As LogicaContaBancaria
     Dim _dadosConta As ContaBancaria
 
-    Public Sub New(conta As ContaBancaria)
+    Public Sub New(conta As LogicaContaBancaria)
         ' This call is required by the designer.
         InitializeComponent()
 
         ' Add any initialization after the InitializeComponent() call.
-        _dadosConta = conta
+        _conta = conta
     End Sub
 
     Public Function Consiste()
@@ -57,7 +58,7 @@
         Else
 
             ' Realizar o saque
-            _dadosConta.RealizarSaque(valorSaque, "Saque realizado")
+            _conta.RealizarSaque(valorSaque, "Saque realizado")
 
             ' Atualizar o saldo
             LblVlrSaldo.Text = _dadosConta.Saldo.ToString("0.00")
@@ -66,7 +67,7 @@
             'TxtVlrSaque.Clear()
             TxtVlrSaque.Text = String.Empty
 
-            FrmContaBancaria.CarregarTransacoes()
+            FrmCadastroConta.CarregarTransacoes()
 
             'MsgBox("Saque realizado com sucesso!", MsgBoxStyle.Information)
             EMensagem.Msg("Saque realizado com sucesso!", EMensagem.tipo_mensagem.INFORMACAO)

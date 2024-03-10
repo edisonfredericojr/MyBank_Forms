@@ -3,9 +3,7 @@
         'Object Null Reference - Objeto não está instanciado, ou seja, o valor dele é NULL
         'NULL É DIFERENTE DE VAZIO!!!!!!!!!!!!!!!!
 
-        'Dim cpf As String = TxtCpf.Text
-
-        cpf = RetornaNumeros(cpf)
+        cpf = RetornaNumeros(LimparCaracteresPerigosos(LimparTexto(cpf)))
 
         If cpf.Length <> 11 Then
 
@@ -66,8 +64,6 @@
 
         If sobra_cpf_dig_verificador_02 <> cpf_digito_verificador_02 Then
 
-            'EMensagem.Msg("Digite um ""CPF / CNPJ"" válido!", EMensagemBase.tipo_mensagem.AVISO, "Campo cpf")
-            'TxtCpf.Focus()
             Return False
 
         End If
@@ -78,7 +74,7 @@
 
     Public Function ValidarCnpj(cnpj As String)
 
-        cnpj = RetornaNumeros(cnpj)
+        cnpj = RetornaNumeros(LimparCaracteresPerigosos(LimparTexto(cnpj)))
 
         If cnpj.Length <> 14 Then
 
@@ -86,7 +82,6 @@
 
         End If
 
-        'Dim cnpj As String = TxtCpf.Text
         Dim cnpj_digito_01 As Integer = cnpj.Substring(0, 1)
         Dim cnpj_digito_02 As Integer = cnpj.Substring(1, 1)
         Dim cnpj_digito_03 As Integer = cnpj.Substring(2, 1)
@@ -125,8 +120,6 @@
 
         If sobra_cnpj_dig_verificador_01 <> cnpj_dig_vericador_01 Then
 
-            'EMensagem.Msg("Digite um ""CPF / CNPJ"" válido!", EMensagemBase.tipo_mensagem.AVISO, "Campo cpf")
-            'TxtCpf.Focus()
             Return False
 
         End If
@@ -139,8 +132,6 @@
                                 (cnpj_digito_05 * 2) + (cnpj_digito_06 * 9) + (cnpj_digito_07 * 8) + (cnpj_digito_08 * 7) +
                                 (cnpj_digito_09 * 6) + (cnpj_digito_10 * 5) + (cnpj_digito_11 * 4) + (cnpj_digito_12 * 3) +
                                 (cnpj_dig_vericador_01 * 2)
-
-        'Dim sobra_cnpj_dig_verificador_02 As String = (soma_cnpj_dig_verificador_02 / 11) Mod 11
 
         Dim sobra_cnpj_dig_verificador_02 As Integer = soma_cnpj_dig_verificador_02 Mod 11
 
@@ -156,8 +147,6 @@
 
         If sobra_cnpj_dig_verificador_02 <> cnpj_dig_vericador_02 Then
 
-            'EMensagem.Msg("Digite um ""CPF / CNPJ"" válido!", EMensagemBase.tipo_mensagem.AVISO, "Campo cpf")
-            'TxtCpf.Focus()
             Return False
 
         End If
@@ -167,6 +156,8 @@
     End Function
 
     Public Function ValidarNome(nome As String)
+
+        nome = RetornaLetras(LimparCaracteresPerigosos(LimparTexto(nome)))
 
         If nome.Length < 3 OrElse nome.All(Function(c) c = " "c) Then
 
@@ -178,9 +169,11 @@
 
     End Function
 
-    Public Function ValidarNumeroTelefone(telefone As String)
+    Public Function ValidarNumeroTelefone(numero_celular As String)
 
-        If telefone.Length <> 11 Then
+        numero_celular = RetornaNumeros(LimparCaracteresPerigosos(LimparTexto(numero_celular)))
+
+        If numero_celular.Length <> 11 Then
 
             Return False
 
@@ -192,6 +185,8 @@
 
     Public Function ValidarCep(cep As String)
 
+        cep = RetornaNumeros(LimparCaracteresPerigosos(LimparTexto(cep)))
+
         If cep.Length <> 8 Then
 
             Return False
@@ -200,57 +195,6 @@
 
         Return True
 
-    End Function
-
-    Public Function ValidarComponentes()
-
-        Dim metodos As New Metodos
-        Dim valida_campos As String = metodos.Valida_Controles(FrmContaBancaria.Controls)
-
-        If valida_campos <> "" Then
-
-            Return False
-
-        End If
-
-        Return True
-
-    End Function
-
-    'If TxtAgencia.Text.Length < 4 Then
-
-    '    EMensagem.Msg("Informe um número de agência válida com 04 digítos!", EMensagemBase.tipo_mensagem.AVISO, "Campo agência")
-    '    TxtAgencia.Focus()
-    '    Return False
-
-    'End If
-
-    'If CmbEstado.Text.Length <> 2 Then
-
-    '    EMensagem.Msg("Informe um Estado com 02 caracteres válidos!", EMensagemBase.tipo_mensagem.AVISO, "Campo estado")
-    '    CmbEstado.Focus()
-    '    Return False
-
-    'End If
-
-    'If OptCpf.Checked AndAlso _dadosclientes.CpfCnpj.Length < 11 Then
-
-    '    EMensagem.Msg("Informe um número de CPF válido com 11 digítos!", EMensagemBase.tipo_mensagem.AVISO, "Campo cpf")
-    '    TxtCpf.Focus()
-    '    Return False
-
-    'End If
-
-    'If OptCnpj.Checked AndAlso TxtCpf.Text.Length < 14 Then
-
-    '    EMensagem.Msg("Informe um número de CNPJ válido com 14 digítos!", EMensagemBase.tipo_mensagem.AVISO)
-    '    TxtCpf.Focus()
-    '    Return False
-
-    'End If
-
-    Private Function Controls() As Object
-        Throw New NotImplementedException()
     End Function
 
 End Class

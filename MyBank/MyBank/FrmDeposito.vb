@@ -2,9 +2,10 @@
 
     'Passar/injetar objeto via propriedade
     'Public DadosConta As ContaBancaria
-    Dim _dadosConta As ContaBancaria
+    Dim _dadosConta As LogicaContaBancaria
+    Dim _saldoConta As ContaBancaria
 
-    Public Sub New(conta As ContaBancaria)
+    Public Sub New(conta As LogicaContaBancaria)
         ' This call is required by the designer.
         InitializeComponent()
 
@@ -33,7 +34,7 @@
 
         ValidacoesForm.RemoverBotaoFechar(Me)
 
-        LblVlrSaldo.Text = (_dadosConta.Saldo.ToString("0.00"))
+        LblVlrSaldo.Text = (_saldoConta.Saldo.ToString("0.00"))
 
     End Sub
 
@@ -49,14 +50,14 @@
             ' Realizar o depósito
             _dadosConta.RealizarDeposito(valorDeposito, "Depósito realizado")
 
-            ' Atualizar o saldo
-            LblVlrSaldo.Text = _dadosConta.Saldo.ToString("0.00")
+        ' Atualizar o saldo
+        LblVlrSaldo.Text = _saldoConta.Saldo.ToString("0.00")
 
         ' Limpar o campo
         'TxtVlrDeposito.Clear()
         TxtVlrDeposito.Text = String.Empty
 
-        FrmContaBancaria.CarregarTransacoes()
+        FrmCadastroConta.CarregarTransacoes()
 
         'MsgBox("Depósito realizado com sucesso!", MsgBoxStyle.Information)
         EMensagem.Msg("Depósito realizado com sucesso!", EMensagem.tipo_mensagem.INFORMACAO)

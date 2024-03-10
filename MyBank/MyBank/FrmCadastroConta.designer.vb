@@ -1,5 +1,5 @@
 ﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
-Partial Class FrmContaBancaria
+Partial Class FrmCadastroConta
     Inherits EcleticaBox.EForm
 
     'Form overrides dispose to clean up the component list.
@@ -23,9 +23,9 @@ Partial Class FrmContaBancaria
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
         Me.components = New System.ComponentModel.Container()
-        Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FrmContaBancaria))
-        Me.GrpNome = New System.Windows.Forms.GroupBox()
-        Me.GroupBox3 = New System.Windows.Forms.GroupBox()
+        Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FrmCadastroConta))
+        Me.GrpContasBancarias = New System.Windows.Forms.GroupBox()
+        Me.GrpDadosBancarios = New System.Windows.Forms.GroupBox()
         Me.TxtAgencia = New EcleticaBox.EBox()
         Me.ELabel14 = New EcleticaBox.ELabel()
         Me.CmbTipoCliente = New EcleticaBox.ECombo()
@@ -34,7 +34,7 @@ Partial Class FrmContaBancaria
         Me.LblNumeroConta = New EcleticaBox.ELabel()
         Me.ELabel1 = New EcleticaBox.ELabel()
         Me.ELabel19 = New EcleticaBox.ELabel()
-        Me.GroupBox2 = New System.Windows.Forms.GroupBox()
+        Me.GrpEndereco = New System.Windows.Forms.GroupBox()
         Me.CmbEstado = New EcleticaBox.ECombo()
         Me.ELabel10 = New EcleticaBox.ELabel()
         Me.TxtCidade = New EcleticaBox.EBox()
@@ -51,7 +51,7 @@ Partial Class FrmContaBancaria
         Me.TxtEndereco = New EcleticaBox.EBox()
         Me.ELabel5 = New EcleticaBox.ELabel()
         Me.LblLogradouro = New EcleticaBox.ELabel()
-        Me.GroupBox1 = New System.Windows.Forms.GroupBox()
+        Me.GrpDadosPessoais = New System.Windows.Forms.GroupBox()
         Me.TxtCelular = New EcleticaBox.EBox()
         Me.ELabel12 = New EcleticaBox.ELabel()
         Me.LblCpf = New EcleticaBox.ELabel()
@@ -75,63 +75,63 @@ Partial Class FrmContaBancaria
         Me.Valor = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.TipoTransacao = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.Saldo = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
-        Me.GroupBox4 = New System.Windows.Forms.GroupBox()
+        Me.GrpExtratoBancario = New System.Windows.Forms.GroupBox()
+        Me.MenuBotoes = New EcleticaBox.EMenustrip()
+        Me.CmdNovoCadastro = New EcleticaBox.EToolStripButton()
+        Me.CmdCadastrarConta = New EcleticaBox.EToolStripButton()
         Me.CmdExcluirCadastro = New EcleticaBox.EToolStripButton()
         Me.CmdDepositar = New EcleticaBox.EToolStripButton()
         Me.CmdSacar = New EcleticaBox.EToolStripButton()
         Me.CmdImprimir = New EcleticaBox.EToolStripButton()
         Me.CmdSair = New EcleticaBox.EToolStripButton()
-        Me.MenuBotoes = New EcleticaBox.EMenustrip()
-        Me.CmdNovoCadastro = New EcleticaBox.EToolStripButton()
-        Me.CmdCadastrarConta = New EcleticaBox.EToolStripButton()
-        Me.GrpNome.SuspendLayout()
-        Me.GroupBox3.SuspendLayout()
-        Me.GroupBox2.SuspendLayout()
-        Me.GroupBox1.SuspendLayout()
+        Me.GrpContasBancarias.SuspendLayout()
+        Me.GrpDadosBancarios.SuspendLayout()
+        Me.GrpEndereco.SuspendLayout()
+        Me.GrpDadosPessoais.SuspendLayout()
         Me.GrpFoto.SuspendLayout()
         CType(Me.PicFoto, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.GroupBox4.SuspendLayout()
+        Me.GrpExtratoBancario.SuspendLayout()
         Me.MenuBotoes.SuspendLayout()
         Me.SuspendLayout()
         '
-        'GrpNome
+        'GrpContasBancarias
         '
-        Me.GrpNome.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
+        Me.GrpContasBancarias.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
             Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.GrpNome.Controls.Add(Me.GroupBox3)
-        Me.GrpNome.Controls.Add(Me.GroupBox2)
-        Me.GrpNome.Controls.Add(Me.GroupBox1)
-        Me.GrpNome.Controls.Add(Me.CmbNumeroConta)
-        Me.GrpNome.Controls.Add(Me.ELabel2)
-        Me.GrpNome.Font = New System.Drawing.Font("Arial", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.GrpNome.ForeColor = System.Drawing.Color.SlateGray
-        Me.GrpNome.Location = New System.Drawing.Point(17, 26)
-        Me.GrpNome.Name = "GrpNome"
-        Me.GrpNome.Padding = New System.Windows.Forms.Padding(5)
-        Me.GrpNome.Size = New System.Drawing.Size(962, 650)
-        Me.GrpNome.TabIndex = 0
-        Me.GrpNome.TabStop = False
-        Me.GrpNome.Text = "Cadastro de contas bancárias"
+        Me.GrpContasBancarias.Controls.Add(Me.GrpDadosBancarios)
+        Me.GrpContasBancarias.Controls.Add(Me.GrpEndereco)
+        Me.GrpContasBancarias.Controls.Add(Me.GrpDadosPessoais)
+        Me.GrpContasBancarias.Controls.Add(Me.CmbNumeroConta)
+        Me.GrpContasBancarias.Controls.Add(Me.ELabel2)
+        Me.GrpContasBancarias.Font = New System.Drawing.Font("Arial", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.GrpContasBancarias.ForeColor = System.Drawing.Color.SlateGray
+        Me.GrpContasBancarias.Location = New System.Drawing.Point(14, 26)
+        Me.GrpContasBancarias.Name = "GrpContasBancarias"
+        Me.GrpContasBancarias.Padding = New System.Windows.Forms.Padding(5)
+        Me.GrpContasBancarias.Size = New System.Drawing.Size(958, 628)
+        Me.GrpContasBancarias.TabIndex = 1
+        Me.GrpContasBancarias.TabStop = False
+        Me.GrpContasBancarias.Text = "Cadastro de contas bancárias"
         '
-        'GroupBox3
+        'GrpDadosBancarios
         '
-        Me.GroupBox3.Controls.Add(Me.TxtAgencia)
-        Me.GroupBox3.Controls.Add(Me.ELabel14)
-        Me.GroupBox3.Controls.Add(Me.CmbTipoCliente)
-        Me.GroupBox3.Controls.Add(Me.ELabel13)
-        Me.GroupBox3.Controls.Add(Me.CmbTipoConta)
-        Me.GroupBox3.Controls.Add(Me.LblNumeroConta)
-        Me.GroupBox3.Controls.Add(Me.ELabel1)
-        Me.GroupBox3.Controls.Add(Me.ELabel19)
-        Me.GroupBox3.Font = New System.Drawing.Font("Arial", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.GroupBox3.ForeColor = System.Drawing.Color.SlateGray
-        Me.GroupBox3.Location = New System.Drawing.Point(16, 511)
-        Me.GroupBox3.Margin = New System.Windows.Forms.Padding(3, 3, 3, 10)
-        Me.GroupBox3.Name = "GroupBox3"
-        Me.GroupBox3.Size = New System.Drawing.Size(928, 116)
-        Me.GroupBox3.TabIndex = 3
-        Me.GroupBox3.TabStop = False
-        Me.GroupBox3.Text = "Dados bancários"
+        Me.GrpDadosBancarios.Controls.Add(Me.TxtAgencia)
+        Me.GrpDadosBancarios.Controls.Add(Me.ELabel14)
+        Me.GrpDadosBancarios.Controls.Add(Me.CmbTipoCliente)
+        Me.GrpDadosBancarios.Controls.Add(Me.ELabel13)
+        Me.GrpDadosBancarios.Controls.Add(Me.CmbTipoConta)
+        Me.GrpDadosBancarios.Controls.Add(Me.LblNumeroConta)
+        Me.GrpDadosBancarios.Controls.Add(Me.ELabel1)
+        Me.GrpDadosBancarios.Controls.Add(Me.ELabel19)
+        Me.GrpDadosBancarios.Font = New System.Drawing.Font("Arial", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.GrpDadosBancarios.ForeColor = System.Drawing.Color.SlateGray
+        Me.GrpDadosBancarios.Location = New System.Drawing.Point(15, 72)
+        Me.GrpDadosBancarios.Margin = New System.Windows.Forms.Padding(3, 3, 3, 10)
+        Me.GrpDadosBancarios.Name = "GrpDadosBancarios"
+        Me.GrpDadosBancarios.Size = New System.Drawing.Size(928, 116)
+        Me.GrpDadosBancarios.TabIndex = 1
+        Me.GrpDadosBancarios.TabStop = False
+        Me.GrpDadosBancarios.Text = "Dados bancários"
         '
         'TxtAgencia
         '
@@ -232,7 +232,7 @@ Partial Class FrmContaBancaria
         Me.CmbTipoConta.Name = "CmbTipoConta"
         Me.CmbTipoConta.NomeAmigavel = "Tipo de conta"
         Me.CmbTipoConta.Obrigatorio = False
-        Me.CmbTipoConta.Size = New System.Drawing.Size(167, 21)
+        Me.CmbTipoConta.Size = New System.Drawing.Size(163, 21)
         Me.CmbTipoConta.TabIndex = 0
         Me.CmbTipoConta.ValueMember = "Key"
         '
@@ -243,11 +243,11 @@ Partial Class FrmContaBancaria
         Me.LblNumeroConta.Enabled = False
         Me.LblNumeroConta.Font = New System.Drawing.Font("Arial", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.LblNumeroConta.ForeColor = System.Drawing.Color.Black
-        Me.LblNumeroConta.Location = New System.Drawing.Point(142, 73)
+        Me.LblNumeroConta.Location = New System.Drawing.Point(141, 73)
         Me.LblNumeroConta.Name = "LblNumeroConta"
         Me.LblNumeroConta.NomeAmigavel = Nothing
         Me.LblNumeroConta.Obrigatorio = False
-        Me.LblNumeroConta.Size = New System.Drawing.Size(166, 23)
+        Me.LblNumeroConta.Size = New System.Drawing.Size(163, 23)
         Me.LblNumeroConta.TabIndex = 1
         Me.LblNumeroConta.Text = "Não Cadastrada"
         Me.LblNumeroConta.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
@@ -282,33 +282,33 @@ Partial Class FrmContaBancaria
         Me.ELabel19.Text = "Tipo de conta"
         Me.ELabel19.TextAlign = System.Drawing.ContentAlignment.MiddleRight
         '
-        'GroupBox2
+        'GrpEndereco
         '
-        Me.GroupBox2.Controls.Add(Me.CmbEstado)
-        Me.GroupBox2.Controls.Add(Me.ELabel10)
-        Me.GroupBox2.Controls.Add(Me.TxtCidade)
-        Me.GroupBox2.Controls.Add(Me.ELabel9)
-        Me.GroupBox2.Controls.Add(Me.TxtBairro)
-        Me.GroupBox2.Controls.Add(Me.ELabel8)
-        Me.GroupBox2.Controls.Add(Me.TxtReferencia)
-        Me.GroupBox2.Controls.Add(Me.ELabel7)
-        Me.GroupBox2.Controls.Add(Me.TxtComplemento)
-        Me.GroupBox2.Controls.Add(Me.ELabel6)
-        Me.GroupBox2.Controls.Add(Me.TxtNumero)
-        Me.GroupBox2.Controls.Add(Me.ELabel4)
-        Me.GroupBox2.Controls.Add(Me.TxtCep)
-        Me.GroupBox2.Controls.Add(Me.TxtEndereco)
-        Me.GroupBox2.Controls.Add(Me.ELabel5)
-        Me.GroupBox2.Controls.Add(Me.LblLogradouro)
-        Me.GroupBox2.Font = New System.Drawing.Font("Arial", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.GroupBox2.ForeColor = System.Drawing.Color.SlateGray
-        Me.GroupBox2.Location = New System.Drawing.Point(16, 300)
-        Me.GroupBox2.Margin = New System.Windows.Forms.Padding(3, 3, 3, 10)
-        Me.GroupBox2.Name = "GroupBox2"
-        Me.GroupBox2.Size = New System.Drawing.Size(928, 198)
-        Me.GroupBox2.TabIndex = 2
-        Me.GroupBox2.TabStop = False
-        Me.GroupBox2.Text = "Endereço"
+        Me.GrpEndereco.Controls.Add(Me.CmbEstado)
+        Me.GrpEndereco.Controls.Add(Me.ELabel10)
+        Me.GrpEndereco.Controls.Add(Me.TxtCidade)
+        Me.GrpEndereco.Controls.Add(Me.ELabel9)
+        Me.GrpEndereco.Controls.Add(Me.TxtBairro)
+        Me.GrpEndereco.Controls.Add(Me.ELabel8)
+        Me.GrpEndereco.Controls.Add(Me.TxtReferencia)
+        Me.GrpEndereco.Controls.Add(Me.ELabel7)
+        Me.GrpEndereco.Controls.Add(Me.TxtComplemento)
+        Me.GrpEndereco.Controls.Add(Me.ELabel6)
+        Me.GrpEndereco.Controls.Add(Me.TxtNumero)
+        Me.GrpEndereco.Controls.Add(Me.ELabel4)
+        Me.GrpEndereco.Controls.Add(Me.TxtCep)
+        Me.GrpEndereco.Controls.Add(Me.TxtEndereco)
+        Me.GrpEndereco.Controls.Add(Me.ELabel5)
+        Me.GrpEndereco.Controls.Add(Me.LblLogradouro)
+        Me.GrpEndereco.Font = New System.Drawing.Font("Arial", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.GrpEndereco.ForeColor = System.Drawing.Color.SlateGray
+        Me.GrpEndereco.Location = New System.Drawing.Point(15, 413)
+        Me.GrpEndereco.Margin = New System.Windows.Forms.Padding(3, 3, 3, 10)
+        Me.GrpEndereco.Name = "GrpEndereco"
+        Me.GrpEndereco.Size = New System.Drawing.Size(928, 198)
+        Me.GrpEndereco.TabIndex = 3
+        Me.GrpEndereco.TabStop = False
+        Me.GrpEndereco.Text = "Endereço"
         '
         'CmbEstado
         '
@@ -642,32 +642,32 @@ Partial Class FrmContaBancaria
         Me.LblLogradouro.Text = "Endereço"
         Me.LblLogradouro.TextAlign = System.Drawing.ContentAlignment.MiddleRight
         '
-        'GroupBox1
+        'GrpDadosPessoais
         '
-        Me.GroupBox1.Controls.Add(Me.TxtCelular)
-        Me.GroupBox1.Controls.Add(Me.ELabel12)
-        Me.GroupBox1.Controls.Add(Me.LblCpf)
-        Me.GroupBox1.Controls.Add(Me.LblCNPJ)
-        Me.GroupBox1.Controls.Add(Me.OptCnpj)
-        Me.GroupBox1.Controls.Add(Me.TxtTelefone)
-        Me.GroupBox1.Controls.Add(Me.OptCpf)
-        Me.GroupBox1.Controls.Add(Me.ELabel11)
-        Me.GroupBox1.Controls.Add(Me.TxtEmail)
-        Me.GroupBox1.Controls.Add(Me.ELabel3)
-        Me.GroupBox1.Controls.Add(Me.GrpFoto)
-        Me.GroupBox1.Controls.Add(Me.TxtNome)
-        Me.GroupBox1.Controls.Add(Me.TxtCpf)
-        Me.GroupBox1.Controls.Add(Me.LblNome)
-        Me.GroupBox1.Controls.Add(Me.LblRazaoSocial)
-        Me.GroupBox1.Font = New System.Drawing.Font("Arial", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.GroupBox1.ForeColor = System.Drawing.Color.SlateGray
-        Me.GroupBox1.Location = New System.Drawing.Point(16, 82)
-        Me.GroupBox1.Margin = New System.Windows.Forms.Padding(3, 3, 3, 10)
-        Me.GroupBox1.Name = "GroupBox1"
-        Me.GroupBox1.Size = New System.Drawing.Size(928, 205)
-        Me.GroupBox1.TabIndex = 1
-        Me.GroupBox1.TabStop = False
-        Me.GroupBox1.Text = "Dados pessoais"
+        Me.GrpDadosPessoais.Controls.Add(Me.TxtCelular)
+        Me.GrpDadosPessoais.Controls.Add(Me.ELabel12)
+        Me.GrpDadosPessoais.Controls.Add(Me.LblCpf)
+        Me.GrpDadosPessoais.Controls.Add(Me.LblCNPJ)
+        Me.GrpDadosPessoais.Controls.Add(Me.OptCnpj)
+        Me.GrpDadosPessoais.Controls.Add(Me.TxtTelefone)
+        Me.GrpDadosPessoais.Controls.Add(Me.OptCpf)
+        Me.GrpDadosPessoais.Controls.Add(Me.ELabel11)
+        Me.GrpDadosPessoais.Controls.Add(Me.TxtEmail)
+        Me.GrpDadosPessoais.Controls.Add(Me.ELabel3)
+        Me.GrpDadosPessoais.Controls.Add(Me.GrpFoto)
+        Me.GrpDadosPessoais.Controls.Add(Me.TxtNome)
+        Me.GrpDadosPessoais.Controls.Add(Me.TxtCpf)
+        Me.GrpDadosPessoais.Controls.Add(Me.LblNome)
+        Me.GrpDadosPessoais.Controls.Add(Me.LblRazaoSocial)
+        Me.GrpDadosPessoais.Font = New System.Drawing.Font("Arial", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.GrpDadosPessoais.ForeColor = System.Drawing.Color.SlateGray
+        Me.GrpDadosPessoais.Location = New System.Drawing.Point(15, 198)
+        Me.GrpDadosPessoais.Margin = New System.Windows.Forms.Padding(3, 3, 3, 10)
+        Me.GrpDadosPessoais.Name = "GrpDadosPessoais"
+        Me.GrpDadosPessoais.Size = New System.Drawing.Size(928, 205)
+        Me.GrpDadosPessoais.TabIndex = 2
+        Me.GrpDadosPessoais.TabStop = False
+        Me.GrpDadosPessoais.Text = "Dados pessoais"
         '
         'TxtCelular
         '
@@ -980,7 +980,7 @@ Partial Class FrmContaBancaria
         Me.CmbNumeroConta.ForeColor = System.Drawing.Color.Black
         Me.CmbNumeroConta.FormattingEnabled = True
         Me.CmbNumeroConta.ItemHeight = 15
-        Me.CmbNumeroConta.Location = New System.Drawing.Point(157, 39)
+        Me.CmbNumeroConta.Location = New System.Drawing.Point(156, 36)
         Me.CmbNumeroConta.MaxLength = 9
         Me.CmbNumeroConta.Name = "CmbNumeroConta"
         Me.CmbNumeroConta.NomeAmigavel = "Número da conta bancária"
@@ -995,7 +995,7 @@ Partial Class FrmContaBancaria
         Me.ELabel2.BackColor = System.Drawing.Color.Transparent
         Me.ELabel2.Font = New System.Drawing.Font("Arial", 9.0!)
         Me.ELabel2.ForeColor = System.Drawing.Color.Black
-        Me.ELabel2.Location = New System.Drawing.Point(53, 42)
+        Me.ELabel2.Location = New System.Drawing.Point(55, 39)
         Me.ELabel2.Name = "ELabel2"
         Me.ELabel2.NomeAmigavel = Nothing
         Me.ELabel2.Obrigatorio = False
@@ -1018,60 +1018,110 @@ Partial Class FrmContaBancaria
         Me.LstExtrato.ForeColor = System.Drawing.Color.DimGray
         Me.LstExtrato.FullRowSelect = True
         Me.LstExtrato.HideSelection = False
-        Me.LstExtrato.Location = New System.Drawing.Point(18, 39)
+        Me.LstExtrato.Location = New System.Drawing.Point(14, 39)
         Me.LstExtrato.Margin = New System.Windows.Forms.Padding(3, 10, 3, 3)
         Me.LstExtrato.Name = "LstExtrato"
         Me.LstExtrato.NomeAmigavel = Nothing
         Me.LstExtrato.Obrigatorio = False
         Me.LstExtrato.OwnerDraw = True
-        Me.LstExtrato.Size = New System.Drawing.Size(840, 588)
+        Me.LstExtrato.Size = New System.Drawing.Size(328, 566)
         Me.LstExtrato.TabIndex = 0
+        Me.LstExtrato.TabStop = False
         Me.LstExtrato.UseCompatibleStateImageBehavior = False
         Me.LstExtrato.View = System.Windows.Forms.View.Details
         Me.LstExtrato.Zebrada = True
         '
         'Data
         '
-        Me.Data.Tag = 20.36R
+        Me.Data.Tag = 22.56R
         Me.Data.Text = "Data"
-        Me.Data.Width = 171
+        Me.Data.Width = 74
         '
         'Valor
         '
-        Me.Valor.Tag = 24.88R
+        Me.Valor.Tag = 23.48R
         Me.Valor.Text = "Valor"
         Me.Valor.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
-        Me.Valor.Width = 209
+        Me.Valor.Width = 77
         '
         'TipoTransacao
         '
-        Me.TipoTransacao.Tag = 34.17R
+        Me.TipoTransacao.Tag = 31.4R
         Me.TipoTransacao.Text = "TipoTransacao"
         Me.TipoTransacao.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
-        Me.TipoTransacao.Width = 287
+        Me.TipoTransacao.Width = 103
         '
         'Saldo
         '
-        Me.Saldo.Tag = 19.52R
+        Me.Saldo.Tag = 17.99R
         Me.Saldo.Text = "Saldo"
         Me.Saldo.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
-        Me.Saldo.Width = 164
+        Me.Saldo.Width = 59
         '
-        'GroupBox4
+        'GrpExtratoBancario
         '
-        Me.GroupBox4.Anchor = CType((((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
+        Me.GrpExtratoBancario.Anchor = CType((((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
             Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.GroupBox4.Controls.Add(Me.LstExtrato)
-        Me.GroupBox4.Font = New System.Drawing.Font("Arial", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.GroupBox4.ForeColor = System.Drawing.Color.SlateGray
-        Me.GroupBox4.Location = New System.Drawing.Point(994, 26)
-        Me.GroupBox4.Name = "GroupBox4"
-        Me.GroupBox4.Padding = New System.Windows.Forms.Padding(5)
-        Me.GroupBox4.Size = New System.Drawing.Size(874, 650)
-        Me.GroupBox4.TabIndex = 0
-        Me.GroupBox4.TabStop = False
-        Me.GroupBox4.Text = "Extrato bancário"
+        Me.GrpExtratoBancario.Controls.Add(Me.LstExtrato)
+        Me.GrpExtratoBancario.Font = New System.Drawing.Font("Arial", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.GrpExtratoBancario.ForeColor = System.Drawing.Color.SlateGray
+        Me.GrpExtratoBancario.Location = New System.Drawing.Point(982, 26)
+        Me.GrpExtratoBancario.Name = "GrpExtratoBancario"
+        Me.GrpExtratoBancario.Padding = New System.Windows.Forms.Padding(5)
+        Me.GrpExtratoBancario.Size = New System.Drawing.Size(356, 628)
+        Me.GrpExtratoBancario.TabIndex = 0
+        Me.GrpExtratoBancario.TabStop = False
+        Me.GrpExtratoBancario.Text = "Extrato bancário"
+        '
+        'MenuBotoes
+        '
+        Me.MenuBotoes.AutoSize = False
+        Me.MenuBotoes.CanOverflow = False
+        Me.MenuBotoes.Dock = System.Windows.Forms.DockStyle.Bottom
+        Me.MenuBotoes.GripStyle = System.Windows.Forms.ToolStripGripStyle.Hidden
+        Me.MenuBotoes.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.CmdNovoCadastro, Me.CmdCadastrarConta, Me.CmdExcluirCadastro, Me.CmdDepositar, Me.CmdSacar, Me.CmdImprimir, Me.CmdSair})
+        Me.MenuBotoes.ItensCentralizados = True
+        Me.MenuBotoes.Location = New System.Drawing.Point(0, 672)
+        Me.MenuBotoes.Name = "MenuBotoes"
+        Me.MenuBotoes.Padding = New System.Windows.Forms.Padding(382, 0, 1, 0)
+        Me.MenuBotoes.Size = New System.Drawing.Size(1350, 57)
+        Me.MenuBotoes.Stretch = True
+        Me.MenuBotoes.TabIndex = 2
+        Me.MenuBotoes.TabStop = True
+        Me.MenuBotoes.Text = "EMenustrip1"
+        '
+        'CmdNovoCadastro
+        '
+        Me.CmdNovoCadastro.Font = New System.Drawing.Font("Arial", 8.0!)
+        Me.CmdNovoCadastro.ForeColor = System.Drawing.Color.Black
+        Me.CmdNovoCadastro.Image = CType(resources.GetObject("CmdNovoCadastro.Image"), System.Drawing.Image)
+        Me.CmdNovoCadastro.ImageAlign = System.Drawing.ContentAlignment.TopCenter
+        Me.CmdNovoCadastro.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None
+        Me.CmdNovoCadastro.ImageTransparentColor = System.Drawing.Color.Magenta
+        Me.CmdNovoCadastro.Margin = New System.Windows.Forms.Padding(3, 0, 3, 0)
+        Me.CmdNovoCadastro.Name = "CmdNovoCadastro"
+        Me.CmdNovoCadastro.Size = New System.Drawing.Size(82, 57)
+        Me.CmdNovoCadastro.Text = "&Novo cadastro"
+        Me.CmdNovoCadastro.TextAlign = System.Drawing.ContentAlignment.BottomCenter
+        Me.CmdNovoCadastro.TextImageRelation = System.Windows.Forms.TextImageRelation.Overlay
+        Me.CmdNovoCadastro.ToolTipText = "Inicia novo cadastro de conta bancária"
+        '
+        'CmdCadastrarConta
+        '
+        Me.CmdCadastrarConta.Font = New System.Drawing.Font("Arial", 8.0!)
+        Me.CmdCadastrarConta.ForeColor = System.Drawing.Color.Black
+        Me.CmdCadastrarConta.Image = CType(resources.GetObject("CmdCadastrarConta.Image"), System.Drawing.Image)
+        Me.CmdCadastrarConta.ImageAlign = System.Drawing.ContentAlignment.TopCenter
+        Me.CmdCadastrarConta.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None
+        Me.CmdCadastrarConta.ImageTransparentColor = System.Drawing.Color.Magenta
+        Me.CmdCadastrarConta.Margin = New System.Windows.Forms.Padding(3, 0, 3, 0)
+        Me.CmdCadastrarConta.Name = "CmdCadastrarConta"
+        Me.CmdCadastrarConta.Size = New System.Drawing.Size(75, 57)
+        Me.CmdCadastrarConta.Text = "&Gravar conta"
+        Me.CmdCadastrarConta.TextAlign = System.Drawing.ContentAlignment.BottomCenter
+        Me.CmdCadastrarConta.TextImageRelation = System.Windows.Forms.TextImageRelation.Overlay
+        Me.CmdCadastrarConta.ToolTipText = "Grava as informações da conta bancária"
         '
         'CmdExcluirCadastro
         '
@@ -1156,89 +1206,40 @@ Partial Class FrmContaBancaria
         Me.CmdSair.TextAlign = System.Drawing.ContentAlignment.BottomCenter
         Me.CmdSair.TextImageRelation = System.Windows.Forms.TextImageRelation.Overlay
         '
-        'MenuBotoes
-        '
-        Me.MenuBotoes.AutoSize = False
-        Me.MenuBotoes.CanOverflow = False
-        Me.MenuBotoes.Dock = System.Windows.Forms.DockStyle.Bottom
-        Me.MenuBotoes.GripStyle = System.Windows.Forms.ToolStripGripStyle.Hidden
-        Me.MenuBotoes.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.CmdNovoCadastro, Me.CmdCadastrarConta, Me.CmdExcluirCadastro, Me.CmdDepositar, Me.CmdSacar, Me.CmdImprimir, Me.CmdSair})
-        Me.MenuBotoes.ItensCentralizados = True
-        Me.MenuBotoes.Location = New System.Drawing.Point(0, 694)
-        Me.MenuBotoes.Name = "MenuBotoes"
-        Me.MenuBotoes.Padding = New System.Windows.Forms.Padding(648, 0, 1, 0)
-        Me.MenuBotoes.Size = New System.Drawing.Size(1884, 57)
-        Me.MenuBotoes.Stretch = True
-        Me.MenuBotoes.TabIndex = 0
-        Me.MenuBotoes.TabStop = True
-        Me.MenuBotoes.Text = "EMenustrip1"
-        '
-        'CmdNovoCadastro
-        '
-        Me.CmdNovoCadastro.Font = New System.Drawing.Font("Arial", 8.0!)
-        Me.CmdNovoCadastro.ForeColor = System.Drawing.Color.Black
-        Me.CmdNovoCadastro.Image = CType(resources.GetObject("CmdNovoCadastro.Image"), System.Drawing.Image)
-        Me.CmdNovoCadastro.ImageAlign = System.Drawing.ContentAlignment.TopCenter
-        Me.CmdNovoCadastro.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None
-        Me.CmdNovoCadastro.ImageTransparentColor = System.Drawing.Color.Magenta
-        Me.CmdNovoCadastro.Margin = New System.Windows.Forms.Padding(3, 0, 3, 0)
-        Me.CmdNovoCadastro.Name = "CmdNovoCadastro"
-        Me.CmdNovoCadastro.Size = New System.Drawing.Size(82, 57)
-        Me.CmdNovoCadastro.Text = "&Novo cadastro"
-        Me.CmdNovoCadastro.TextAlign = System.Drawing.ContentAlignment.BottomCenter
-        Me.CmdNovoCadastro.TextImageRelation = System.Windows.Forms.TextImageRelation.Overlay
-        Me.CmdNovoCadastro.ToolTipText = "Inicia novo cadastro de conta bancária"
-        '
-        'CmdCadastrarConta
-        '
-        Me.CmdCadastrarConta.Font = New System.Drawing.Font("Arial", 8.0!)
-        Me.CmdCadastrarConta.ForeColor = System.Drawing.Color.Black
-        Me.CmdCadastrarConta.Image = CType(resources.GetObject("CmdCadastrarConta.Image"), System.Drawing.Image)
-        Me.CmdCadastrarConta.ImageAlign = System.Drawing.ContentAlignment.TopCenter
-        Me.CmdCadastrarConta.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None
-        Me.CmdCadastrarConta.ImageTransparentColor = System.Drawing.Color.Magenta
-        Me.CmdCadastrarConta.Margin = New System.Windows.Forms.Padding(3, 0, 3, 0)
-        Me.CmdCadastrarConta.Name = "CmdCadastrarConta"
-        Me.CmdCadastrarConta.Size = New System.Drawing.Size(75, 57)
-        Me.CmdCadastrarConta.Text = "&Gravar conta"
-        Me.CmdCadastrarConta.TextAlign = System.Drawing.ContentAlignment.BottomCenter
-        Me.CmdCadastrarConta.TextImageRelation = System.Windows.Forms.TextImageRelation.Overlay
-        Me.CmdCadastrarConta.ToolTipText = "Grava as informações da conta bancária"
-        '
-        'FrmContaBancaria
+        'FrmCadastroConta
         '
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None
         Me.AutoSize = True
         Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(242, Byte), Integer), CType(CType(242, Byte), Integer), CType(CType(237, Byte), Integer))
-        Me.ClientSize = New System.Drawing.Size(1884, 751)
+        Me.ClientSize = New System.Drawing.Size(1350, 729)
         Me.Controls.Add(Me.MenuBotoes)
-        Me.Controls.Add(Me.GrpNome)
-        Me.Controls.Add(Me.GroupBox4)
+        Me.Controls.Add(Me.GrpContasBancarias)
+        Me.Controls.Add(Me.GrpExtratoBancario)
         Me.Font = New System.Drawing.Font("Arial", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle
         Me.KeyPreview = True
         Me.MaximizeBox = False
-        Me.Name = "FrmContaBancaria"
+        Me.Name = "FrmCadastroConta"
         Me.ShowIcon = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "Conta bancária"
-        Me.GrpNome.ResumeLayout(False)
-        Me.GrpNome.PerformLayout()
-        Me.GroupBox3.ResumeLayout(False)
-        Me.GroupBox3.PerformLayout()
-        Me.GroupBox2.ResumeLayout(False)
-        Me.GroupBox2.PerformLayout()
-        Me.GroupBox1.ResumeLayout(False)
-        Me.GroupBox1.PerformLayout()
+        Me.GrpContasBancarias.ResumeLayout(False)
+        Me.GrpContasBancarias.PerformLayout()
+        Me.GrpDadosBancarios.ResumeLayout(False)
+        Me.GrpDadosBancarios.PerformLayout()
+        Me.GrpEndereco.ResumeLayout(False)
+        Me.GrpEndereco.PerformLayout()
+        Me.GrpDadosPessoais.ResumeLayout(False)
+        Me.GrpDadosPessoais.PerformLayout()
         Me.GrpFoto.ResumeLayout(False)
         CType(Me.PicFoto, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.GroupBox4.ResumeLayout(False)
+        Me.GrpExtratoBancario.ResumeLayout(False)
         Me.MenuBotoes.ResumeLayout(False)
         Me.MenuBotoes.PerformLayout()
         Me.ResumeLayout(False)
 
     End Sub
-    Friend WithEvents GrpNome As GroupBox
+    Friend WithEvents GrpContasBancarias As GroupBox
     Friend WithEvents LblNome As ELabel
     Friend WithEvents LblCpf As ELabel
     Friend WithEvents TxtNome As EBox
@@ -1251,14 +1252,14 @@ Partial Class FrmContaBancaria
     Friend WithEvents Valor As ColumnHeader
     Friend WithEvents TipoTransacao As ColumnHeader
     Friend WithEvents Saldo As ColumnHeader
-    Friend WithEvents GroupBox1 As GroupBox
+    Friend WithEvents GrpDadosPessoais As GroupBox
     Friend WithEvents LblNumeroConta As ELabel
     Friend WithEvents ELabel1 As ELabel
     Friend WithEvents CmbNumeroConta As ECombo
     Friend WithEvents ELabel2 As ELabel
     Friend WithEvents LblRazaoSocial As ELabel
     Friend WithEvents LblCNPJ As ELabel
-    Friend WithEvents GroupBox2 As GroupBox
+    Friend WithEvents GrpEndereco As GroupBox
     Friend WithEvents ELabel5 As ELabel
     Friend WithEvents LblLogradouro As ELabel
     Friend WithEvents TxtNumero As EBox
@@ -1282,12 +1283,12 @@ Partial Class FrmContaBancaria
     Friend WithEvents TxtCelular As EBox
     Friend WithEvents ELabel12 As ELabel
     Friend WithEvents PicFoto As PictureBox
-    Friend WithEvents GroupBox3 As GroupBox
+    Friend WithEvents GrpDadosBancarios As GroupBox
     Friend WithEvents ELabel19 As ELabel
     Friend WithEvents CmbTipoConta As ECombo
     Friend WithEvents CmbTipoCliente As ECombo
     Friend WithEvents ELabel13 As ELabel
-    Friend WithEvents GroupBox4 As GroupBox
+    Friend WithEvents GrpExtratoBancario As GroupBox
     Friend WithEvents TxtAgencia As EBox
     Friend WithEvents ELabel14 As ELabel
     Friend WithEvents CmdExcluirCadastro As EToolStripButton
