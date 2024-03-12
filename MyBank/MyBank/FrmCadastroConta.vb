@@ -76,6 +76,8 @@
             Dim num_erro As Integer = GravarErro(ex, Err.Number, My.Application.Info.AssemblyName)
             EMensagemErro.Msg(ex, MontaMensagemErro(num_erro))
 
+            Return False
+
         End Try
 
         Return True
@@ -90,7 +92,7 @@
                 Exit Sub
             End If
 
-            Dim cliente As ContaBancaria = CarregarCliente()
+            Dim cliente As ContaBancaria = CarregarContaBancaria()
 
             cliente.NumeroConta = _geraDados.NumeroContaBancaria.ToString
             LblNumeroConta.Text = cliente.NumeroConta
@@ -325,9 +327,12 @@
             CmbNumeroConta.Focus()
             CmdDepositar.Enabled = False
             CmdSacar.Enabled = False
-            Dim caminhoDaImagemPadrao As String = "C:\Users\Edison\Pictures\perfil-de-usuario_128_128.png"
+            'Dim caminhoDaImagemPadrao As String = "C:\Users\Edison\Pictures\perfil-de-usuario_128_128.png"
+            'PicFoto.Image = Image.FromFile(caminhoDaImagemPadrao)
 
-            PicFoto.Image = Image.FromFile(caminhoDaImagemPadrao)
+            Dim caminhoFotoPadrao As Image = My.Resources.perfil_de_usuario_128_128
+            ' Definir a imagem padrão no controle de imagem
+            PicFoto.Image = caminhoFotoPadrao
 
             LblNumeroConta.Text = "Não Cadastrada"
             CmdCadastrarConta.Text = "&Gravar conta"
@@ -347,40 +352,40 @@
 
     Private Sub LimparCampos()
 
-        Dim limpar As New Metodos
-        limpar.Limpar(Me.Controls, CmbNumeroConta)
+        Dim campos As New Metodos
+        campos.Limpar(Me.Controls, CmbNumeroConta)
 
     End Sub
 
-    Private Function CarregarCliente() As ContaBancaria
+    Private Function CarregarContaBancaria() As ContaBancaria
 
-        Dim cliente = New ContaBancaria
+        Dim conta = New ContaBancaria
 
         'Variaves dados pessoais
         'cliente.NumeroConta = _dadosConta.NumeroContaBancaria
-        cliente.CpfCnpj = TxtCpf.Text
-        cliente.Proprietario = TxtNome.Text
-        cliente.Email = TxtEmail.Text
-        cliente.Telefone = TxtTelefone.Text
-        cliente.Celular = TxtCelular.Text
-        cliente.Foto = PicFoto.ImageLocation
+        conta.CpfCnpj = TxtCpf.Text
+        conta.Nome = TxtNome.Text
+        conta.Email = TxtEmail.Text
+        conta.Telefone = TxtTelefone.Text
+        conta.Celular = TxtCelular.Text
+        conta.Foto = PicFoto.ImageLocation
 
         'Variaveis Endereço
-        cliente.Cep = TxtCep.Text
-        cliente.Endereco = TxtEndereco.Text
-        cliente.Numero = TxtNumero.Text
-        cliente.Complemento = TxtComplemento.Text
-        cliente.Referencia = TxtReferencia.Text
-        cliente.Bairro = TxtBairro.Text
-        cliente.Cidade = TxtCidade.Text
-        cliente.Estado = CmbEstado.Text
+        conta.Cep = TxtCep.Text
+        conta.Endereco = TxtEndereco.Text
+        conta.Numero = TxtNumero.Text
+        conta.Complemento = TxtComplemento.Text
+        conta.Referencia = TxtReferencia.Text
+        conta.Bairro = TxtBairro.Text
+        conta.Cidade = TxtCidade.Text
+        conta.Estado = CmbEstado.Text
 
         'Variaveis dados da conta bancária
-        cliente.TipoConta = CmbTipoConta.Text
-        cliente.TipoCliente = CmbTipoCliente.Text
-        cliente.Agencia = TxtAgencia.Text
+        conta.TipoConta = CmbTipoConta.Text
+        conta.TipoCliente = CmbTipoCliente.Text
+        conta.Agencia = TxtAgencia.Text
 
-        Return cliente
+        Return conta
 
     End Function
 

@@ -875,7 +875,7 @@ Partial Class FrmCadastroConta
         'PicFoto
         '
         Me.PicFoto.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.PicFoto.Image = CType(resources.GetObject("PicFoto.Image"), System.Drawing.Image)
+        Me.PicFoto.Image = Global.MyBank.My.Resources.Resources.perfil_de_usuario_128_128
         Me.PicFoto.Location = New System.Drawing.Point(20, 20)
         Me.PicFoto.Name = "PicFoto"
         Me.PicFoto.Size = New System.Drawing.Size(130, 172)
