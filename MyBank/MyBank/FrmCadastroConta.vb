@@ -1,6 +1,7 @@
 ﻿Public Class FrmCadastroConta
 
-    Private _geraDados As New LogicaContaBancaria
+    Private _geraDados As LogicaContaBancaria
+
     Private Function Consiste() As Boolean
 
         Try
@@ -92,6 +93,8 @@
                 Exit Sub
             End If
 
+            _geraDados = New LogicaContaBancaria
+
             Dim cliente As ContaBancaria = CarregarContaBancaria()
 
             cliente.NumeroConta = _geraDados.NumeroContaBancaria.ToString
@@ -112,12 +115,17 @@
 
             EMensagem.Msg("Conta bancária cadastrada com sucesso, número: " & LblNumeroConta.Text, EMensagemBase.tipo_mensagem.INFORMACAO)
 
+            Cursor = Cursors.WaitCursor
+            Threading.Thread.Sleep(1000)
+
         Catch ex As Exception
 
             Dim num_erro As Integer = GravarErro(ex, Err.Number, My.Application.Info.AssemblyName)
             EMensagemErro.Msg(ex, MontaMensagemErro(num_erro))
 
         End Try
+
+        Cursor = Cursors.Default
 
     End Sub
 
