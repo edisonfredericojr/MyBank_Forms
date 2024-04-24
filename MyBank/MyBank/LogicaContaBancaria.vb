@@ -1,4 +1,6 @@
-﻿Public Class LogicaContaBancaria
+﻿Imports System
+
+Public Class LogicaContaBancaria
 
     Public Property NumeroContaBancaria As String
 
@@ -9,12 +11,14 @@
     End Property
 
     Private _listaTransacoes As New List(Of Transacao)
-    Private Shared _accountNumberSeed As UInt64 = 1234567890
+    Private Shared _accountNumberSeed As New Random()
 
     Public Sub New()
 
-        Me.NumeroContaBancaria = CStr(_accountNumberSeed)
-        _accountNumberSeed += 1
+        'Me.NumeroContaBancaria = CStr(_accountNumberSeed)
+        '_accountNumberSeed += 1
+        Dim geraNumero As Integer = _accountNumberSeed.Next(10000000, 999999999)
+        Me.NumeroContaBancaria = geraNumero.ToString
 
     End Sub
     Public Sub RealizarDeposito(quantia As Decimal, note As String)
