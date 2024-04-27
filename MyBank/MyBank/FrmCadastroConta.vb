@@ -1,7 +1,7 @@
 ﻿Public Class FrmCadastroConta
 
     Private _geraDados As LogicaContaBancaria
-    Private _listaClientes As New List(Of ContaBancaria)
+    Private _listaContas As New List(Of ContaBancaria)
 
     Private Function Consiste() As Boolean
 
@@ -94,29 +94,30 @@
                 Exit Sub
             End If
 
-            Dim cliente As ContaBancaria = CarregarContaBancaria()
+            Dim contaBancaria As ContaBancaria = CarregarContaBancaria()
 
             If CmdCadastrarConta.Text = "&Gravar conta" Then
 
-                If ValidarCadastroContaBancaria(cliente.CpfCnpj) And CmdCadastrarConta.Text = "&Gravar conta" Then
+                If ValidarCadastroContaBancaria(contaBancaria.CpfCnpj) Then
 
                     EMensagem.Msg("CPF/CNPJ já cadstrado!" & vbCrLf & vbCrLf &
-                              "Cliente:" & cliente.Nome & vbCrLf & vbCrLf &
-                              "CPF/CNPJ:" & cliente.CpfCnpj & vbCrLf & vbCrLf &
-                              "Insira um novo CPF/CNPJ para continuar com o cadastro da nova conta bancária!", EMensagemBase.tipo_mensagem.AVISO, "Campo CPF")
+                                  "Cliente:" & contaBancaria.Nome & vbCrLf & vbCrLf &
+                                  "CPF/CNPJ:" & contaBancaria.CpfCnpj & vbCrLf & vbCrLf &
+                                  "Insira um novo CPF/CNPJ para continuar com o cadastro da nova conta bancária!", EMensagemBase.tipo_mensagem.AVISO, "Campo CPF")
                     TxtCpf.Focus()
+
                     Exit Sub
 
                 End If
 
-                _listaClientes.Add(cliente)
+                _listaContas.Add(contaBancaria)
                 CmbNumeroConta.Items.Clear()
 
-                For Each conta As ContaBancaria In _listaClientes
+                For Each conta As ContaBancaria In _listaContas
 
                     _geraDados = New LogicaContaBancaria
-                    cliente.NumeroConta = _geraDados.NumeroContaBancaria.ToString
-                    LblNumeroConta.Text = cliente.NumeroConta
+                    contaBancaria.NumeroConta = _geraDados.NumeroContaBancaria.ToString
+                    LblNumeroConta.Text = contaBancaria.NumeroConta
                     CmbNumeroConta.Items.Add(conta.NumeroConta.ToString())
                     CmbNumeroConta.SelectedIndex = CmbNumeroConta.Items.Count - 1
 
@@ -132,11 +133,16 @@
                 Cursor = Cursors.WaitCursor
                 Threading.Thread.Sleep(1000)
 
-            ElseIf CmdCadastrarConta.Text = "&Editar conta" Then
-                ' Desabilita o campo CPF para edição
-                TxtCpf.Enabled = False
-                ' Atualiza os dados da conta existente
-                EditarContaBancaria(cliente)
+            Else
+
+                If CmdCadastrarConta.Text = "&Editar conta" Then
+                    ' Desabilita o campo CPF para edição
+                    TxtCpf.Enabled = False
+                    ' Atualiza os dados da conta existente
+                    EditarContaBancaria(contaBancaria)
+
+                End If
+
             End If
 
         Catch ex As Exception
@@ -350,6 +356,7 @@
     Private Sub CmdNovoCadastro_Click(sender As Object, e As EventArgs) Handles CmdNovoCadastro.Click
 
         Try
+
             Cursor = Cursors.WaitCursor
 
             CadastrarNovaContaBancaria()
@@ -414,7 +421,7 @@
             Dim numeroContaSelecionado As String = CmbNumeroConta.SelectedItem.ToString()
 
             ' Localiza a conta correspondente na lista de contas
-            Dim contaSelecionada As ContaBancaria = _listaClientes.FirstOrDefault(Function(conta) conta.NumeroConta = numeroContaSelecionado)
+            Dim contaSelecionada As ContaBancaria = _listaContas.FirstOrDefault(Function(conta) conta.NumeroConta = numeroContaSelecionado)
 
             ' Verifica se a conta foi encontrada
             If contaSelecionada IsNot Nothing Then
@@ -446,13 +453,14 @@
                 CmbEstado.Text = contaSelecionada.Estado
 
             End If
+
         End If
 
     End Sub
 
     Private Function ValidarCadastroContaBancaria(cpf As String) As Boolean
 
-        For Each conta As ContaBancaria In _listaClientes
+        For Each conta As ContaBancaria In _listaContas
 
             If conta.CpfCnpj = cpf Then
 
@@ -493,14 +501,14 @@
             ' Recuperar o valor do item selecionado na ComboBox
             Dim numeroContaSelecionado As String = CmbNumeroConta.SelectedItem.ToString()
             ' Encontrar o registro correspondente na lista pelo número da conta
-            Dim contaSelecionada As ContaBancaria = _listaClientes.FirstOrDefault(Function(conta) conta.NumeroConta = numeroContaSelecionado)
+            Dim contaSelecionada As ContaBancaria = _listaContas.FirstOrDefault(Function(conta) conta.NumeroConta = numeroContaSelecionado)
             ' Remover o registro da lista, se encontrado
             If contaSelecionada IsNot Nothing Then
-                _listaClientes.Remove(contaSelecionada)
+                _listaContas.Remove(contaSelecionada)
                 ' Limpar a ComboBox
                 CmbNumeroConta.Items.Clear()
                 ' Recarregar os itens na ComboBox com a lista atualizada
-                For Each conta As ContaBancaria In _listaClientes
+                For Each conta As ContaBancaria In _listaContas
                     CmbNumeroConta.Items.Add(conta.NumeroConta)
                 Next
                 ' Limpar os campos de exibição do registro excluído, se necessário
@@ -508,10 +516,12 @@
                 CadastrarNovaContaBancaria()
 
             End If
+
         Else
             ' Exibir uma mensagem de erro caso nenhum item esteja selecionado na ComboBox
             EMensagem.Msg("Selecione uma conta bancária para exclusão!", EMensagemBase.tipo_mensagem.AVISO)
         End If
+
     End Sub
 
     Private Sub EditarContaBancaria(cliente As ContaBancaria)
@@ -520,7 +530,7 @@
             ' Obtém o número de conta selecionado
             Dim numeroContaSelecionado As String = CmbNumeroConta.SelectedItem.ToString()
             ' Encontra o cliente correspondente na lista pelo número da conta
-            Dim contaExistente As ContaBancaria = _listaClientes.FirstOrDefault(Function(conta) conta.NumeroConta = numeroContaSelecionado)
+            Dim contaExistente As ContaBancaria = _listaContas.FirstOrDefault(Function(conta) conta.NumeroConta = numeroContaSelecionado)
             ' Se encontrou a conta na lista
             If contaExistente IsNot Nothing Then
                 ' Atualiza os dados do cliente na lista
@@ -544,7 +554,9 @@
                 ' Exibe mensagem de sucesso
                 EMensagem.Msg("Conta bancária editada com sucesso!", EMensagemBase.tipo_mensagem.INFORMACAO)
             End If
+
         End If
+
     End Sub
 
 End Class
