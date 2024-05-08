@@ -18,7 +18,7 @@
         If Not IsNumeric(TxtVlrSaque.Text) OrElse TxtVlrSaque.Text = 0 Then
 
             'MsgBox("É necessário informar um valor!", MsgBoxStyle.Exclamation, "Campo valor de saque")
-            EMensagem.Msg("É necessário informar um valor válido!", EMensagemBase.tipo_mensagem.AVISO)
+            EMensagem.Msg("É necessário informar um valor válido!", EMensagem.tipo_mensagem.AVISO)
             TxtVlrSaque.Focus()
             Return False
 

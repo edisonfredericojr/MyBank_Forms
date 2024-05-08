@@ -197,4 +197,18 @@
 
     End Function
 
+    Public Function ValidarNumeroResidencial(numero_residencia As String)
+
+        numero_residencia = RetornaNumeros(LimparCaracteresPerigosos(LimparTexto(numero_residencia)))
+
+        If numero_residencia < 1 Then
+
+            Return False
+
+        End If
+
+        Return True
+
+    End Function
+
 End Class

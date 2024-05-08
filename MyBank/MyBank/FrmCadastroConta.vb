@@ -1,4 +1,6 @@
-﻿Public Class FrmCadastroConta
+﻿Imports System.IO
+
+Public Class FrmCadastroConta
 
     Private _geraDados As LogicaContaBancaria
     Private _listaContas As New List(Of ContaBancaria)
@@ -14,7 +16,7 @@
 
             If valida_campos <> "" Then
 
-                EMensagem.Msg("Os seguintes campos não foram preenchidos: " & vbNewLine & valida_campos, EMensagemBase.tipo_mensagem.AVISO)
+                EMensagem.Msg("Os seguintes campos não foram preenchidos: " & vbNewLine & valida_campos, EMensagem.tipo_mensagem.AVISO)
                 Return False
 
             End If
@@ -27,7 +29,7 @@
 
                 If validacao.ValidarCpf(TxtCpf.Text) = False Then
 
-                    EMensagem.Msg("Digite um ""CPF / CNPJ"" válido!", EMensagemBase.tipo_mensagem.AVISO, "Campo cpf")
+                    EMensagem.Msg("Digite um ""CPF / CNPJ"" válido!", EMensagem.tipo_mensagem.AVISO, "Campo cpf")
                     TxtCpf.Focus()
                     Return False
 
@@ -39,7 +41,7 @@
 
                 If validacao.ValidarCnpj(TxtCpf.Text) = False Then
 
-                    EMensagem.Msg("Digite um ""CPF / CNPJ"" válido!", EMensagemBase.tipo_mensagem.AVISO, "Campo Cnpj")
+                    EMensagem.Msg("Digite um ""CPF / CNPJ"" válido!", EMensagem.tipo_mensagem.AVISO, "Campo Cnpj")
                     TxtCpf.Focus()
                     Return False
 
@@ -49,7 +51,7 @@
 
             If validacao.ValidarNome(TxtNome.Text) = False Then
 
-                EMensagem.Msg("O nome deve conter pelo menos 03 caracteres e não pode consistir apenas de espaços!", EMensagemBase.tipo_mensagem.AVISO)
+                EMensagem.Msg("O nome deve conter pelo menos 03 caracteres e não pode consistir apenas de espaços!", EMensagem.tipo_mensagem.AVISO)
                 TxtNome.Focus()
                 Return False
 
@@ -57,7 +59,7 @@
 
             If validacao.ValidarNumeroTelefone(TxtCelular.Text) = False Then
 
-                EMensagem.Msg("Informe um número de celular válido com (DDD) + 09 números!", EMensagemBase.tipo_mensagem.AVISO, "Campo celular")
+                EMensagem.Msg("Informe um número de celular válido com (DDD) + 09 números!", EMensagem.tipo_mensagem.AVISO, "Campo celular")
                 TxtCelular.Focus()
                 Return False
 
@@ -67,8 +69,16 @@
 
             If validacao.ValidarCep(TxtCep.Text) = False Then
 
-                EMensagem.Msg("Informe um número de CEP válido com 08 digítos!", EMensagemBase.tipo_mensagem.AVISO, "Campo cep")
+                EMensagem.Msg("Informe um número de CEP válido com 08 digítos!", EMensagem.tipo_mensagem.AVISO, "Campo cep")
                 TxtCep.Focus()
+                Return False
+
+            End If
+
+            If validacao.ValidarNumeroResidencial(TxtNumero.Text) = False Then
+
+                EMensagem.Msg("Informe um número de residência válido!", EMensagem.tipo_mensagem.AVISO, "Campo numero")
+                TxtNumero.Focus()
                 Return False
 
             End If
@@ -103,7 +113,7 @@
                     EMensagem.Msg("CPF/CNPJ já cadstrado!" & vbCrLf & vbCrLf &
                                   "Cliente:" & contaBancaria.Nome & vbCrLf & vbCrLf &
                                   "CPF/CNPJ:" & contaBancaria.CpfCnpj & vbCrLf & vbCrLf &
-                                  "Insira um novo CPF/CNPJ para continuar com o cadastro da nova conta bancária!", EMensagemBase.tipo_mensagem.AVISO, "Campo CPF")
+                                  "Insira um novo CPF/CNPJ para continuar com o cadastro da nova conta bancária!", EMensagem.tipo_mensagem.AVISO, "Campo CPF")
                     TxtCpf.Focus()
 
                     Exit Sub
@@ -119,16 +129,26 @@
                     contaBancaria.NumeroConta = _geraDados.NumeroContaBancaria.ToString
                     LblNumeroConta.Text = contaBancaria.NumeroConta
                     CmbNumeroConta.Items.Add(conta.NumeroConta.ToString())
-                    CmbNumeroConta.SelectedIndex = CmbNumeroConta.Items.Count - 1
 
                 Next
 
+                CmbNumeroConta.SelectedIndex = CmbNumeroConta.Items.Count - 1
                 LblNumeroConta.Enabled = True
                 CmdSacar.Enabled = True
                 CmdDepositar.Enabled = True
                 CmdCadastrarConta.Text = If(CmbNumeroConta.Items.Count = 0, "&Gravar conta", "&Editar conta")
 
-                EMensagem.Msg("Conta bancária cadastrada com sucesso, número: " & LblNumeroConta.Text, EMensagemBase.tipo_mensagem.INFORMACAO)
+                If OptCnpj.Checked = True Then
+
+                    OptCpf.Enabled = False
+
+                Else
+
+                    OptCnpj.Enabled = False
+
+                End If
+
+                EMensagem.Msg("Conta bancária cadastrada com sucesso, número: " & LblNumeroConta.Text, EMensagem.tipo_mensagem.INFORMACAO)
 
                 Cursor = Cursors.WaitCursor
                 Threading.Thread.Sleep(1000)
@@ -138,6 +158,7 @@
                 If CmdCadastrarConta.Text = "&Editar conta" Then
                     ' Desabilita o campo CPF para edição
                     TxtCpf.Enabled = False
+
                     ' Atualiza os dados da conta existente
                     EditarContaBancaria(contaBancaria)
 
@@ -285,16 +306,10 @@
 
         If OptCpf.Checked = True Then
 
-            'LblCpf.Visible = True
             LblNome.Visible = True
-
-            'LblCNPJ.Visible = False
             LblRazaoSocial.Visible = False
-
-            'TxtCpf.MaxLength = 14
             TxtCpf.Text = String.Empty
             TxtCpf.Focus()
-            ''ChkCpfCnpj.Text = "Pessoa jurídica"
 
         End If
 
@@ -304,16 +319,10 @@
 
         If OptCnpj.Checked = True Then
 
-            'LblCNPJ.Visible = True
             LblRazaoSocial.Visible = True
-
-            'LblCpf.Visible = False
             LblNome.Visible = False
-
-            'TxtCpf.MaxLength = 18
             TxtCpf.Text = String.Empty
             TxtCpf.Focus()
-            ''ChkCpfCnpj.Text = "Pessoa física"
 
         End If
 
@@ -339,8 +348,16 @@
                 ' Obtém o caminho do arquivo selecionado
                 Dim caminhoDaImagem As String = foto_perfil.FileName
 
-                ' Carrega a imagem selecionada no PictureBox
-                PicFoto.Image = Image.FromFile(caminhoDaImagem)
+                If File.Exists(caminhoDaImagem) Then
+                    ' Carrega a imagem selecionada no PictureBox
+                    PicFoto.Image = Image.FromFile(caminhoDaImagem)
+                    ' Armazena o caminho da imagem no Tag do PictureBox
+                    PicFoto.Tag = caminhoDaImagem
+
+                Else
+                    ' Exibe uma mensagem informando que o arquivo de imagem não foi encontrado
+                    MessageBox.Show("O arquivo de imagem selecionado não foi encontrado.", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error)
+                End If
 
             End If
 
@@ -392,7 +409,20 @@
         conta.Email = TxtEmail.Text
         conta.Telefone = TxtTelefone.Text
         conta.Celular = TxtCelular.Text
-        conta.Foto = PicFoto.ImageLocation
+
+        If PicFoto.Tag IsNot Nothing Then
+
+            conta.Foto = PicFoto.Tag.ToString()
+
+        Else
+
+            'conta.Foto = "D:\Projetos_DEV\Documentação\Imagens\perfil-de-usuario_128_128.png"
+
+            Dim caminhoFotoPadrao As Image = My.Resources.perfil_de_usuario_128_128
+            '' Definir a imagem padrão no controle de imagem
+            PicFoto.Image = caminhoFotoPadrao
+
+        End If
 
         'Variaveis Endereço
         conta.Cep = TxtCep.Text
@@ -432,17 +462,30 @@
                 LblNumeroConta.Enabled = True
                 CmdSacar.Enabled = True
                 CmdDepositar.Enabled = True
-
                 CmbTipoConta.Text = contaSelecionada.TipoConta
                 CmbTipoCliente.Text = contaSelecionada.TipoCliente
                 TxtAgencia.Text = contaSelecionada.Agencia
-                TxtCpf.Text = contaSelecionada.CpfCnpj
+
+                If contaSelecionada.CpfCnpj.Length = 14 Then
+
+                    OptCpf.Checked = True
+                    OptCnpj.Enabled = False
+                    TxtCpf.Text = contaSelecionada.CpfCnpj
+
+                Else
+
+                    OptCnpj.Checked = True
+                    OptCpf.Enabled = False
+                    TxtCpf.Text = contaSelecionada.CpfCnpj
+
+                End If
+
                 TxtCpf.Enabled = False
                 TxtNome.Text = contaSelecionada.Nome
                 TxtEmail.Text = contaSelecionada.Email
                 TxtTelefone.Text = contaSelecionada.Telefone
                 TxtCelular.Text = contaSelecionada.Celular
-                PicFoto.Text = contaSelecionada.Foto
+                PicFoto.ImageLocation = contaSelecionada.Foto
                 TxtCep.Text = contaSelecionada.Cep
                 TxtEndereco.Text = contaSelecionada.Endereco
                 TxtNumero.Text = contaSelecionada.Numero
@@ -480,15 +523,13 @@
         CmbNumeroConta.Focus()
         LblNumeroConta.Enabled = False
         TxtCpf.Enabled = True
+        OptCpf.Enabled = True
+        OptCnpj.Enabled = True
         CmdDepositar.Enabled = False
         CmdSacar.Enabled = False
-        'Dim caminhoDaImagemPadrao As String = "C:\Users\Edison\Pictures\perfil-de-usuario_128_128.png"
-        'PicFoto.Image = Image.FromFile(caminhoDaImagemPadrao)
-
         Dim caminhoFotoPadrao As Image = My.Resources.perfil_de_usuario_128_128
         ' Definir a imagem padrão no controle de imagem
         PicFoto.Image = caminhoFotoPadrao
-
         LblNumeroConta.Text = "Não Cadastrada"
         CmdCadastrarConta.Text = "&Gravar conta"
 
@@ -498,28 +539,43 @@
 
         ' Verificar se há um item selecionado na ComboBox
         If CmbNumeroConta.SelectedItem IsNot Nothing Then
+
             ' Recuperar o valor do item selecionado na ComboBox
             Dim numeroContaSelecionado As String = CmbNumeroConta.SelectedItem.ToString()
+
             ' Encontrar o registro correspondente na lista pelo número da conta
             Dim contaSelecionada As ContaBancaria = _listaContas.FirstOrDefault(Function(conta) conta.NumeroConta = numeroContaSelecionado)
+
             ' Remover o registro da lista, se encontrado
             If contaSelecionada IsNot Nothing Then
-                _listaContas.Remove(contaSelecionada)
-                ' Limpar a ComboBox
-                CmbNumeroConta.Items.Clear()
-                ' Recarregar os itens na ComboBox com a lista atualizada
-                For Each conta As ContaBancaria In _listaContas
-                    CmbNumeroConta.Items.Add(conta.NumeroConta)
-                Next
-                ' Limpar os campos de exibição do registro excluído, se necessário
 
-                CadastrarNovaContaBancaria()
+                Dim resposta As EMensagem.botao_clicado = EMensagem.Msg(String.Format("Tem certeza que deseja excluir a conta bancária?"), EMensagem.tipo_mensagem.PERGUNTA)
+                If resposta = EMensagem.botao_clicado.SIM Then
+
+                    _listaContas.Remove(contaSelecionada)
+
+                    ' Limpar a ComboBox
+                    CmbNumeroConta.Items.Clear()
+
+                    ' Recarregar os itens na ComboBox com a lista atualizada
+                    For Each conta As ContaBancaria In _listaContas
+
+                        CmbNumeroConta.Items.Add(conta.NumeroConta)
+
+                    Next
+                    ' Limpar os campos de exibição do registro excluído, se necessário
+                    CadastrarNovaContaBancaria()
+
+                    EMensagem.Msg("Conta bancária excluida com sucesso!", EMensagem.tipo_mensagem.INFORMACAO)
+
+                End If
 
             End If
 
         Else
             ' Exibir uma mensagem de erro caso nenhum item esteja selecionado na ComboBox
-            EMensagem.Msg("Selecione uma conta bancária para exclusão!", EMensagemBase.tipo_mensagem.AVISO)
+            EMensagem.Msg("Selecione uma conta bancária para exclusão!", EMensagem.tipo_mensagem.AVISO)
+
         End If
 
     End Sub
@@ -527,10 +583,13 @@
     Private Sub EditarContaBancaria(cliente As ContaBancaria)
 
         If CmbNumeroConta.SelectedItem IsNot Nothing Then
+
             ' Obtém o número de conta selecionado
             Dim numeroContaSelecionado As String = CmbNumeroConta.SelectedItem.ToString()
+
             ' Encontra o cliente correspondente na lista pelo número da conta
             Dim contaExistente As ContaBancaria = _listaContas.FirstOrDefault(Function(conta) conta.NumeroConta = numeroContaSelecionado)
+
             ' Se encontrou a conta na lista
             If contaExistente IsNot Nothing Then
                 ' Atualiza os dados do cliente na lista
@@ -552,8 +611,19 @@
                 contaExistente.Agencia = cliente.Agencia
 
                 ' Exibe mensagem de sucesso
-                EMensagem.Msg("Conta bancária editada com sucesso!", EMensagemBase.tipo_mensagem.INFORMACAO)
+                EMensagem.Msg("Conta bancária editada com sucesso!", EMensagem.tipo_mensagem.INFORMACAO)
             End If
+
+        End If
+
+    End Sub
+
+    Private Sub FrmCadastroConta_KeyPress(sender As Object, tecla As System.Windows.Forms.KeyPressEventArgs) Handles Me.KeyPress
+
+        If tecla.KeyChar = Convert.ToChar(13) Then
+
+            tecla.Handled = True
+            System.Windows.Forms.SendKeys.Send("{TAB}")
 
         End If
 
