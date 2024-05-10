@@ -123,15 +123,16 @@ Public Class FrmCadastroConta
                 _listaContas.Add(contaBancaria)
                 CmbNumeroConta.Items.Clear()
 
+                _geraDados = New LogicaContaBancaria
+                contaBancaria.NumeroConta = _geraDados.NumeroContaBancaria.ToString
+
                 For Each conta As ContaBancaria In _listaContas
 
-                    _geraDados = New LogicaContaBancaria
-                    contaBancaria.NumeroConta = _geraDados.NumeroContaBancaria.ToString
-                    LblNumeroConta.Text = contaBancaria.NumeroConta
                     CmbNumeroConta.Items.Add(conta.NumeroConta.ToString())
 
                 Next
 
+                LblNumeroConta.Text = contaBancaria.NumeroConta
                 CmbNumeroConta.SelectedIndex = CmbNumeroConta.Items.Count - 1
                 LblNumeroConta.Enabled = True
                 CmdSacar.Enabled = True
@@ -147,6 +148,9 @@ Public Class FrmCadastroConta
                     OptCnpj.Enabled = False
 
                 End If
+
+                'OptCpf.Visible = False
+                'OptCnpj.Visible = False
 
                 EMensagem.Msg("Conta bancária cadastrada com sucesso, número: " & LblNumeroConta.Text, EMensagem.tipo_mensagem.INFORMACAO)
 
@@ -348,16 +352,16 @@ Public Class FrmCadastroConta
                 ' Obtém o caminho do arquivo selecionado
                 Dim caminhoDaImagem As String = foto_perfil.FileName
 
-                If File.Exists(caminhoDaImagem) Then
-                    ' Carrega a imagem selecionada no PictureBox
-                    PicFoto.Image = Image.FromFile(caminhoDaImagem)
-                    ' Armazena o caminho da imagem no Tag do PictureBox
-                    PicFoto.Tag = caminhoDaImagem
+                'If File.Exists(caminhoDaImagem) Then
+                ' Carrega a imagem selecionada no PictureBox
+                PicFoto.ImageLocation = caminhoDaImagem
+                ' Armazena o caminho da imagem no Tag do PictureBox
+                'PicFoto.Tag = caminhoDaImagem
 
-                Else
-                    ' Exibe uma mensagem informando que o arquivo de imagem não foi encontrado
-                    MessageBox.Show("O arquivo de imagem selecionado não foi encontrado.", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error)
-                End If
+                'Else
+                '    ' Exibe uma mensagem informando que o arquivo de imagem não foi encontrado
+                '    MessageBox.Show("O arquivo de imagem selecionado não foi encontrado.", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error)
+                'End If
 
             End If
 
@@ -410,19 +414,21 @@ Public Class FrmCadastroConta
         conta.Telefone = TxtTelefone.Text
         conta.Celular = TxtCelular.Text
 
-        If PicFoto.Tag IsNot Nothing Then
+        conta.Foto = PicFoto.ImageLocation
 
-            conta.Foto = PicFoto.Tag.ToString()
+        'If PicFoto.Tag IsNot Nothing Then
 
-        Else
+        '    conta.Foto = PicFoto.Tag.ToString()
 
-            'conta.Foto = "D:\Projetos_DEV\Documentação\Imagens\perfil-de-usuario_128_128.png"
+        'Else
 
-            Dim caminhoFotoPadrao As Image = My.Resources.perfil_de_usuario_128_128
-            '' Definir a imagem padrão no controle de imagem
-            PicFoto.Image = caminhoFotoPadrao
+        'conta.Foto = "D:\Projetos_DEV\Documentação\Imagens\perfil-de-usuario_128_128.png"
 
-        End If
+        'Dim caminhoFotoPadrao As Image = My.Resources.perfil_de_usuario_128_128
+        '' Definir a imagem padrão no controle de imagem
+        'PicFoto.Image = caminhoFotoPadrao
+
+        'End If
 
         'Variaveis Endereço
         conta.Cep = TxtCep.Text
@@ -527,8 +533,9 @@ Public Class FrmCadastroConta
         OptCnpj.Enabled = True
         CmdDepositar.Enabled = False
         CmdSacar.Enabled = False
+        PicFoto.ImageLocation = ""
+        'Definir a imagem padrão no controle de imagem
         Dim caminhoFotoPadrao As Image = My.Resources.perfil_de_usuario_128_128
-        ' Definir a imagem padrão no controle de imagem
         PicFoto.Image = caminhoFotoPadrao
         LblNumeroConta.Text = "Não Cadastrada"
         CmdCadastrarConta.Text = "&Gravar conta"
@@ -549,7 +556,7 @@ Public Class FrmCadastroConta
             ' Remover o registro da lista, se encontrado
             If contaSelecionada IsNot Nothing Then
 
-                Dim resposta As EMensagem.botao_clicado = EMensagem.Msg(String.Format("Tem certeza que deseja excluir a conta bancária?"), EMensagem.tipo_mensagem.PERGUNTA)
+                Dim resposta As EMensagem.botao_clicado = EMensagem.Msg(("Tem certeza que deseja excluir a conta bancária?"), EMensagem.tipo_mensagem.PERGUNTA)
                 If resposta = EMensagem.botao_clicado.SIM Then
 
                     _listaContas.Remove(contaSelecionada)
@@ -626,6 +633,10 @@ Public Class FrmCadastroConta
             System.Windows.Forms.SendKeys.Send("{TAB}")
 
         End If
+
+    End Sub
+
+    Private Sub CarregarCombo()
 
     End Sub
 
