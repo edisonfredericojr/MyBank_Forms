@@ -21,6 +21,16 @@ Public Class LogicaContaBancaria
         Me.NumeroContaBancaria = geraNumero.ToString
 
     End Sub
+
+    Private Shared _codigoClienteSeed As Integer = 0
+
+    Public Function GerarCodigoCliente() As String
+
+        _codigoClienteSeed += 1
+        Return _codigoClienteSeed.ToString("D9") ' Garante que o número tenha 9 dígitos
+
+    End Function
+
     Public Sub RealizarDeposito(quantia As Decimal, note As String)
 
         Dim transacao As New Transacao(quantia, "Credito", "")

@@ -1,15 +1,72 @@
 ﻿Imports System.IO
+Imports System.Text
+
+Imports Globais
 
 Public Class FrmCadastroConta
 
     Private _geraDados As LogicaContaBancaria
     Private _listaContas As New List(Of ContaBancaria)
+    Dim _crud As ICrudGenerico = New CrudGenerico
+    Dim _tpBanco As Tipo_Banco
 
     Private Function Consiste() As Boolean
 
         Try
 
-            'Validações dos componentes
+            'CRUD - CREATE, READ, UPDATE, DELETE
+
+            'CRUD também é o nome da classe no sistema usada para INTERAGIR com o banco de dados através dos comandos SQL,DML,DDL
+            'SQL = Structured Query Lang **
+            'DML = Data Manipulation Lang
+            'DDL = Database Definition Lang
+
+            'A class CRUD faz papel também de ORM
+
+            'DESIGN PATTERN - ORM - Object Relational Mapping            
+
+            'Passar variavel TipoSistema no param tipo banco pra pegar dinamicamente master ou loja de acordo cm qual sistema está rodando no momento
+            'ExecutaConsulta retorna OU DataTable OU DataRow OU um valor (tipo primitivo)
+
+            'No load configurar o a conexão do banco genérico
+
+            'DadosConexaoGenerica.host = "localhost"
+            'DadosConexaoGenerica.usuario = "ecletica"
+
+            'Dim dt As DataTable = _crud.ExecutaConsulta("SELECT * FROM teste", Tipo_Banco.Generico)
+
+            'If dt.Rows.Count = 0 Then
+            '    'não encontrou registro
+            'End If
+
+            'For Each reg As DataRow In dt.Rows
+            '    LstExtrato.Items.Add(reg.Item("num_ticket"))
+            'Next
+
+            'For Each dr As DataRow In dt.Rows
+            '    LstExtrato.Items.Add(dr.Item("num_ticket"))
+            'Next
+
+            ''Param unico_registro retorna o DataRow com aquel unico registro
+            'Dim row As DataRow = _crud.ExecutaConsulta("SELECT * FROM teste WHERE cod = 1", TipoSistema, False, True)
+
+            'If row Is Nothing Then
+            '    'não encontrou registro
+            'End If
+
+            'Dim nome As String = row.Item("nome")
+
+            ''Param escalar serve pra cxonsultas que retornam uym valro só, ex SUM, MAX, COUNT
+            'Dim total As Decimal = _crud.ExecutaConsulta("select SUM(vlr_total) AS total FROM pagamentos", Tipo_Banco.Generico, True)
+            ''====================================================================
+
+            '_crud.ExecutaComando("UPDATE tabela ....", TipoSistema)
+            '_crud.ExecutaComando("DELETE FROM tabela ....", TipoSistema)
+            '_crud.ExecutaComando("INSERT INTO tabela ....", TipoSistema)
+
+            ''====================================================================
+
+            ''Validações dos componentes
 
             Dim metodos As New Metodos
             Dim valida_campos As String = metodos.Valida_Controles(Me.Controls)
@@ -104,15 +161,15 @@ Public Class FrmCadastroConta
                 Exit Sub
             End If
 
-            Dim contaBancaria As ContaBancaria = CarregarContaBancaria()
+            Dim conta As ContaBancaria = CarregarContaBancaria()
 
             If CmdCadastrarConta.Text = "&Gravar conta" Then
 
-                If ValidarCadastroContaBancaria(contaBancaria.CpfCnpj) Then
+                If ValidarCadastroContaBancaria(conta.CpfCnpj) Then
 
                     EMensagem.Msg("CPF/CNPJ já cadstrado!" & vbCrLf & vbCrLf &
-                                  "Cliente:" & contaBancaria.Nome & vbCrLf & vbCrLf &
-                                  "CPF/CNPJ:" & contaBancaria.CpfCnpj & vbCrLf & vbCrLf &
+                                  "Cliente:" & conta.Nome & vbCrLf & vbCrLf &
+                                  "CPF/CNPJ:" & conta.CpfCnpj & vbCrLf & vbCrLf &
                                   "Insira um novo CPF/CNPJ para continuar com o cadastro da nova conta bancária!", EMensagem.tipo_mensagem.AVISO, "Campo CPF")
                     TxtCpf.Focus()
 
@@ -120,19 +177,35 @@ Public Class FrmCadastroConta
 
                 End If
 
-                _listaContas.Add(contaBancaria)
+                'Dim sql As String
+                'sql = "INSERT INTO tabela SET "
+                'sql &= "campo = '" & contaBancaria.Telefone & "', "
+                'sql &= "campo = '" & contaBancaria.Telefone & "', "
+                'sql &= "campo = '" & contaBancaria.Telefone & "', "
+                'sql &= "campo = '" & contaBancaria.Telefone & "', "
+                'sql &= "campo = '" & contaBancaria.Telefone & "', "
+                'sql &= "campo = '" & contaBancaria.Telefone & "', "
+                'sql &= "campo = '" & contaBancaria.Telefone & "', "
+                'sql &= "campo = '" & contaBancaria.Telefone & "', "
+
+                'Dim sb As New Text.StringBuilder
+                'sb.Append("")
+
+                _listaContas.Add(conta)
                 CmbNumeroConta.Items.Clear()
 
                 _geraDados = New LogicaContaBancaria
-                contaBancaria.NumeroConta = _geraDados.NumeroContaBancaria.ToString
+                conta.NumeroConta = _geraDados.NumeroContaBancaria.ToString
 
-                For Each conta As ContaBancaria In _listaContas
+                IncluirConta()
+
+                For Each contab As ContaBancaria In _listaContas
 
                     CmbNumeroConta.Items.Add(conta.NumeroConta.ToString())
 
                 Next
 
-                LblNumeroConta.Text = contaBancaria.NumeroConta
+                LblNumeroConta.Text = conta.NumeroConta
                 CmbNumeroConta.SelectedIndex = CmbNumeroConta.Items.Count - 1
                 LblNumeroConta.Enabled = True
                 CmdSacar.Enabled = True
@@ -164,7 +237,7 @@ Public Class FrmCadastroConta
                     TxtCpf.Enabled = False
 
                     ' Atualiza os dados da conta existente
-                    EditarContaBancaria(contaBancaria)
+                    EditarContaBancaria(conta)
 
                 End If
 
@@ -441,6 +514,8 @@ Public Class FrmCadastroConta
         conta.Estado = CmbEstado.Text
 
         'Variaveis dados da conta bancária
+        '_geraDados = New LogicaContaBancaria
+        'conta.NumeroConta = _geraDados.NumeroContaBancaria.ToString
         conta.TipoConta = CmbTipoConta.Text
         conta.TipoCliente = CmbTipoCliente.Text
         conta.Agencia = TxtAgencia.Text
@@ -637,6 +712,154 @@ Public Class FrmCadastroConta
     End Sub
 
     Private Sub CarregarCombo()
+
+    End Sub
+
+    Public Function IncluirConta()
+
+        Try
+
+            Dim conta As ContaBancaria
+
+            Dim sql_cliente As New StringBuilder
+            Dim sql_conta As New StringBuilder
+            Dim sql_endereco As New StringBuilder
+
+            'insert dados da conta do cliente
+            sql_cliente.AppendFormat("INSERT INTO contabancaria.clientes (cpf_cnpj, nome, email, telefone, celular, foto, tipo_cliente, codigo_cliente, categoria) ")
+            sql_cliente.AppendFormat("VALUES ('" & conta.CpfCnpj & "', '" & conta.Nome & "', '" & conta.Email & "', '" & conta.Telefone & "', '" & conta.Celular & "', ")
+            sql_cliente.AppendFormat("'" & conta.Foto & "', '" & conta.TipoCliente & "', '0' , 'categoria')")
+
+            'insert conta bancaria do cliente
+            sql_conta.AppendFormat("INSERT INTO contabancaria.contas_bancarias (numero, tipo, agencia, saldo) ")
+            sql_conta.AppendFormat("VALUES ('" & conta.NumeroConta & "', '" & conta.TipoConta & "', '" & conta.Agencia & "', " & conta.Saldo & ")")
+
+            'Insert endereço de cliente
+            sql_endereco.AppendFormat("INSERT INTO contabancaria.enderecos_clientes (cep, endereco, numero, complemento, referencia, bairro, cidade, estado) ")
+            sql_endereco.AppendLine("VALUES ('" & conta.Cep & "', '" & conta.Endereco & "', '" & conta.Numero & "', '" & conta.Complemento & "', ")
+            sql_endereco.AppendLine("'" & conta.Referencia & "', '" & conta.Bairro & "', '" & conta.Cidade & "', '" & conta.Estado & "')")
+
+            ' Executar os comandos SQL
+            _crud.ExecutaComando(sql_cliente.ToString, Tipo_Banco.Generico)
+            _crud.ExecutaComando(sql_conta.ToString, Tipo_Banco.Generico)
+            _crud.ExecutaComando(sql_endereco.ToString, Tipo_Banco.Generico)
+
+            Return True
+
+            'Dim sql As New StringBuilder
+
+            'sql.AppendFormat("INSERT INTO clientes (cpf_cnpj, nome, email, telefone, celular, foto, cep, endereco, numero, complemento, ")
+            'sql.AppendFormat("referencia, bairro, cidade, estado, tipo_conta, tipo_cliente, agencia) ")
+
+            'sql.AppendLine("VALUES ('" & conta.CpfCnpj & "', '" & conta.Nome & "', '" & conta.Email & "', '" & conta.Telefone & "', '" & conta.Celular & "', ")
+            'sql.AppendLine("'" & conta.Foto & "', '" & conta.Cep & "', '" & conta.Endereco & "', '" & conta.Numero & "', '" & conta.Complemento & "', ")
+            'sql.AppendLine("'" & conta.Referencia & "', '" & conta.Bairro & "', '" & conta.Cidade & "', '" & conta.Estado & "', '" & conta.TipoConta & "', ")
+            'sql.AppendLine("'" & conta.TipoCliente & "', '" & conta.Agencia & "')")
+
+            'sql.AppendFormat("VALUES ('{0}', '{1}', '{2}', '{3}', '{4}', '{5}', '{6}', '{7}', '{8}', '{9}', '{10}', '{11}', '{12}', '{13}', '{14}',
+            '                          '{15}', '{16}')",
+            '                conta.CpfCnpj, conta.Nome, conta.Email, conta.Telefone, conta.Celular, conta.Foto, conta.Cep, conta.Endereco,
+            '                conta.Numero, conta.Complemento, conta.Referencia, conta.Bairro, conta.Cidade, conta.Estado, conta.TipoConta,
+            '                conta.TipoCliente, conta.Agencia)
+
+            ' Construir os comandos SQL para inserir os dados nas tabelas
+            'Dim sql_clientes As StringBuilder
+            'sql_clientes.AppendFormat("INSERT INTO clientes (cpf_cnpj, nome, email, telefone, celular, foto, tipo_cliente, categoria) ")
+            'sql_clientes.AppendFormat("VALUES ('" & conta.CpfCnpj & "', '" & conta.Nome & "', '" & conta.Email & "', '" & conta.Telefone & "', '" & conta.Celular & "', ")
+            'sql_clientes.AppendFormat("'" & conta.Foto & "', '" & conta.TipoCliente & "', 'categoria_placeholder')") ' Substitua 'categoria_placeholder' conforme necessário
+
+            'Dim sql_contas_bancarias As New StringBuilder
+            'sql_contas_bancarias.AppendFormat("INSERT INTO contas_bancarias (numero, tipo, agencia, saldo) ")
+            'sql_contas_bancarias.AppendLine("VALUES ('" & "3" & "', '" & conta.TipoConta & "', '" & conta.Agencia & conta.Saldo) ' Supondo saldo inicial 0.0
+
+            'Dim sql_enderecos_clientes As New StringBuilder
+            'sql_enderecos_clientes.AppendFormat("INSERT INTO enderecos_clientes (cep, endereco, numero, complemento, referencia, bairro, cidade, estado) ")
+            'sql_enderecos_clientes.AppendLine("VALUES ('" & conta.Cep & "', '" & conta.Endereco & "', '" & conta.Numero & "', '" & conta.Complemento & "', ")
+            'sql_enderecos_clientes.AppendLine("'" & conta.Referencia & "', '" & conta.Bairro & "', '" & conta.Cidade & "', '" & conta.Estado & "')")
+
+            '' Executar os comandos SQL
+            '_crud.ExecutaComando(sql_clientes.ToString, _tpBanco)
+            '_crud.ExecutaComando(sql_contas_bancarias.ToString, _tpBanco)
+            '_crud.ExecutaComando(sql_enderecos_clientes.ToString, _tpBanco)
+
+            'Return _crud.ExecutaComando(sql.ToString, "")
+
+        Catch ex As Exception
+            Throw
+        End Try
+
+    End Function
+
+    Public Function ExcluirConta()
+
+        Try
+
+            Dim sql As New StringBuilder
+
+            sql.AppendFormat("SELECT prod.cod_item, prod.descr_item, prod.vlr_unit, prod.status_item, promo.prioridade, promo.perc_desc, ")
+            sql.AppendFormat("promo.data_ini_desc, promo.data_fim_desc, promo.dias_semana ")
+            sql.AppendFormat("FROM produtos AS prod ")
+            sql.AppendFormat("INNER JOIN promocao AS promo ON prod.cod_item = promo.cod_item ")
+            sql.AppendFormat("ORDER BY promo.cod_item")
+
+            Return _crud.ExecutaComando(sql.ToString, Tipo_Banco.Generico)
+
+        Catch ex As Exception
+            Throw
+        End Try
+
+    End Function
+
+    Public Function EditarConta()
+
+        Dim conta = New ContaBancaria
+
+        Try
+
+            Dim sql As New StringBuilder
+
+            sql.AppendFormat("SELECT prod.cod_item, prod.descr_item, prod.vlr_unit, prod.status_item, promo.prioridade, promo.perc_desc, ")
+            sql.AppendFormat("promo.data_ini_desc, promo.data_fim_desc, promo.dias_semana ")
+            sql.AppendFormat("FROM produtos AS prod ")
+            sql.AppendFormat("INNER JOIN promocao AS promo ON prod.cod_item = promo.cod_item ")
+            sql.AppendFormat("ORDER BY promo.cod_item")
+
+            Return _crud.ExecutaComando(sql.ToString, "")
+
+        Catch ex As Exception
+            Throw
+        End Try
+
+    End Function
+
+    Public Function ConsultarConta()
+
+        Dim conta = New ContaBancaria
+
+        Try
+
+            Dim sql As New StringBuilder
+
+            sql.AppendFormat("SELECT prod.cod_item, prod.descr_item, prod.vlr_unit, prod.status_item, promo.prioridade, promo.perc_desc, ")
+            sql.AppendFormat("promo.data_ini_desc, promo.data_fim_desc, promo.dias_semana ")
+            sql.AppendFormat("FROM produtos AS prod ")
+            sql.AppendFormat("INNER JOIN promocao AS promo ON prod.cod_item = promo.cod_item ")
+            sql.AppendFormat("ORDER BY promo.cod_item")
+
+            Return _crud.ExecutaComando(sql.ToString, "")
+
+        Catch ex As Exception
+            Throw
+        End Try
+
+    End Function
+
+    Private Sub FrmCadastroConta_Load(sender As Object, e As EventArgs) Handles Me.Load
+
+        DadosConexaoGenerica = New eDadosConexao(Tipo_Banco.Generico)
+
+        DadosConexaoGenerica.host = "127.0.0.1"
+        DadosConexaoGenerica.nomeBanco = "contabancaria"
 
     End Sub
 
