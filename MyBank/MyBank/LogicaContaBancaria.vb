@@ -3,6 +3,7 @@
 Public Class LogicaContaBancaria
 
     Public Property NumeroContaBancaria As String
+    Private _codigoReferenciaAtual As String
 
     Public ReadOnly Property ListaTransacoes As List(Of Transacao)
         Get
@@ -22,13 +23,23 @@ Public Class LogicaContaBancaria
 
     End Sub
 
-    Private Shared _codigoClienteSeed As Integer = 0
+    Private Shared _codigoCliente As Integer = 0
+    Private Shared _codigoEndereco As Integer = 0
+    Private Shared _codigoConta As Integer = 0
 
     Public Function GerarCodigoCliente() As String
+        _codigoCliente += 1
+        Return _codigoCliente.ToString()
+    End Function
 
-        _codigoClienteSeed += 1
-        Return _codigoClienteSeed.ToString("D9") ' Garante que o número tenha 9 dígitos
+    Public Function GerarCodigoEndereco() As String
+        _codigoEndereco += 1
+        Return _codigoEndereco.ToString()
+    End Function
 
+    Public Function GerarCodigoConta() As String
+        _codigoConta += 1
+        Return _codigoConta.ToString()
     End Function
 
     Public Sub RealizarDeposito(quantia As Decimal, note As String)
@@ -39,7 +50,7 @@ Public Class LogicaContaBancaria
         'Adiciona a transação à lista de transações
         _listaTransacoes.Add(transacao)
 
-        Dim _saldoConta As New ContaBancaria
+        Dim _saldoConta As New Contas
         _saldoConta.Saldo += quantia
 
     End Sub
@@ -52,7 +63,7 @@ Public Class LogicaContaBancaria
         'Adiciona a transação à lista de transações
         _listaTransacoes.Add(transacao)
 
-        Dim _saldoConta As New ContaBancaria
+        Dim _saldoConta As New Contas
         _saldoConta.Saldo -= quantia
 
     End Sub

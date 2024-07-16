@@ -3,7 +3,7 @@
     'Passar/injetar objeto via propriedade
     'Public DadosConta As ContaBancaria
     Dim _dadosConta As LogicaContaBancaria
-    Dim _saldoConta As ContaBancaria
+    Dim _saldoConta As Contas
 
     Public Sub New(conta As LogicaContaBancaria)
         ' This call is required by the designer.
