@@ -1,9 +1,11 @@
 ﻿Imports System
+Imports System.Text
 
 Public Class LogicaContaBancaria
 
     Public Property NumeroContaBancaria As String
     Private _codigoReferenciaAtual As String
+    Dim _crud As ICrudGenerico = New CrudGenerico
 
     Public ReadOnly Property ListaTransacoes As List(Of Transacao)
         Get
@@ -28,18 +30,57 @@ Public Class LogicaContaBancaria
     Private Shared _codigoConta As Integer = 0
 
     Public Function GerarCodigoCliente() As String
-        _codigoCliente += 1
-        Return _codigoCliente.ToString()
+
+        Dim sql As New StringBuilder()
+        sql.AppendFormat("SELECT MAX(codigo_cliente) FROM clientes")
+
+        Dim dt As DataTable = _crud.ExecutaConsulta(sql.ToString(), Tipo_Banco.Generico)
+
+        If dt.Rows.Count > 0 AndAlso Not IsDBNull(dt.Rows(0)(0)) Then
+            Return (CInt(dt.Rows(0)(0)) + 1).ToString() ' Gera código sequencial
+        End If
+
+        Return "1" ' Início da sequência se não houver registros
+
+        '_codigoCliente += 1
+        'Return _codigoCliente.ToString()
+
     End Function
 
     Public Function GerarCodigoEndereco() As String
-        _codigoEndereco += 1
-        Return _codigoEndereco.ToString()
+
+        Dim sql As New StringBuilder()
+        sql.Append("SELECT MAX(codigo_endereco) FROM enderecos_clientes")
+
+        Dim dt As DataTable = _crud.ExecutaConsulta(sql.ToString(), Tipo_Banco.Generico)
+
+        If dt.Rows.Count > 0 AndAlso Not IsDBNull(dt.Rows(0)(0)) Then
+            Return (CInt(dt.Rows(0)(0)) + 1).ToString() ' Gera código sequencial
+        End If
+
+        Return "1" ' Início da sequência se não houver registros
+
+        '_codigoEndereco += 1
+        'Return _codigoEndereco.ToString()
+
     End Function
 
     Public Function GerarCodigoConta() As String
-        _codigoConta += 1
-        Return _codigoConta.ToString()
+
+        Dim sql As New StringBuilder()
+        sql.Append("SELECT MAX(codigo_conta) FROM contas_bancarias")
+
+        Dim dt As DataTable = _crud.ExecutaConsulta(sql.ToString(), Tipo_Banco.Generico)
+
+        If dt.Rows.Count > 0 AndAlso Not IsDBNull(dt.Rows(0)(0)) Then
+            Return (CInt(dt.Rows(0)(0)) + 1).ToString() ' Gera código sequencial
+        End If
+
+        Return "1" ' Início da sequência se não houver registros
+
+        '_codigoConta += 1
+        'Return _codigoConta.ToString()
+
     End Function
 
     Public Sub RealizarDeposito(quantia As Decimal, note As String)

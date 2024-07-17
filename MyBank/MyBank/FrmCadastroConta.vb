@@ -201,15 +201,15 @@ Public Class FrmCadastroConta
                 conta.NumeroConta = _geraDados.NumeroContaBancaria.ToString
 
                 _listaContas.Add(conta)
-                CmbNumeroConta.Items.Clear()
+                'CmbNumeroConta.Items.Clear()
 
-                InserirConta()
+                InserirContaBancaria()
 
-                For Each contab As Contas In _listaContas
+                'For Each contab As Contas In _listaContas
 
-                    CmbNumeroConta.Items.Add(conta.NumeroConta.ToString())
+                '    CmbNumeroConta.Items.Add(conta.NumeroConta.ToString())
 
-                Next
+                'Next
 
                 LblNumeroConta.Text = conta.NumeroConta
                 CmbNumeroConta.SelectedIndex = CmbNumeroConta.Items.Count - 1
@@ -794,11 +794,6 @@ Public Class FrmCadastroConta
     Private Sub CmdExcluirCadastro_Click(sender As Object, e As EventArgs) Handles CmdExcluirCadastro.Click
 
         Try
-
-            Dim conta As New Contas
-            Dim cliente As New Clientes
-            Dim endereco As New EnderecosClientes
-
             ' Verificar se há um item selecionado na ComboBox
             If CmbNumeroConta.SelectedItem IsNot Nothing Then
 
@@ -812,88 +807,74 @@ Public Class FrmCadastroConta
                 sql_conta.Append("WHERE numero = '" & conta_selecionada & "'")
 
                 Dim dt_conta As DataTable = _crud.ExecutaConsulta(sql_conta.ToString(), Tipo_Banco.Generico)
+                Dim cod_ref_conta As String = dt_conta.Rows(0)("codigo_cliente").ToString()
 
                 ' Verifica se a conta foi encontrada
                 If dt_conta.Rows.Count > 0 Then
 
-                    Dim codigoCliente As String = dt_conta.Rows(0)("codigo_cliente").ToString()
-
-                    ' Verifica se o cliente existe antes de atualizar
+                    ' Verifica se o cod referencia do cliente corresponde ao registro
                     Dim sql_cliente As New StringBuilder()
 
-                    sql_cliente.Append("SELECT codigo_cliente FROM clientes ")
-                    sql_cliente.Append("WHERE codigo_cliente = '" & codigoCliente & "'")
+                    sql_cliente.Append("SELECT * FROM clientes ")
+                    sql_cliente.Append("WHERE codigo_cliente = '" & cod_ref_conta & "'")
 
                     Dim dt_cliente As DataTable = _crud.ExecutaConsulta(sql_cliente.ToString(), Tipo_Banco.Generico)
 
-                    ' Obter o código do endereço do cliente
-                    Dim sql_endereco As New StringBuilder()
+                    If dt_cliente.Rows.Count > 0 Then
 
-                    sql_endereco.Append("SELECT codigo_endereco FROM enderecos_clientes ")
-                    sql_endereco.Append("WHERE codigo_cliente = '" & codigoCliente & "'")
+                        ' Verifica se o cod referencia do endereço corresponde ao registro
+                        Dim sql_endereco As New StringBuilder()
 
-                    Dim dt_endereco As DataTable = _crud.ExecutaConsulta(sql_endereco.ToString(), Tipo_Banco.Generico)
+                        sql_endereco.Append("SELECT codigo_cliente FROM enderecos_clientes ")
+                        sql_endereco.Append("WHERE codigo_cliente = '" & cod_ref_conta & "'")
 
-                    ' Verifica se o endereço foi encontrado
-                    If dt_endereco.Rows.Count > 0 Then
+                        Dim dt_endereco As DataTable = _crud.ExecutaConsulta(sql_endereco.ToString(), Tipo_Banco.Generico)
 
-                        ' Verifica se o cliente encontrado corresponde ao cliente passado
-                        If dt_cliente.Rows.Count > 0 AndAlso dt_conta.Rows(0)("codigo_cliente").ToString() = cliente.CodigoCliente AndAlso
-                                                             dt_endereco.Rows(0)("codigo_cliente").ToString() = cliente.CodigoCliente Then
+                        ' Verifica se o endereço foi encontrado E valida se todos os codigos de referencia do registro
+                        ' são iguais para prosseguir
+                        If dt_endereco.Rows.Count > 0 AndAlso dt_conta.Rows(0)("codigo_cliente").ToString() = cod_ref_conta AndAlso
+                                                              dt_endereco.Rows(0)("codigo_cliente").ToString() = cod_ref_conta AndAlso
+                                                              dt_cliente.Rows(0)("codigo_cliente").ToString() = cod_ref_conta Then
 
+                            ' Confirma a exclusão
                             Dim resposta As EMensagem.botao_clicado = EMensagem.Msg("Tem certeza que deseja excluir a conta bancária?", EMensagem.tipo_mensagem.PERGUNTA)
 
                             If resposta = EMensagem.botao_clicado.SIM Then
 
-                                ' Se todas as validações passaram, realiza os updates
+                                ' Deletar as entradas nas tabelas
                                 Dim sql_deleta_conta As New StringBuilder()
-
-                                sql_deleta_conta.AppendLine("DELETE FROM contas_bancarias")
-                                sql_deleta_conta.AppendFormat("WHERE codigo_cliente = " & codigoCliente)
+                                sql_deleta_conta.AppendLine("DELETE FROM contas_bancarias WHERE codigo_cliente = '" & cod_ref_conta & "'")
 
                                 Dim sql_deleta_cliente As New StringBuilder()
-
-                                sql_deleta_cliente.AppendLine("DELETE FROM clientes")
-                                sql_deleta_cliente.AppendFormat("WHERE codigo_cliente = '{0}'", codigoCliente)
+                                sql_deleta_cliente.AppendLine("DELETE FROM clientes WHERE codigo_cliente = '" & cod_ref_conta & "'")
 
                                 Dim sql_deleta_endereco As New StringBuilder()
-
-                                sql_deleta_endereco.AppendLine("DELETE FROM enderecos_clientes")
-                                sql_deleta_endereco.AppendFormat("WHERE codigo_cliente = '{0}'", codigoCliente)
+                                sql_deleta_endereco.AppendLine("DELETE FROM enderecos_clientes WHERE codigo_cliente = '" & cod_ref_conta & "'")
 
                                 ' Executar as instruções de exclusão no banco de dados
                                 _crud.ExecutaComando(sql_deleta_conta.ToString(), Tipo_Banco.Generico)
                                 _crud.ExecutaComando(sql_deleta_cliente.ToString(), Tipo_Banco.Generico)
                                 _crud.ExecutaComando(sql_deleta_endereco.ToString(), Tipo_Banco.Generico)
 
-                                _crud.ExecutaComando(sql_deleta_endereco.ToString(), Tipo_Banco.Generico)
-
-                                ' Remover o registro da lista local (_listaContas, _listaClientes e _listaEnderecos)
-                                Dim contaSelecionada As Contas = _listaContas.FirstOrDefault(Function(con) conta.NumeroConta = conta_selecionada)
-
-                                If contaSelecionada IsNot Nothing Then
-                                    _listaContas.Remove(contaSelecionada)
+                                ' Remover o registro da lista local
+                                Dim conta_selec As Contas = _listaContas.FirstOrDefault(Function(con) con.NumeroConta = conta_selecionada)
+                                If conta_selec IsNot Nothing Then
+                                    _listaContas.Remove(conta_selec)
                                 End If
 
-                                Dim cli_selecionado As Clientes = _listaClientes.FirstOrDefault(Function(cli) cli.CodigoCliente = codigoCliente)
-
+                                Dim cli_selecionado As Clientes = _listaClientes.FirstOrDefault(Function(cli) cli.CodigoCliente = cod_ref_conta)
                                 If cli_selecionado IsNot Nothing Then
                                     _listaClientes.Remove(cli_selecionado)
-                                End If
-
-                                Dim enderecoSelecionado As EnderecosClientes = _listaEnderecos.FirstOrDefault(Function(endco) endco.CodigoEndereco = codigoCliente)
-
-                                If enderecoSelecionado IsNot Nothing Then
-                                    _listaEnderecos.Remove(enderecoSelecionado)
                                 End If
 
                                 ' Limpar a ComboBox
                                 CmbNumeroConta.Items.Clear()
 
-                                ' Recarregar os itens na ComboBox com a lista atualizada
-                                For Each c As Contas In _listaContas
-                                    CmbNumeroConta.Items.Add(conta.NumeroConta)
-                                Next
+                                '' Recarregar os itens na ComboBox com a lista atualizada
+                                'For Each c As Contas In _listaContas
+                                '    CmbNumeroConta.Items.Add(c.NumeroConta)
+                                'Next
+                                CarregarContasBancarias()
 
                                 ' Limpar os campos de exibição do registro excluído, se necessário
                                 CadastrarNovaContaBancaria()
@@ -902,17 +883,15 @@ Public Class FrmCadastroConta
                             End If
 
                         Else
-                            ' Exibir uma mensagem de erro caso a conta não seja encontrada no banco de dados
                             EMensagem.Msg("Conta bancária não encontrada no banco de dados!", EMensagem.tipo_mensagem.PROBLEMA)
                         End If
 
-                    Else
-                        ' Exibir uma mensagem de erro caso nenhum item esteja selecionado na ComboBox
-                        EMensagem.Msg("Selecione uma conta bancária para exclusão!", EMensagem.tipo_mensagem.AVISO)
                     End If
 
                 End If
 
+            Else
+                EMensagem.Msg("Selecione uma conta bancária para exclusão!", EMensagem.tipo_mensagem.AVISO)
             End If
 
         Catch ex As Exception
@@ -938,34 +917,33 @@ Public Class FrmCadastroConta
                 sql_conta.Append("WHERE numero = '" & conta_selecionada & "'")
 
                 Dim dt_conta As DataTable = _crud.ExecutaConsulta(sql_conta.ToString(), Tipo_Banco.Generico)
+                Dim cod_ref_conta As String = dt_conta.Rows(0)("codigo_cliente").ToString()
 
                 ' Verifica se a conta foi encontrada
                 If dt_conta.Rows.Count > 0 Then
 
-                    Dim codigoCliente As String = dt_conta.Rows(0)("codigo_cliente").ToString()
-
                     ' Verifica se o cliente existe antes de atualizar
                     Dim sql_cliente As New StringBuilder()
 
-                    sql_cliente.Append("SELECT codigo_cliente FROM clientes ")
-                    sql_cliente.Append("WHERE codigo_cliente = '" & codigoCliente & "'")
+                    sql_cliente.Append("SELECT * FROM clientes ")
+                    sql_cliente.Append("WHERE codigo_cliente = '" & cod_ref_conta & "'")
 
                     Dim dt_cliente As DataTable = _crud.ExecutaConsulta(sql_cliente.ToString(), Tipo_Banco.Generico)
 
-                    ' Obter o código do endereço do cliente
-                    Dim sql_endereco As New StringBuilder()
+                    If dt_cliente.Rows.Count > 0 Then
 
-                    sql_endereco.Append("SELECT codigo_endereco FROM enderecos_clientes ")
-                    sql_endereco.Append("WHERE codigo_cliente = '" & codigoCliente & "'")
+                        ' Obter o código do endereço do cliente
+                        Dim sql_endereco As New StringBuilder()
 
-                    Dim dt_endereco As DataTable = _crud.ExecutaConsulta(sql_endereco.ToString(), Tipo_Banco.Generico)
+                        sql_endereco.Append("SELECT codigo_cliente FROM enderecos_clientes ")
+                        sql_endereco.Append("WHERE codigo_cliente = '" & cod_ref_conta & "'")
 
-                    ' Verifica se o endereço foi encontrado
-                    If dt_endereco.Rows.Count > 0 Then
+                        Dim dt_endereco As DataTable = _crud.ExecutaConsulta(sql_endereco.ToString(), Tipo_Banco.Generico)
 
-                        ' Verifica se o cliente encontrado corresponde ao cliente passado
-                        If dt_cliente.Rows.Count > 0 AndAlso dt_conta.Rows(0)("codigo_cliente").ToString() = cliente.CodigoCliente AndAlso
-                                                             dt_endereco.Rows(0)("codigo_cliente").ToString() = cliente.CodigoCliente Then
+                        ' Verifica se o endereço foi encontrado e valida os codigos de referencia para realizar o UPDATE
+                        If dt_endereco.Rows.Count > 0 AndAlso dt_conta.Rows(0)("codigo_cliente").ToString() = cod_ref_conta AndAlso
+                                                              dt_endereco.Rows(0)("codigo_cliente").ToString() = cod_ref_conta AndAlso
+                                                              dt_cliente.Rows(0)("codigo_cliente").ToString() = cod_ref_conta Then
 
                             ' Se todas as validações passaram, realiza os updates
                             Dim sql_update_conta As New StringBuilder()
@@ -984,8 +962,8 @@ Public Class FrmCadastroConta
                             sql_update_cliente.Append("email = '" & cliente.Email & "', ")
                             sql_update_cliente.Append("telefone = '" & cliente.Telefone & "', ")
                             sql_update_cliente.Append("celular = '" & cliente.Celular & "', ")
-                            sql_update_cliente.Append("foto = '" & cliente.Foto & "' ")
-                            sql_update_cliente.Append("WHERE codigo_cliente = '" & codigoCliente & "'")
+                            sql_update_cliente.Append("foto = '" & If(String.IsNullOrEmpty(cliente.Foto), cliente.Foto, cliente.Foto.Replace("\", "\\")) & "' ")
+                            sql_update_cliente.Append("WHERE codigo_cliente = '" & cod_ref_conta & "'")
 
                             _crud.ExecutaComando(sql_update_cliente.ToString(), Tipo_Banco.Generico)
 
@@ -1000,7 +978,7 @@ Public Class FrmCadastroConta
                             sql_update_endereco.Append("bairro = '" & endereco.Bairro & "', ")
                             sql_update_endereco.Append("cidade = '" & endereco.Cidade & "', ")
                             sql_update_endereco.Append("estado = '" & endereco.Estado & "' ")
-                            sql_update_endereco.Append("WHERE codigo_endereco = '" & codigoCliente & "'")
+                            sql_update_endereco.Append("WHERE codigo_endereco = '" & cod_ref_conta & "'")
 
                             _crud.ExecutaComando(sql_update_endereco.ToString(), Tipo_Banco.Generico)
 
@@ -1021,6 +999,8 @@ Public Class FrmCadastroConta
 
             End If
 
+            CarregarContasBancarias()
+
         Catch ex As Exception
             Throw
         End Try
@@ -1038,7 +1018,7 @@ Public Class FrmCadastroConta
 
     End Sub
 
-    Public Function InserirConta()
+    Public Function InserirContaBancaria()
 
         Try
 
@@ -1055,7 +1035,7 @@ Public Class FrmCadastroConta
             'insert dados da conta do cliente
             sql_cliente.AppendFormat("INSERT INTO contabancaria.clientes (codigo_cliente, cpf_cnpj, nome, email, telefone, celular, foto, tipo_cliente, categoria) ")
             sql_cliente.AppendFormat("VALUES ('" & cliente.CodigoCliente & "' , '" & cliente.CpfCnpj & "', '" & cliente.Nome & "', '" & cliente.Email & "', ")
-            sql_cliente.AppendFormat("'" & cliente.Telefone & "', '" & cliente.Celular & "', '" & cliente.Foto & "', '" & cliente.TipoCliente & "', 'categoria')")
+            sql_cliente.AppendFormat("'" & cliente.Telefone & "', '" & cliente.Celular & "', '" & If(String.IsNullOrEmpty(cliente.Foto), cliente.Foto, cliente.Foto.Replace("\", "\\")) & "', '" & cliente.TipoCliente & "', 'categoria')")
 
             'insert conta bancaria do cliente
             sql_conta.AppendFormat("INSERT INTO contabancaria.contas_bancarias (codigo_cliente, codigo_conta, numero, tipo, agencia, saldo) ")
@@ -1070,6 +1050,8 @@ Public Class FrmCadastroConta
             _crud.ExecutaComando(sql_cliente.ToString, Tipo_Banco.Generico)
             _crud.ExecutaComando(sql_conta.ToString, Tipo_Banco.Generico)
             _crud.ExecutaComando(sql_endereco.ToString, Tipo_Banco.Generico)
+
+            CarregarContasBancarias()
 
             Return True
 
