@@ -1,7 +1,7 @@
-﻿Public Class Clientes
+﻿Public Class Cliente
 
     'Variaveis dados pessoais
-    Public Property CodigoCliente As String = String.Empty
+    Public Property CodigoCliente As UInt64 = 0
     Public Property CpfCnpj As String = String.Empty
     Public Property Nome As String = String.Empty
     Public Property Email As String = String.Empty

@@ -5,9 +5,9 @@ Imports Globais
 
 Public Class FrmCadastroConta
 
-    Private _listaContas As New List(Of Contas)
-    Private _listaClientes As New List(Of Clientes)
-    Private _listaEnderecos As New List(Of EnderecosClientes)
+    Private _listaContas As New List(Of Conta)
+    Private _listaClientes As New List(Of Cliente)
+    Private _listaEnderecos As New List(Of EnderecoCliente)
     Private _geraDados As New LogicaContaBancaria
     Private _codigoReferencia As String
     Dim _crud As ICrudGenerico = New CrudGenerico
@@ -166,9 +166,9 @@ Public Class FrmCadastroConta
 
             _codigoReferencia = _geraDados.GerarCodigoCliente()
 
-            Dim cliente As Clientes = CarregarDadosCliente(_codigoReferencia)
-            Dim conta As Contas = CarregarDadosConta(_codigoReferencia)
-            Dim endereco As EnderecosClientes = CarregarDadosEndereco(_codigoReferencia)
+            Dim cliente As Cliente = CarregarDadosCliente(_codigoReferencia)
+            Dim conta As Conta = CarregarDadosConta(_codigoReferencia)
+            Dim endereco As EnderecoCliente = CarregarDadosEndereco(_codigoReferencia)
 
             If CmdCadastrarConta.Text = "&Gravar conta" Then
 
@@ -493,11 +493,11 @@ Public Class FrmCadastroConta
 
     End Sub
 
-    Private Function CarregarDadosCliente(codigo As String) As Clientes
+    Private Function CarregarDadosCliente(codigo As String) As Cliente
 
         Try
 
-            Dim cliente = New Clientes
+            Dim cliente = New Cliente
 
             'Variaves dados pessoais
 
@@ -518,11 +518,11 @@ Public Class FrmCadastroConta
 
     End Function
 
-    Private Function CarregarDadosEndereco(codigo As String) As EnderecosClientes
+    Private Function CarregarDadosEndereco(codigo As String) As EnderecoCliente
 
         Try
 
-            Dim endereco = New EnderecosClientes
+            Dim endereco = New EnderecoCliente
 
             ''Variaveis Endereço
             endereco.CodigoEndereco = codigo
@@ -543,11 +543,11 @@ Public Class FrmCadastroConta
 
     End Function
 
-    Private Function CarregarDadosConta(codigo As String) As Contas
+    Private Function CarregarDadosConta(codigo As String) As Conta
 
         Try
 
-            Dim conta = New Contas
+            Dim conta = New Conta
 
             'Variaveis dados da conta bancária
             '_geraDados = New LogicaContaBancaria
@@ -621,9 +621,9 @@ Public Class FrmCadastroConta
                 If dt_conta.Rows.Count > 0 Then
 
                     ' Cria objetos para armazenar os dados da conta, cliente e endereço
-                    Dim conta As New Contas
-                    Dim cliente As New Clientes
-                    Dim endereco_cliente As New EnderecosClientes
+                    Dim conta As New Conta
+                    Dim cliente As New Cliente
+                    Dim endereco_cliente As New EnderecoCliente
 
                     ' Carrega as informações da conta
                     conta.CodigoConta = dt_conta.Rows(0)("codigo_conta").ToString()
@@ -857,12 +857,12 @@ Public Class FrmCadastroConta
                                 _crud.ExecutaComando(sql_deleta_endereco.ToString(), Tipo_Banco.Generico)
 
                                 ' Remover o registro da lista local
-                                Dim conta_selec As Contas = _listaContas.FirstOrDefault(Function(con) con.NumeroConta = conta_selecionada)
+                                Dim conta_selec As Conta = _listaContas.FirstOrDefault(Function(con) con.NumeroConta = conta_selecionada)
                                 If conta_selec IsNot Nothing Then
                                     _listaContas.Remove(conta_selec)
                                 End If
 
-                                Dim cli_selecionado As Clientes = _listaClientes.FirstOrDefault(Function(cli) cli.CodigoCliente = cod_ref_conta)
+                                Dim cli_selecionado As Cliente = _listaClientes.FirstOrDefault(Function(cli) cli.CodigoCliente = cod_ref_conta)
                                 If cli_selecionado IsNot Nothing Then
                                     _listaClientes.Remove(cli_selecionado)
                                 End If
@@ -900,7 +900,7 @@ Public Class FrmCadastroConta
 
     End Sub
 
-    Private Sub EditarContaBancaria(cliente As Clientes, endereco As EnderecosClientes, conta As Contas)
+    Private Sub EditarContaBancaria(cliente As Cliente, endereco As EnderecoCliente, conta As Conta)
 
         Try
 
@@ -1022,9 +1022,9 @@ Public Class FrmCadastroConta
 
         Try
 
-            Dim cliente As Clientes = CarregarDadosCliente(_codigoReferencia)
-            Dim endereco As EnderecosClientes = CarregarDadosEndereco(_codigoReferencia)
-            Dim conta As Contas = CarregarDadosConta(_codigoReferencia)
+            Dim cliente As Cliente = CarregarDadosCliente(_codigoReferencia)
+            Dim endereco As EnderecoCliente = CarregarDadosEndereco(_codigoReferencia)
+            Dim conta As Conta = CarregarDadosConta(_codigoReferencia)
 
             'conta.NumeroConta = _geraDados.NumeroContaBancaria.ToString
 

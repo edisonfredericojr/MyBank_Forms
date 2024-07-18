@@ -91,7 +91,7 @@ Public Class LogicaContaBancaria
         'Adiciona a transação à lista de transações
         _listaTransacoes.Add(transacao)
 
-        Dim _saldoConta As New Contas
+        Dim _saldoConta As New Conta
         _saldoConta.Saldo += quantia
 
     End Sub
@@ -104,7 +104,7 @@ Public Class LogicaContaBancaria
         'Adiciona a transação à lista de transações
         _listaTransacoes.Add(transacao)
 
-        Dim _saldoConta As New Contas
+        Dim _saldoConta As New Conta
         _saldoConta.Saldo -= quantia
 
     End Sub

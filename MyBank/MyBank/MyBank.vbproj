@@ -99,9 +99,9 @@
     <Import Include="System.Threading.Tasks" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Clientes.vb" />
-    <Compile Include="Contas.vb" />
-    <Compile Include="EnderecosClientes.vb" />
+    <Compile Include="Cliente.vb" />
+    <Compile Include="Conta.vb" />
+    <Compile Include="EnderecoCliente.vb" />
     <Compile Include="LogicaContaBancaria.vb" />
     <Compile Include="FrmCadastroConta.designer.vb">
       <DependentUpon>FrmCadastroConta.vb</DependentUpon>

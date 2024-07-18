@@ -183,7 +183,7 @@ Partial Class FrmCadastroConta
         Me.CmbTipoCliente.DisplayMember = "Value"
         Me.CmbTipoCliente.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed
         Me.CmbTipoCliente.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.CmbTipoCliente.ExibirBotaoRefresh = True
+        Me.CmbTipoCliente.ExibirBotaoRefresh = False
         Me.CmbTipoCliente.Font = New System.Drawing.Font("Arial", 9.0!)
         Me.CmbTipoCliente.ForeColor = System.Drawing.Color.Black
         Me.CmbTipoCliente.FormattingEnabled = True
@@ -975,7 +975,7 @@ Partial Class FrmCadastroConta
         Me.CmbNumeroConta.DisplayMember = "Value"
         Me.CmbNumeroConta.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed
         Me.CmbNumeroConta.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.CmbNumeroConta.ExibirBotaoRefresh = False
+        Me.CmbNumeroConta.ExibirBotaoRefresh = True
         Me.CmbNumeroConta.Font = New System.Drawing.Font("Arial", 9.0!)
         Me.CmbNumeroConta.ForeColor = System.Drawing.Color.Black
         Me.CmbNumeroConta.FormattingEnabled = True

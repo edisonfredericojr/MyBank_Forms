@@ -1,7 +1,7 @@
-﻿Public Class EnderecosClientes
+﻿Public Class EnderecoCliente
 
     'Variaveis de endereço
-    Public Property CodigoEndereco As String = String.Empty
+    Public Property CodigoEndereco As UInt64 = 0
     Public Property Cep As String = String.Empty
     Public Property Endereco As String = String.Empty
     Public Property Numero As String = String.Empty
