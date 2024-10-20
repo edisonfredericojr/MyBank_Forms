@@ -34,10 +34,10 @@ Public Class LogicaContaBancaria
         Dim sql As New StringBuilder()
         sql.AppendFormat("SELECT MAX(codigo_cliente) FROM clientes")
 
-        Dim dt As DataTable = _crud.ExecutaConsulta(sql.ToString(), Tipo_Banco.Generico)
+        Dim row_clientes As DataRow = _crud.ExecutaConsulta(sql.ToString(), Tipo_Banco.Generico, False, True)
 
-        If dt.Rows.Count > 0 AndAlso Not IsDBNull(dt.Rows(0)(0)) Then
-            Return (CInt(dt.Rows(0)(0)) + 1).ToString() ' Gera código sequencial
+        If row_clientes IsNot Nothing AndAlso Not IsDBNull(row_clientes(0)) Then
+            Return (CInt(row_clientes(0)) + 1).ToString() ' Gera código sequencial
         End If
 
         Return "1" ' Início da sequência se não houver registros
@@ -52,10 +52,10 @@ Public Class LogicaContaBancaria
         Dim sql As New StringBuilder()
         sql.Append("SELECT MAX(codigo_endereco) FROM enderecos_clientes")
 
-        Dim dt As DataTable = _crud.ExecutaConsulta(sql.ToString(), Tipo_Banco.Generico)
+        Dim row_endereco As DataRow = _crud.ExecutaConsulta(sql.ToString(), Tipo_Banco.Generico, False, True)
 
-        If dt.Rows.Count > 0 AndAlso Not IsDBNull(dt.Rows(0)(0)) Then
-            Return (CInt(dt.Rows(0)(0)) + 1).ToString() ' Gera código sequencial
+        If row_endereco IsNot Nothing AndAlso Not IsDBNull(row_endereco(0)) Then
+            Return (CInt(row_endereco(0)) + 1).ToString() ' Gera código sequencial
         End If
 
         Return "1" ' Início da sequência se não houver registros
@@ -70,10 +70,10 @@ Public Class LogicaContaBancaria
         Dim sql As New StringBuilder()
         sql.Append("SELECT MAX(codigo_conta) FROM contas_bancarias")
 
-        Dim dt As DataTable = _crud.ExecutaConsulta(sql.ToString(), Tipo_Banco.Generico)
+        Dim row_contas As DataRow = _crud.ExecutaConsulta(sql.ToString(), Tipo_Banco.Generico, False, True)
 
-        If dt.Rows.Count > 0 AndAlso Not IsDBNull(dt.Rows(0)(0)) Then
-            Return (CInt(dt.Rows(0)(0)) + 1).ToString() ' Gera código sequencial
+        If row_contas IsNot Nothing AndAlso Not IsDBNull(row_contas(0)) Then
+            Return (CInt(row_contas(0)) + 1).ToString() ' Gera código sequencial
         End If
 
         Return "1" ' Início da sequência se não houver registros

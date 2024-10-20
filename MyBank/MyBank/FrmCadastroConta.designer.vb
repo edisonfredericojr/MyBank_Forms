@@ -1212,17 +1212,18 @@ Partial Class FrmCadastroConta
         Me.AutoSize = True
         Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(242, Byte), Integer), CType(CType(242, Byte), Integer), CType(CType(237, Byte), Integer))
         Me.ClientSize = New System.Drawing.Size(1350, 729)
+        Me.ControlBox = False
         Me.Controls.Add(Me.MenuBotoes)
         Me.Controls.Add(Me.GrpContasBancarias)
         Me.Controls.Add(Me.GrpExtratoBancario)
         Me.Font = New System.Drawing.Font("Arial", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle
         Me.KeyPreview = True
-        Me.MaximizeBox = False
+        Me.MinimizeBox = False
         Me.Name = "FrmCadastroConta"
         Me.ShowIcon = False
-        Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
+        Me.StartPosition = System.Windows.Forms.FormStartPosition.Manual
         Me.Text = "Conta bancária"
+        Me.WindowState = System.Windows.Forms.FormWindowState.Maximized
         Me.GrpContasBancarias.ResumeLayout(False)
         Me.GrpContasBancarias.PerformLayout()
         Me.GrpDadosBancarios.ResumeLayout(False)

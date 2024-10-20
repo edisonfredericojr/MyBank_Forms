@@ -278,7 +278,10 @@ Public Class FrmCadastroConta
             CarregarTransacoes()
 
         Catch ex As Exception
-            Throw
+
+            Dim num_erro As Integer = GravarErro(ex, Err.Number, My.Application.Info.AssemblyName)
+            EMensagemErro.Msg(ex, MontaMensagemErro(num_erro))
+
         End Try
 
     End Sub
@@ -306,7 +309,10 @@ Public Class FrmCadastroConta
             CarregarTransacoes()
 
         Catch ex As Exception
-            Throw
+
+            Dim num_erro As Integer = GravarErro(ex, Err.Number, My.Application.Info.AssemblyName)
+            EMensagemErro.Msg(ex, MontaMensagemErro(num_erro))
+
         End Try
 
     End Sub
@@ -513,7 +519,12 @@ Public Class FrmCadastroConta
             Return cliente
 
         Catch ex As Exception
-            Throw
+
+            Dim num_erro As Integer = GravarErro(ex, Err.Number, My.Application.Info.AssemblyName)
+            EMensagemErro.Msg(ex, MontaMensagemErro(num_erro))
+
+            Return Nothing
+
         End Try
 
     End Function
@@ -538,7 +549,12 @@ Public Class FrmCadastroConta
             Return endereco
 
         Catch ex As Exception
-            Throw
+
+            Dim num_erro As Integer = GravarErro(ex, Err.Number, My.Application.Info.AssemblyName)
+            EMensagemErro.Msg(ex, MontaMensagemErro(num_erro))
+
+            Return Nothing
+
         End Try
 
     End Function
@@ -548,57 +564,20 @@ Public Class FrmCadastroConta
         Try
 
             Dim conta = New Conta
-
-            'Variaveis dados da conta bancária
-            '_geraDados = New LogicaContaBancaria
-            'conta.NumeroConta = _geraDados.NumeroContaBancaria.ToString
-
             conta.CodigoConta = codigo
             conta.TipoConta = CmbTipoConta.Text
             'conta.TipoCliente = CmbTipoCliente.Text
             conta.Agencia = TxtAgencia.Text
 
-            'Dim cliente = New Clientes
-            'Dim enderecos = New EnderecosClientes
-
-            ''Variaves dados pessoais
-            ''cliente.NumeroConta = _dadosConta.NumeroContaBancaria
-            'cliente.CpfCnpj = TxtCpf.Text
-            'cliente.Nome = TxtNome.Text
-            'cliente.Email = TxtEmail.Text
-            'cliente.Telefone = TxtTelefone.Text
-            'cliente.Celular = TxtCelular.Text
-
-            'cliente.Foto = PicFoto.ImageLocation
-
-            'If PicFoto.Tag IsNot Nothing Then
-
-            '    conta.Foto = PicFoto.Tag.ToString()
-
-            'Else
-
-            'conta.Foto = "D:\Projetos_DEV\Documentação\Imagens\perfil-de-usuario_128_128.png"
-
-            'Dim caminhoFotoPadrao As Image = My.Resources.perfil_de_usuario_128_128
-            '' Definir a imagem padrão no controle de imagem
-            'PicFoto.Image = caminhoFotoPadrao
-
-            'End If
-
-            ''Variaveis Endereço
-            'enderecos.Cep = TxtCep.Text
-            'enderecos.Endereco = TxtEndereco.Text
-            'enderecos.Numero = TxtNumero.Text
-            'enderecos.Complemento = TxtComplemento.Text
-            'enderecos.Referencia = TxtReferencia.Text
-            'enderecos.Bairro = TxtBairro.Text
-            'enderecos.Cidade = TxtCidade.Text
-            'enderecos.Estado = CmbEstado.Text
-
             Return conta
 
         Catch ex As Exception
-            Throw
+
+            Dim num_erro As Integer = GravarErro(ex, Err.Number, My.Application.Info.AssemblyName)
+            EMensagemErro.Msg(ex, MontaMensagemErro(num_erro))
+
+            Return Nothing
+
         End Try
 
     End Function
@@ -615,10 +594,10 @@ Public Class FrmCadastroConta
                 Dim sql_conta As New StringBuilder
 
                 sql_conta.AppendFormat("SELECT * FROM contas_bancarias WHERE numero = " & conta_selecionada)
-                Dim dt_conta As DataTable = _crud.ExecutaConsulta(sql_conta.ToString(), Tipo_Banco.Generico)
+                Dim row_conta As DataRow = _crud.ExecutaConsulta(sql_conta.ToString(), Tipo_Banco.Generico, False, True)
 
                 ' Verifica se a conta foi encontrada
-                If dt_conta.Rows.Count > 0 Then
+                If row_conta IsNot Nothing Then
 
                     ' Cria objetos para armazenar os dados da conta, cliente e endereço
                     Dim conta As New Conta
@@ -626,12 +605,12 @@ Public Class FrmCadastroConta
                     Dim endereco_cliente As New EnderecoCliente
 
                     ' Carrega as informações da conta
-                    conta.CodigoConta = dt_conta.Rows(0)("codigo_conta").ToString()
-                    cliente.CodigoCliente = dt_conta.Rows(0)("codigo_cliente").ToString()
-                    conta.NumeroConta = dt_conta.Rows(0)("numero").ToString()
-                    conta.TipoConta = dt_conta.Rows(0)("tipo").ToString()
-                    conta.Agencia = dt_conta.Rows(0)("agencia").ToString()
-                    conta.Saldo = Convert.ToDecimal(dt_conta.Rows(0)("saldo"))
+                    conta.CodigoConta = row_conta("codigo_conta").ToString()
+                    cliente.CodigoCliente = row_conta("codigo_cliente").ToString()
+                    conta.NumeroConta = row_conta("numero").ToString()
+                    conta.TipoConta = row_conta("tipo").ToString()
+                    conta.Agencia = row_conta("agencia").ToString()
+                    conta.Saldo = CDec(row_conta("saldo"))
 
                     ' Carrega os campos do formulário com os dados da conta
                     CmdCadastrarConta.Text = "&Editar conta"
@@ -646,20 +625,20 @@ Public Class FrmCadastroConta
                     Dim sql_cliente As New StringBuilder()
 
                     sql_cliente.AppendFormat("SELECT * FROM clientes WHERE codigo_cliente = " & cliente.CodigoCliente)
-                    Dim dt_cliente As DataTable = _crud.ExecutaConsulta(sql_cliente.ToString(), Tipo_Banco.Generico)
+                    Dim row_cliente As DataRow = _crud.ExecutaConsulta(sql_cliente.ToString(), Tipo_Banco.Generico, False, True)
 
                     ' Verifica se o cliente foi encontrado
-                    If dt_cliente.Rows.Count > 0 Then
+                    If row_cliente IsNot Nothing Then
 
                         ' Carrega as informações do cliente
-                        cliente.CodigoCliente = dt_cliente.Rows(0)("codigo_cliente").ToString()
-                        cliente.CpfCnpj = dt_cliente.Rows(0)("cpf_cnpj").ToString()
-                        cliente.Nome = dt_cliente.Rows(0)("nome").ToString()
-                        cliente.Email = dt_cliente.Rows(0)("email").ToString()
-                        cliente.Telefone = dt_cliente.Rows(0)("telefone").ToString()
-                        cliente.Celular = dt_cliente.Rows(0)("celular").ToString()
-                        cliente.Foto = dt_cliente.Rows(0)("foto").ToString()
-                        cliente.TipoCliente = dt_cliente.Rows(0)("tipo_cliente").ToString()
+                        cliente.CodigoCliente = row_cliente("codigo_cliente").ToString()
+                        cliente.CpfCnpj = row_cliente("cpf_cnpj").ToString()
+                        cliente.Nome = row_cliente("nome").ToString()
+                        cliente.Email = row_cliente("email").ToString()
+                        cliente.Telefone = row_cliente("telefone").ToString()
+                        cliente.Celular = row_cliente("celular").ToString()
+                        cliente.Foto = row_cliente("foto").ToString()
+                        cliente.TipoCliente = row_cliente("tipo_cliente").ToString()
 
                         ' Atualiza os campos do formulário com os dados do cliente
                         TxtCpf.Text = cliente.CpfCnpj
@@ -667,28 +646,38 @@ Public Class FrmCadastroConta
                         TxtEmail.Text = cliente.Email
                         TxtTelefone.Text = cliente.Telefone
                         TxtCelular.Text = cliente.Celular
-                        PicFoto.ImageLocation = cliente.Foto
+
+                        If String.IsNullOrEmpty(cliente.Foto) Then
+
+                            PicFoto.Image = My.Resources.perfil_de_usuario_128_128
+
+                        Else
+
+                            PicFoto.ImageLocation = cliente.Foto
+
+                        End If
+
                         CmbTipoCliente.Text = cliente.TipoCliente
 
                         ' Consulta o endereço correspondente
                         Dim sql_endereco As New StringBuilder()
 
                         sql_endereco.AppendFormat("SELECT * FROM enderecos_clientes WHERE codigo_cliente = '{0}'", cliente.CodigoCliente)
-                        Dim dt_endereco As DataTable = _crud.ExecutaConsulta(sql_endereco.ToString(), Tipo_Banco.Generico)
+                        Dim row_endereco As DataRow = _crud.ExecutaConsulta(sql_endereco.ToString(), Tipo_Banco.Generico, False, True)
 
                         ' Verifica se o endereço foi encontrado
-                        If dt_endereco.Rows.Count > 0 Then
+                        If row_endereco IsNot Nothing Then
 
                             ' Carrega as informações do endereço
-                            endereco_cliente.CodigoEndereco = dt_endereco.Rows(0)("codigo_endereco").ToString()
-                            endereco_cliente.Cep = dt_endereco.Rows(0)("cep").ToString()
-                            endereco_cliente.Endereco = dt_endereco.Rows(0)("endereco").ToString()
-                            endereco_cliente.Numero = dt_endereco.Rows(0)("numero").ToString()
-                            endereco_cliente.Complemento = dt_endereco.Rows(0)("complemento").ToString()
-                            endereco_cliente.Referencia = dt_endereco.Rows(0)("referencia").ToString()
-                            endereco_cliente.Bairro = dt_endereco.Rows(0)("bairro").ToString()
-                            endereco_cliente.Cidade = dt_endereco.Rows(0)("cidade").ToString()
-                            endereco_cliente.Estado = dt_endereco.Rows(0)("estado").ToString()
+                            endereco_cliente.CodigoEndereco = row_endereco("codigo_endereco").ToString()
+                            endereco_cliente.Cep = row_endereco("cep").ToString()
+                            endereco_cliente.Endereco = row_endereco("endereco").ToString()
+                            endereco_cliente.Numero = row_endereco("numero").ToString()
+                            endereco_cliente.Complemento = row_endereco("complemento").ToString()
+                            endereco_cliente.Referencia = row_endereco("referencia").ToString()
+                            endereco_cliente.Bairro = row_endereco("bairro").ToString()
+                            endereco_cliente.Cidade = row_endereco("cidade").ToString()
+                            endereco_cliente.Estado = row_endereco("estado").ToString()
 
                             ' Atualiza os campos do formulário com os dados do endereço
                             TxtCep.Text = endereco_cliente.Cep
@@ -709,8 +698,10 @@ Public Class FrmCadastroConta
             End If
 
         Catch ex As Exception
-            ' Trate a exceção adequadamente, se necessário
-            Throw
+
+            Dim num_erro As Integer = GravarErro(ex, Err.Number, My.Application.Info.AssemblyName)
+            EMensagemErro.Msg(ex, MontaMensagemErro(num_erro))
+
         End Try
 
     End Sub
@@ -722,19 +713,27 @@ Public Class FrmCadastroConta
             Dim sql As New StringBuilder()
             sql.AppendFormat("SELECT COUNT(*) AS Total FROM contabancaria.clientes WHERE cpf_cnpj = '{0}'", cpf)
 
-            ' Executa a consulta e obtém o DataTable
-            Dim dt As DataTable = _crud.ExecutaConsulta(sql.ToString(), Tipo_Banco.Generico)
+            ' Executa a consulta e obtém o DataRow
+            Dim dr As DataRow = _crud.ExecutaConsulta(sql.ToString(), Tipo_Banco.Generico, False, True)
 
-            If dt.Rows.Count > 0 Then
+            If dr IsNot Nothing Then
                 ' Converte o resultado da contagem para inteiro
-                Dim resultado As Integer = Convert.ToInt32(dt.Rows(0)("Total"))
+                Dim resultado As Integer = CInt(dr("Total"))
                 Return resultado > 0 ' Retorna True se o CPF já existe
+
+            Else
+
+                Return False ' Retorna False se não houver registros
+
             End If
 
-            Return False ' Retorna False se não houver registros
-
         Catch ex As Exception
-            Throw New Exception("Erro ao validar CPF: " & ex.Message)
+
+            Dim num_erro As Integer = GravarErro(ex, Err.Number, My.Application.Info.AssemblyName)
+            EMensagemErro.Msg(ex, MontaMensagemErro(num_erro))
+
+            Return False
+
         End Try
 
     End Function
@@ -780,13 +779,17 @@ Public Class FrmCadastroConta
             CmdSacar.Enabled = False
             PicFoto.ImageLocation = ""
             'Definir a imagem padrão no controle de imagem
-            Dim caminhoFotoPadrao As Image = My.Resources.perfil_de_usuario_128_128
-            PicFoto.Image = caminhoFotoPadrao
+            'Dim caminhoFotoPadrao As Image = My.Resources.perfil_de_usuario_128_128
+            'PicFoto.Image = caminhoFotoPadrao
+            PicFoto.Image = My.Resources.perfil_de_usuario_128_128
             LblNumeroConta.Text = "Não Cadastrada"
             CmdCadastrarConta.Text = "&Gravar conta"
 
         Catch ex As Exception
-            Throw
+
+            Dim num_erro As Integer = GravarErro(ex, Err.Number, My.Application.Info.AssemblyName)
+            EMensagemErro.Msg(ex, MontaMensagemErro(num_erro))
+
         End Try
 
     End Sub
@@ -794,108 +797,14 @@ Public Class FrmCadastroConta
     Private Sub CmdExcluirCadastro_Click(sender As Object, e As EventArgs) Handles CmdExcluirCadastro.Click
 
         Try
-            ' Verificar se há um item selecionado na ComboBox
-            If CmbNumeroConta.SelectedItem IsNot Nothing Then
 
-                ' Recuperar o valor do item selecionado na ComboBox
-                Dim conta_selecionada As String = CmbNumeroConta.SelectedItem.ToString()
-
-                ' Obter o código do cliente associado à conta
-                Dim sql_conta As New StringBuilder()
-
-                sql_conta.Append("SELECT codigo_cliente FROM contas_bancarias ")
-                sql_conta.Append("WHERE numero = '" & conta_selecionada & "'")
-
-                Dim dt_conta As DataTable = _crud.ExecutaConsulta(sql_conta.ToString(), Tipo_Banco.Generico)
-                Dim cod_ref_conta As String = dt_conta.Rows(0)("codigo_cliente").ToString()
-
-                ' Verifica se a conta foi encontrada
-                If dt_conta.Rows.Count > 0 Then
-
-                    ' Verifica se o cod referencia do cliente corresponde ao registro
-                    Dim sql_cliente As New StringBuilder()
-
-                    sql_cliente.Append("SELECT * FROM clientes ")
-                    sql_cliente.Append("WHERE codigo_cliente = '" & cod_ref_conta & "'")
-
-                    Dim dt_cliente As DataTable = _crud.ExecutaConsulta(sql_cliente.ToString(), Tipo_Banco.Generico)
-
-                    If dt_cliente.Rows.Count > 0 Then
-
-                        ' Verifica se o cod referencia do endereço corresponde ao registro
-                        Dim sql_endereco As New StringBuilder()
-
-                        sql_endereco.Append("SELECT codigo_cliente FROM enderecos_clientes ")
-                        sql_endereco.Append("WHERE codigo_cliente = '" & cod_ref_conta & "'")
-
-                        Dim dt_endereco As DataTable = _crud.ExecutaConsulta(sql_endereco.ToString(), Tipo_Banco.Generico)
-
-                        ' Verifica se o endereço foi encontrado E valida se todos os codigos de referencia do registro
-                        ' são iguais para prosseguir
-                        If dt_endereco.Rows.Count > 0 AndAlso dt_conta.Rows(0)("codigo_cliente").ToString() = cod_ref_conta AndAlso
-                                                              dt_endereco.Rows(0)("codigo_cliente").ToString() = cod_ref_conta AndAlso
-                                                              dt_cliente.Rows(0)("codigo_cliente").ToString() = cod_ref_conta Then
-
-                            ' Confirma a exclusão
-                            Dim resposta As EMensagem.botao_clicado = EMensagem.Msg("Tem certeza que deseja excluir a conta bancária?", EMensagem.tipo_mensagem.PERGUNTA)
-
-                            If resposta = EMensagem.botao_clicado.SIM Then
-
-                                ' Deletar as entradas nas tabelas
-                                Dim sql_deleta_conta As New StringBuilder()
-                                sql_deleta_conta.AppendLine("DELETE FROM contas_bancarias WHERE codigo_cliente = '" & cod_ref_conta & "'")
-
-                                Dim sql_deleta_cliente As New StringBuilder()
-                                sql_deleta_cliente.AppendLine("DELETE FROM clientes WHERE codigo_cliente = '" & cod_ref_conta & "'")
-
-                                Dim sql_deleta_endereco As New StringBuilder()
-                                sql_deleta_endereco.AppendLine("DELETE FROM enderecos_clientes WHERE codigo_cliente = '" & cod_ref_conta & "'")
-
-                                ' Executar as instruções de exclusão no banco de dados
-                                _crud.ExecutaComando(sql_deleta_conta.ToString(), Tipo_Banco.Generico)
-                                _crud.ExecutaComando(sql_deleta_cliente.ToString(), Tipo_Banco.Generico)
-                                _crud.ExecutaComando(sql_deleta_endereco.ToString(), Tipo_Banco.Generico)
-
-                                ' Remover o registro da lista local
-                                Dim conta_selec As Conta = _listaContas.FirstOrDefault(Function(con) con.NumeroConta = conta_selecionada)
-                                If conta_selec IsNot Nothing Then
-                                    _listaContas.Remove(conta_selec)
-                                End If
-
-                                Dim cli_selecionado As Cliente = _listaClientes.FirstOrDefault(Function(cli) cli.CodigoCliente = cod_ref_conta)
-                                If cli_selecionado IsNot Nothing Then
-                                    _listaClientes.Remove(cli_selecionado)
-                                End If
-
-                                ' Limpar a ComboBox
-                                CmbNumeroConta.Items.Clear()
-
-                                '' Recarregar os itens na ComboBox com a lista atualizada
-                                'For Each c As Contas In _listaContas
-                                '    CmbNumeroConta.Items.Add(c.NumeroConta)
-                                'Next
-                                CarregarContasBancarias()
-
-                                ' Limpar os campos de exibição do registro excluído, se necessário
-                                CadastrarNovaContaBancaria()
-
-                                EMensagem.Msg("Conta bancária excluída com sucesso!", EMensagem.tipo_mensagem.INFORMACAO)
-                            End If
-
-                        Else
-                            EMensagem.Msg("Conta bancária não encontrada no banco de dados!", EMensagem.tipo_mensagem.PROBLEMA)
-                        End If
-
-                    End If
-
-                End If
-
-            Else
-                EMensagem.Msg("Selecione uma conta bancária para exclusão!", EMensagem.tipo_mensagem.AVISO)
-            End If
+            ExcluirContaBancaria()
 
         Catch ex As Exception
-            Throw
+
+            Dim num_erro As Integer = GravarErro(ex, Err.Number, My.Application.Info.AssemblyName)
+            EMensagemErro.Msg(ex, MontaMensagemErro(num_erro))
+
         End Try
 
     End Sub
@@ -916,11 +825,13 @@ Public Class FrmCadastroConta
                 sql_conta.Append("SELECT codigo_cliente FROM contas_bancarias ")
                 sql_conta.Append("WHERE numero = '" & conta_selecionada & "'")
 
-                Dim dt_conta As DataTable = _crud.ExecutaConsulta(sql_conta.ToString(), Tipo_Banco.Generico)
-                Dim cod_ref_conta As String = dt_conta.Rows(0)("codigo_cliente").ToString()
+                Dim row_conta As DataRow = _crud.ExecutaConsulta(sql_conta.ToString(), Tipo_Banco.Generico, False, True)
+                Dim cod_ref_conta As String = row_conta("codigo_cliente").ToString()
+
+                'Dim row As DataRow = _crud.ExecutaConsulta(sql_conta.ToString, TipoSistema, False, True)
 
                 ' Verifica se a conta foi encontrada
-                If dt_conta.Rows.Count > 0 Then
+                If row_conta IsNot Nothing Then
 
                     ' Verifica se o cliente existe antes de atualizar
                     Dim sql_cliente As New StringBuilder()
@@ -928,9 +839,9 @@ Public Class FrmCadastroConta
                     sql_cliente.Append("SELECT * FROM clientes ")
                     sql_cliente.Append("WHERE codigo_cliente = '" & cod_ref_conta & "'")
 
-                    Dim dt_cliente As DataTable = _crud.ExecutaConsulta(sql_cliente.ToString(), Tipo_Banco.Generico)
+                    Dim row_cliente As DataRow = _crud.ExecutaConsulta(sql_cliente.ToString(), Tipo_Banco.Generico, False, True)
 
-                    If dt_cliente.Rows.Count > 0 Then
+                    If row_cliente IsNot Nothing Then
 
                         ' Obter o código do endereço do cliente
                         Dim sql_endereco As New StringBuilder()
@@ -938,12 +849,10 @@ Public Class FrmCadastroConta
                         sql_endereco.Append("SELECT codigo_cliente FROM enderecos_clientes ")
                         sql_endereco.Append("WHERE codigo_cliente = '" & cod_ref_conta & "'")
 
-                        Dim dt_endereco As DataTable = _crud.ExecutaConsulta(sql_endereco.ToString(), Tipo_Banco.Generico)
+                        Dim row_endereco As DataRow = _crud.ExecutaConsulta(sql_endereco.ToString(), Tipo_Banco.Generico, False, True)
 
                         ' Verifica se o endereço foi encontrado e valida os codigos de referencia para realizar o UPDATE
-                        If dt_endereco.Rows.Count > 0 AndAlso dt_conta.Rows(0)("codigo_cliente").ToString() = cod_ref_conta AndAlso
-                                                              dt_endereco.Rows(0)("codigo_cliente").ToString() = cod_ref_conta AndAlso
-                                                              dt_cliente.Rows(0)("codigo_cliente").ToString() = cod_ref_conta Then
+                        If row_endereco IsNot Nothing Then
 
                             ' Se todas as validações passaram, realiza os updates
                             Dim sql_update_conta As New StringBuilder()
@@ -1002,7 +911,10 @@ Public Class FrmCadastroConta
             CarregarContasBancarias()
 
         Catch ex As Exception
-            Throw
+
+            Dim num_erro As Integer = GravarErro(ex, Err.Number, My.Application.Info.AssemblyName)
+            EMensagemErro.Msg(ex, MontaMensagemErro(num_erro))
+
         End Try
 
     End Sub
@@ -1033,18 +945,44 @@ Public Class FrmCadastroConta
             Dim sql_endereco As New StringBuilder
 
             'insert dados da conta do cliente
-            sql_cliente.AppendFormat("INSERT INTO contabancaria.clientes (codigo_cliente, cpf_cnpj, nome, email, telefone, celular, foto, tipo_cliente, categoria) ")
-            sql_cliente.AppendFormat("VALUES ('" & cliente.CodigoCliente & "' , '" & cliente.CpfCnpj & "', '" & cliente.Nome & "', '" & cliente.Email & "', ")
-            sql_cliente.AppendFormat("'" & cliente.Telefone & "', '" & cliente.Celular & "', '" & If(String.IsNullOrEmpty(cliente.Foto), cliente.Foto, cliente.Foto.Replace("\", "\\")) & "', '" & cliente.TipoCliente & "', 'categoria')")
+            sql_cliente.AppendFormat("INSERT INTO contabancaria.clientes ")
+            sql_cliente.AppendFormat("(codigo_cliente, cpf_cnpj, nome, email, telefone, celular, foto, tipo_cliente, categoria) ")
+            sql_cliente.AppendFormat("VALUES ")
+            sql_cliente.AppendFormat("('" & cliente.CodigoCliente & "', ")
+            sql_cliente.AppendFormat("'" & cliente.CpfCnpj & "', ")
+            sql_cliente.AppendFormat("'" & cliente.Nome & "', ")
+            sql_cliente.AppendFormat("'" & cliente.Email & "', ")
+            sql_cliente.AppendFormat("'" & cliente.Telefone & "', ")
+            sql_cliente.AppendFormat("'" & cliente.Celular & "', ")
+            sql_cliente.AppendFormat("'" & If(String.IsNullOrEmpty(cliente.Foto), cliente.Foto, cliente.Foto.Replace("\", "\\")) & "', ")
+            sql_cliente.AppendFormat("'" & cliente.TipoCliente & "', ")
+            sql_cliente.AppendFormat("'categoria')")
 
             'insert conta bancaria do cliente
-            sql_conta.AppendFormat("INSERT INTO contabancaria.contas_bancarias (codigo_cliente, codigo_conta, numero, tipo, agencia, saldo) ")
-            sql_conta.AppendFormat("VALUES ('" & conta.CodigoConta & "' , '" & cliente.CodigoCliente & "', '" & _geraDados.NumeroContaBancaria.ToString() & "', '" & conta.TipoConta & "', '" & conta.Agencia & "', " & conta.Saldo & ")")
+            sql_conta.AppendFormat("INSERT INTO contabancaria.contas_bancarias ")
+            sql_conta.AppendFormat("(codigo_cliente, codigo_conta, numero, tipo, agencia, saldo) ")
+            sql_conta.AppendFormat("VALUES ")
+            sql_conta.AppendFormat("('" & conta.CodigoConta & "', ")
+            sql_conta.AppendFormat("'" & cliente.CodigoCliente & "', ")
+            sql_conta.AppendFormat("'" & _geraDados.NumeroContaBancaria.ToString() & "', ")
+            sql_conta.AppendFormat("'" & conta.TipoConta & "', ")
+            sql_conta.AppendFormat("'" & conta.Agencia & "', ")
+            sql_conta.AppendFormat(conta.Saldo & ")")
 
             'Insert endereço de cliente
-            sql_endereco.AppendFormat("INSERT INTO contabancaria.enderecos_clientes (codigo_endereco, codigo_cliente, cep, endereco, numero, complemento, referencia, bairro, cidade, estado) ")
-            sql_endereco.AppendLine("VALUES ('" & endereco.CodigoEndereco & "' , '" & cliente.CodigoCliente & "', '" & endereco.Cep & "', '" & endereco.Endereco & "', '" & endereco.Numero & "', '" & endereco.Complemento & "', ")
-            sql_endereco.AppendLine("'" & endereco.Referencia & "', '" & endereco.Bairro & "', '" & endereco.Cidade & "', '" & endereco.Estado & "')")
+            sql_endereco.AppendFormat("INSERT INTO contabancaria.enderecos_clientes ")
+            sql_endereco.AppendFormat("(codigo_endereco, codigo_cliente, cep, endereco, numero, complemento, referencia, bairro, cidade, estado) ")
+            sql_endereco.AppendFormat("VALUES ")
+            sql_endereco.AppendFormat("('" & endereco.CodigoEndereco & "', ")
+            sql_endereco.AppendFormat("'" & cliente.CodigoCliente & "', ")
+            sql_endereco.AppendFormat("'" & endereco.Cep & "', ")
+            sql_endereco.AppendFormat("'" & endereco.Endereco & "', ")
+            sql_endereco.AppendFormat("'" & endereco.Numero & "', ")
+            sql_endereco.AppendFormat("'" & endereco.Complemento & "', ")
+            sql_endereco.AppendFormat("'" & endereco.Referencia & "', ")
+            sql_endereco.AppendFormat("'" & endereco.Bairro & "', ")
+            sql_endereco.AppendFormat("'" & endereco.Cidade & "', ")
+            sql_endereco.AppendFormat("'" & endereco.Estado & "')")
 
             ' Executar os comandos SQL
             _crud.ExecutaComando(sql_cliente.ToString, Tipo_Banco.Generico)
@@ -1055,46 +993,13 @@ Public Class FrmCadastroConta
 
             Return True
 
-            'Dim sql As New StringBuilder
-
-            'sql.AppendFormat("INSERT INTO clientes (cpf_cnpj, nome, email, telefone, celular, foto, cep, endereco, numero, complemento, ")
-            'sql.AppendFormat("referencia, bairro, cidade, estado, tipo_conta, tipo_cliente, agencia) ")
-
-            'sql.AppendLine("VALUES ('" & conta.CpfCnpj & "', '" & conta.Nome & "', '" & conta.Email & "', '" & conta.Telefone & "', '" & conta.Celular & "', ")
-            'sql.AppendLine("'" & conta.Foto & "', '" & conta.Cep & "', '" & conta.Endereco & "', '" & conta.Numero & "', '" & conta.Complemento & "', ")
-            'sql.AppendLine("'" & conta.Referencia & "', '" & conta.Bairro & "', '" & conta.Cidade & "', '" & conta.Estado & "', '" & conta.TipoConta & "', ")
-            'sql.AppendLine("'" & conta.TipoCliente & "', '" & conta.Agencia & "')")
-
-            'sql.AppendFormat("VALUES ('{0}', '{1}', '{2}', '{3}', '{4}', '{5}', '{6}', '{7}', '{8}', '{9}', '{10}', '{11}', '{12}', '{13}', '{14}',
-            '                          '{15}', '{16}')",
-            '                conta.CpfCnpj, conta.Nome, conta.Email, conta.Telefone, conta.Celular, conta.Foto, conta.Cep, conta.Endereco,
-            '                conta.Numero, conta.Complemento, conta.Referencia, conta.Bairro, conta.Cidade, conta.Estado, conta.TipoConta,
-            '                conta.TipoCliente, conta.Agencia)
-
-            ' Construir os comandos SQL para inserir os dados nas tabelas
-            'Dim sql_clientes As StringBuilder
-            'sql_clientes.AppendFormat("INSERT INTO clientes (cpf_cnpj, nome, email, telefone, celular, foto, tipo_cliente, categoria) ")
-            'sql_clientes.AppendFormat("VALUES ('" & conta.CpfCnpj & "', '" & conta.Nome & "', '" & conta.Email & "', '" & conta.Telefone & "', '" & conta.Celular & "', ")
-            'sql_clientes.AppendFormat("'" & conta.Foto & "', '" & conta.TipoCliente & "', 'categoria_placeholder')") ' Substitua 'categoria_placeholder' conforme necessário
-
-            'Dim sql_contas_bancarias As New StringBuilder
-            'sql_contas_bancarias.AppendFormat("INSERT INTO contas_bancarias (numero, tipo, agencia, saldo) ")
-            'sql_contas_bancarias.AppendLine("VALUES ('" & "3" & "', '" & conta.TipoConta & "', '" & conta.Agencia & conta.Saldo) ' Supondo saldo inicial 0.0
-
-            'Dim sql_enderecos_clientes As New StringBuilder
-            'sql_enderecos_clientes.AppendFormat("INSERT INTO enderecos_clientes (cep, endereco, numero, complemento, referencia, bairro, cidade, estado) ")
-            'sql_enderecos_clientes.AppendLine("VALUES ('" & conta.Cep & "', '" & conta.Endereco & "', '" & conta.Numero & "', '" & conta.Complemento & "', ")
-            'sql_enderecos_clientes.AppendLine("'" & conta.Referencia & "', '" & conta.Bairro & "', '" & conta.Cidade & "', '" & conta.Estado & "')")
-
-            '' Executar os comandos SQL
-            '_crud.ExecutaComando(sql_clientes.ToString, _tpBanco)
-            '_crud.ExecutaComando(sql_contas_bancarias.ToString, _tpBanco)
-            '_crud.ExecutaComando(sql_enderecos_clientes.ToString, _tpBanco)
-
-            'Return _crud.ExecutaComando(sql.ToString, "")
-
         Catch ex As Exception
-            Throw
+
+            Dim num_erro As Integer = GravarErro(ex, Err.Number, My.Application.Info.AssemblyName)
+            EMensagemErro.Msg(ex, MontaMensagemErro(num_erro))
+
+            Return False
+
         End Try
 
     End Function
@@ -1110,7 +1015,10 @@ Public Class FrmCadastroConta
             CarregarContasBancarias()
 
         Catch ex As Exception
-            Throw
+
+            Dim num_erro As Integer = GravarErro(ex, Err.Number, My.Application.Info.AssemblyName)
+            EMensagemErro.Msg(ex, MontaMensagemErro(num_erro))
+
         End Try
 
     End Sub
@@ -1133,8 +1041,124 @@ Public Class FrmCadastroConta
             End If
 
         Catch ex As Exception
-            EMensagem.Msg("Erro ao carregar as contas bancárias: " & ex.Message, EMensagem.tipo_mensagem.PROBLEMA)
+
+            Dim num_erro As Integer = GravarErro(ex, Err.Number, My.Application.Info.AssemblyName)
+            EMensagemErro.Msg(ex, MontaMensagemErro(num_erro))
+
         End Try
+
+    End Sub
+    Private Sub ExcluirContaBancaria()
+
+        Try
+            ' Verificar se há um item selecionado na ComboBox
+            If CmbNumeroConta.SelectedItem IsNot Nothing Then
+
+                ' Recuperar o valor do item selecionado na ComboBox
+                Dim conta_selecionada As String = CmbNumeroConta.SelectedItem.ToString()
+
+                ' Obter o código do cliente associado à conta
+                Dim sql_conta As New StringBuilder()
+
+                sql_conta.Append("SELECT codigo_cliente FROM contas_bancarias ")
+                sql_conta.Append("WHERE numero = '" & conta_selecionada & "'")
+
+                Dim row_conta As DataRow = _crud.ExecutaConsulta(sql_conta.ToString, Tipo_Banco.Generico, False, True)
+                Dim cod_ref_conta As String = row_conta("codigo_cliente").ToString()
+
+                ' Verifica se a conta foi encontrada
+                If row_conta IsNot Nothing Then
+
+                    ' Verifica se o cod referencia do cliente corresponde ao registro
+                    Dim sql_cliente As New StringBuilder()
+
+                    sql_cliente.Append("SELECT * FROM clientes ")
+                    sql_cliente.Append("WHERE codigo_cliente = '" & cod_ref_conta & "'")
+
+                    Dim row_cliente As DataRow = _crud.ExecutaConsulta(sql_cliente.ToString(), Tipo_Banco.Generico, False, True)
+
+                    If row_cliente IsNot Nothing Then
+
+                        ' Verifica se o cod referencia do endereço corresponde ao registro
+                        Dim sql_endereco As New StringBuilder()
+
+                        sql_endereco.Append("SELECT codigo_cliente FROM enderecos_clientes ")
+                        sql_endereco.Append("WHERE codigo_cliente = '" & cod_ref_conta & "'")
+
+                        Dim row_endereco As DataRow = _crud.ExecutaConsulta(sql_endereco.ToString(), Tipo_Banco.Generico, False, True)
+
+                        ' Verifica se o endereço foi encontrado E valida se todos os codigos de referencia do registro
+                        ' são iguais para prosseguir
+
+                        If row_endereco IsNot Nothing Then
+
+                            ' Confirma a exclusão
+                            Dim resposta As EMensagem.botao_clicado = EMensagem.Msg("Tem certeza que deseja excluir a conta bancária?", EMensagem.tipo_mensagem.PERGUNTA)
+
+                            If resposta = EMensagem.botao_clicado.SIM Then
+
+                                ' Deletar as entradas nas tabelas
+                                Dim sql_deleta_conta As New StringBuilder()
+                                sql_deleta_conta.AppendLine("DELETE FROM contas_bancarias WHERE codigo_cliente = '" & cod_ref_conta & "'")
+
+                                Dim sql_deleta_cliente As New StringBuilder()
+                                sql_deleta_cliente.AppendLine("DELETE FROM clientes WHERE codigo_cliente = '" & cod_ref_conta & "'")
+
+                                Dim sql_deleta_endereco As New StringBuilder()
+                                sql_deleta_endereco.AppendLine("DELETE FROM enderecos_clientes WHERE codigo_cliente = '" & cod_ref_conta & "'")
+
+                                ' Executar as instruções de exclusão no banco de dados
+                                _crud.ExecutaComando(sql_deleta_conta.ToString(), Tipo_Banco.Generico)
+                                _crud.ExecutaComando(sql_deleta_cliente.ToString(), Tipo_Banco.Generico)
+                                _crud.ExecutaComando(sql_deleta_endereco.ToString(), Tipo_Banco.Generico)
+
+                                ' Remover o registro da lista local
+                                Dim conta_selec As Conta = _listaContas.FirstOrDefault(Function(con) con.NumeroConta = conta_selecionada)
+
+                                If conta_selec IsNot Nothing Then
+                                    _listaContas.Remove(conta_selec)
+                                End If
+
+                                Dim cli_selecionado As Cliente = _listaClientes.FirstOrDefault(Function(cli) cli.CodigoCliente = cod_ref_conta)
+
+                                If cli_selecionado IsNot Nothing Then
+                                    _listaClientes.Remove(cli_selecionado)
+                                End If
+
+                                ' Limpar a ComboBox
+                                CmbNumeroConta.Items.Clear()
+
+                                '' Recarregar os itens na ComboBox com a lista atualizada
+                                'For Each c As Contas In _listaContas
+                                '    CmbNumeroConta.Items.Add(c.NumeroConta)
+                                'Next
+                                CarregarContasBancarias()
+
+                                ' Limpar os campos de exibição do registro excluído, se necessário
+                                CadastrarNovaContaBancaria()
+
+                                EMensagem.Msg("Conta bancária excluída com sucesso!", EMensagem.tipo_mensagem.INFORMACAO)
+                            End If
+
+                        Else
+                            EMensagem.Msg("Conta bancária não encontrada no banco de dados!", EMensagem.tipo_mensagem.PROBLEMA)
+                        End If
+
+                    End If
+
+                End If
+
+            Else
+                EMensagem.Msg("Selecione uma conta bancária para exclusão!", EMensagem.tipo_mensagem.AVISO)
+            End If
+
+        Catch ex As Exception
+
+            Dim num_erro As Integer = GravarErro(ex, Err.Number, My.Application.Info.AssemblyName)
+            EMensagemErro.Msg(ex, MontaMensagemErro(num_erro))
+
+        End Try
+
     End Sub
 
 End Class
