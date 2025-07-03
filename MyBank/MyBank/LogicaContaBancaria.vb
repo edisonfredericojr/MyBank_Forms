@@ -1,6 +1,8 @@
 ﻿Imports System
 Imports System.Text
 
+Imports BLLCadContaBancaria
+
 Public Class LogicaContaBancaria
 
     Public Property NumeroContaBancaria As String

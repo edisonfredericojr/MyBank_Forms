@@ -1,4 +1,6 @@
-﻿Public Class FrmDeposito
+﻿Imports BLLCadContaBancaria
+
+Public Class FrmDeposito
 
     'Passar/injetar objeto via propriedade
     'Public DadosConta As ContaBancaria
@@ -47,8 +49,8 @@
         'Dim valorDeposito As Decimal = Decimal.Parse(TxtVlrDeposito.Text, System.Globalization.CultureInfo.InvariantCulture)
         Dim valorDeposito As Decimal = CDec(TxtVlrDeposito.Text)
 
-            ' Realizar o depósito
-            _dadosConta.RealizarDeposito(valorDeposito, "Depósito realizado")
+        ' Realizar o depósito
+        _dadosConta.RealizarDeposito(valorDeposito, "Depósito realizado")
 
         ' Atualizar o saldo
         LblVlrSaldo.Text = _saldoConta.saldo.ToString("0.00")

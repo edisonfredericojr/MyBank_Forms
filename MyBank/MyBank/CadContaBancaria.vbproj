@@ -134,18 +134,6 @@
     <Import Include="System.Threading.Tasks" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Entidades\EBLLCliente.vb" />
-    <Compile Include="Entidades\EBLLConta.vb" />
-    <Compile Include="Entidades\EBLLContaBancaria.vb" />
-    <Compile Include="Entidades\EBLLEnderecoCliente.vb" />
-    <Compile Include="Implementacao\BLLCliente.vb" />
-    <Compile Include="Implementacao\BLLConta.vb" />
-    <Compile Include="Implementacao\BLLEndereco.vb" />
-    <Compile Include="Implementacao\BLLEstruturaDataTable.vb" />
-    <Compile Include="Interfaces\IBLLCliente.vb" />
-    <Compile Include="Interfaces\IBLLConta.vb" />
-    <Compile Include="Interfaces\IBLLEndereco.vb" />
-    <Compile Include="Interfaces\IBLLEstruturaDataTable.vb" />
     <Compile Include="LogicaContaBancaria.vb" />
     <Compile Include="FrmCadastroConta.designer.vb">
       <DependentUpon>FrmCadastroConta.vb</DependentUpon>
@@ -249,6 +237,12 @@
   </ItemGroup>
   <ItemGroup>
     <Service Include="{C0C07587-41A7-46C8-8FBD-3F9C8EBE2DDC}" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\BLLCadContaBancaria\BLLCadContaBancaria.vbproj">
+      <Project>{7beddb4d-5c2b-43d9-a6db-ba9af9300955}</Project>
+      <Name>BLLCadContaBancaria</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
 </Project>

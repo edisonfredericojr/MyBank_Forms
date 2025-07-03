@@ -1,4 +1,5 @@
-﻿Public Class FrmSaque
+﻿Imports BLLCadContaBancaria
+Public Class FrmSaque
 
     'Passar/injetar objeto via propriedade
     'Public DadosConta As ContaBancaria

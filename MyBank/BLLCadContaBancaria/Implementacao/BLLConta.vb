@@ -1,5 +1,6 @@
 ﻿Imports System.Text
-
+Imports EcleticaBox
+Imports Globais
 Imports BLL.Implementacao
 
 Public Class BLLConta
@@ -82,7 +83,7 @@ Public Class BLLConta
 
     'End Function
 
-    Friend Function Imprimir(ordenar_por As String) As Object Implements IBLLConta.Imprimir
+    Public Function Imprimir(ordenar_por As String) As Object Implements IBLLConta.Imprimir
 
         Try
 
@@ -202,5 +203,11 @@ Public Class BLLConta
         End Try
 
     End Function
+
+    'Friend Function EmitirImpressao()
+
+    '    Return Imprimir("codigo_cliente")
+
+    'End Function
 
 End Class

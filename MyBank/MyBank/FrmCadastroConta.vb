@@ -2,6 +2,7 @@
 Imports System.Text
 Imports Impressao
 Imports Globais
+Imports BLLCadContaBancaria
 
 Public Class FrmCadastroConta
 
