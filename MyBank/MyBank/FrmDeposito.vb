@@ -3,7 +3,7 @@
     'Passar/injetar objeto via propriedade
     'Public DadosConta As ContaBancaria
     Dim _dadosConta As LogicaContaBancaria
-    Dim _saldoConta As Conta
+    Dim _saldoConta As EBLLConta
 
     Public Sub New(conta As LogicaContaBancaria)
         ' This call is required by the designer.
@@ -34,7 +34,7 @@
 
         ValidacoesForm.RemoverBotaoFechar(Me)
 
-        LblVlrSaldo.Text = (_saldoConta.Saldo.ToString("0.00"))
+        LblVlrSaldo.Text = (_saldoConta.saldo.ToString("0.00"))
 
     End Sub
 
@@ -51,7 +51,7 @@
             _dadosConta.RealizarDeposito(valorDeposito, "Depósito realizado")
 
         ' Atualizar o saldo
-        LblVlrSaldo.Text = _saldoConta.Saldo.ToString("0.00")
+        LblVlrSaldo.Text = _saldoConta.saldo.ToString("0.00")
 
         ' Limpar o campo
         'TxtVlrDeposito.Clear()

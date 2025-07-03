@@ -15,68 +15,119 @@ Public Class LogicaContaBancaria
 
     Private _listaTransacoes As New List(Of Transacao)
     Private Shared _accountNumberSeed As New Random()
-
-    Public Sub New()
-
-        'Me.NumeroContaBancaria = CStr(_accountNumberSeed)
-        '_accountNumberSeed += 1
-        Dim geraNumero As Integer = _accountNumberSeed.Next(10000000, 999999999)
-        Me.NumeroContaBancaria = geraNumero.ToString
-
-    End Sub
-
     Private Shared _codigoCliente As Integer = 0
     Private Shared _codigoEndereco As Integer = 0
     Private Shared _codigoConta As Integer = 0
 
-    Public Function GerarCodigoCliente() As String
+    'Public Sub New()
 
-        Dim sql As New StringBuilder()
-        sql.AppendFormat("SELECT MAX(codigo_cliente) FROM clientes")
+    'End Sub
 
-        Dim row_clientes As DataRow = _crud.ExecutaConsulta(sql.ToString(), Tipo_Banco.Generico, False, True)
+    Private Function GerarNumeroContaBancaria() As String
 
-        If row_clientes IsNot Nothing AndAlso Not IsDBNull(row_clientes(0)) Then
-            Return (CInt(row_clientes(0)) + 1).ToString() ' Gera código sequencial
-        End If
+        Try
 
-        Return "1" ' Início da sequência se não houver registros
+            'Me.NumeroContaBancaria = CStr(_accountNumberSeed)
+            '_accountNumberSeed += 1
+            Dim geraNumero As Integer = _accountNumberSeed.Next(10000000, 999999999)
+            Me.NumeroContaBancaria = geraNumero.ToString
+
+            Return Me.NumeroContaBancaria
+
+        Catch ex As Exception
+
+            Dim num_erro As Integer = GravarErro(ex, Err.Number, My.Application.Info.AssemblyName)
+            EMensagemErro.Msg(ex, MontaMensagemErro(num_erro))
+
+            Return String.Empty
+
+        End Try
+
+    End Function
+
+    Private Function GerarCodigoCliente() As String
+
+        Try
+
+            Dim sql As New StringBuilder()
+            sql.AppendFormat("SELECT MAX(codigo_cliente) FROM clientes")
+
+            Dim entradas As New Dictionary(Of String, Object)
+
+            Dim row_clientes As DataRow = _crud.ExecutaConsulta(sql.ToString(), Tipo_Banco.Generico, False, True)
+
+            If row_clientes IsNot Nothing AndAlso Not IsDBNull(row_clientes(0)) Then
+                Return (CInt(row_clientes(0)) + 1).ToString() ' Gera código sequencial
+            End If
+
+            Return "1" ' Início da sequência se não houver registros
+
+        Catch ex As Exception
+
+            Dim num_erro As Integer = GravarErro(ex, Err.Number, My.Application.Info.AssemblyName)
+            EMensagemErro.Msg(ex, MontaMensagemErro(num_erro))
+
+            Return False
+
+        End Try
 
         '_codigoCliente += 1
         'Return _codigoCliente.ToString()
 
     End Function
 
-    Public Function GerarCodigoEndereco() As String
+    Private Function GerarCodigoEndereco() As String
 
-        Dim sql As New StringBuilder()
-        sql.Append("SELECT MAX(codigo_endereco) FROM enderecos_clientes")
+        Try
 
-        Dim row_endereco As DataRow = _crud.ExecutaConsulta(sql.ToString(), Tipo_Banco.Generico, False, True)
+            Dim sql As New StringBuilder()
+            sql.Append("SELECT MAX(codigo_endereco) FROM enderecos_clientes")
 
-        If row_endereco IsNot Nothing AndAlso Not IsDBNull(row_endereco(0)) Then
-            Return (CInt(row_endereco(0)) + 1).ToString() ' Gera código sequencial
-        End If
+            Dim row_endereco As DataRow = _crud.ExecutaConsulta(sql.ToString(), Tipo_Banco.Generico, False, True)
 
-        Return "1" ' Início da sequência se não houver registros
+            If row_endereco IsNot Nothing AndAlso Not IsDBNull(row_endereco(0)) Then
+                Return (CInt(row_endereco(0)) + 1).ToString() ' Gera código sequencial
+            End If
+
+            Return "1"
+
+        Catch ex As Exception
+
+            Dim num_erro As Integer = GravarErro(ex, Err.Number, My.Application.Info.AssemblyName)
+            EMensagemErro.Msg(ex, MontaMensagemErro(num_erro))
+
+            Return False
+
+        End Try
 
         '_codigoEndereco += 1
         'Return _codigoEndereco.ToString()
 
     End Function
 
-    Public Function GerarCodigoConta() As String
+    Private Function GerarCodigoConta() As String
 
-        Dim sql As New StringBuilder()
-        sql.Append("SELECT MAX(codigo_conta) FROM contas_bancarias")
+        Try
 
-        Dim row_contas As DataRow = _crud.ExecutaConsulta(sql.ToString(), Tipo_Banco.Generico, False, True)
+            Dim sql As New StringBuilder()
+            sql.Append("SELECT MAX(codigo_conta) FROM contas_bancarias")
 
-        If row_contas IsNot Nothing AndAlso Not IsDBNull(row_contas(0)) Then
-            Return (CInt(row_contas(0)) + 1).ToString() ' Gera código sequencial
-        End If
+            Dim row_contas As DataRow = _crud.ExecutaConsulta(sql.ToString(), Tipo_Banco.Generico, False, True)
 
-        Return "1" ' Início da sequência se não houver registros
+            If row_contas IsNot Nothing AndAlso Not IsDBNull(row_contas(0)) Then
+                Return (CInt(row_contas(0)) + 1).ToString() ' Gera código sequencial
+            End If
+
+            Return "1"
+
+        Catch ex As Exception
+
+            Dim num_erro As Integer = GravarErro(ex, Err.Number, My.Application.Info.AssemblyName)
+            EMensagemErro.Msg(ex, MontaMensagemErro(num_erro))
+
+            Return False
+
+        End Try
 
         '_codigoConta += 1
         'Return _codigoConta.ToString()
@@ -85,29 +136,63 @@ Public Class LogicaContaBancaria
 
     Public Sub RealizarDeposito(quantia As Decimal, note As String)
 
-        Dim transacao As New Transacao(quantia, "Credito", "")
-        transacao.Data = Date.Now
+        Try
 
-        'Adiciona a transação à lista de transações
-        _listaTransacoes.Add(transacao)
+            Dim transacao As New Transacao(quantia, "Credito", "")
+            transacao.Data = Date.Now
 
-        Dim _saldoConta As New Conta
-        _saldoConta.Saldo += quantia
+            'Adiciona a transação à lista de transações
+            _listaTransacoes.Add(transacao)
+
+            Dim _saldoConta As New EBLLConta
+            _saldoConta.saldo += quantia
+
+        Catch ex As Exception
+
+            Dim num_erro As Integer = GravarErro(ex, Err.Number, My.Application.Info.AssemblyName)
+            EMensagemErro.Msg(ex, MontaMensagemErro(num_erro))
+
+        End Try
 
     End Sub
 
     Public Sub RealizarSaque(quantia As Decimal, tipo As String)
 
-        Dim transacao As New Transacao(quantia, "Debito", "")
-        transacao.Data = Date.Now
+        Try
 
-        'Adiciona a transação à lista de transações
-        _listaTransacoes.Add(transacao)
+            Dim transacao As New Transacao(quantia, "Debito", "")
+            transacao.Data = Date.Now
 
-        Dim _saldoConta As New Conta
-        _saldoConta.Saldo -= quantia
+            'Adiciona a transação à lista de transações
+            _listaTransacoes.Add(transacao)
+
+            Dim _saldoConta As New EBLLConta
+            _saldoConta.saldo -= quantia
+
+        Catch ex As Exception
+
+            Dim num_erro As Integer = GravarErro(ex, Err.Number, My.Application.Info.AssemblyName)
+            EMensagemErro.Msg(ex, MontaMensagemErro(num_erro))
+
+        End Try
 
     End Sub
+
+    Friend Function ObterCodigoConta()
+        Return GerarCodigoConta()
+    End Function
+
+    Friend Function ObterCodigoCliente()
+        Return GerarCodigoCliente()
+    End Function
+
+    Friend Function ObterCodigoEndereco()
+        Return GerarCodigoEndereco()
+    End Function
+
+    Friend Function ObterNumeroContaBancaria()
+        Return GerarNumeroContaBancaria()
+    End Function
 
 End Class
 

@@ -66,11 +66,46 @@
   </PropertyGroup>
   <PropertyGroup />
   <ItemGroup>
+    <Reference Include="BLLFormsGlobais, Version=1.0.0.0, Culture=neutral, processorArchitecture=x86">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Wineclt\ArquivosSistema\BLLFormsGlobais.dll</HintPath>
+    </Reference>
+    <Reference Include="BLLImpressao">
+      <HintPath>C:\Wineclt\ArquivosSistema\BLLImpressao.dll</HintPath>
+    </Reference>
+    <Reference Include="CefSharp">
+      <HintPath>C:\Wineclt\ArquivosSistema\CefSharp.dll</HintPath>
+    </Reference>
+    <Reference Include="CefSharp.Core">
+      <HintPath>C:\Wineclt\ArquivosSistema\CefSharp.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="CefSharp.WinForms">
+      <HintPath>C:\Wineclt\ArquivosSistema\CefSharp.WinForms.dll</HintPath>
+    </Reference>
+    <Reference Include="CrystalDecisions.CrystalReports.Engine, Version=13.0.4000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Wineclt\ArquivosSistema\CrystalDecisions.CrystalReports.Engine.dll</HintPath>
+    </Reference>
+    <Reference Include="CrystalDecisions.ReportSource, Version=13.0.4000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Wineclt\ArquivosSistema\CrystalDecisions.ReportSource.dll</HintPath>
+    </Reference>
+    <Reference Include="CrystalDecisions.Shared, Version=13.0.4000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
     <Reference Include="EcleticaBox">
       <HintPath>C:\Wineclt\ArquivosSistema\EcleticaBox.dll</HintPath>
     </Reference>
+    <Reference Include="EGridEspecial, Version=1.0.0.0, Culture=neutral, processorArchitecture=x86">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Wineclt\ArquivosSistema\EGridEspecial.dll</HintPath>
+    </Reference>
+    <Reference Include="FormsGlobais">
+      <HintPath>C:\Wineclt\ArquivosSistema\FormsGlobais.dll</HintPath>
+    </Reference>
     <Reference Include="Globais">
       <HintPath>C:\Wineclt\ArquivosSistema\Globais.dll</HintPath>
+    </Reference>
+    <Reference Include="Impressao">
+      <HintPath>C:\Wineclt\ArquivosSistema\Impressao.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Data" />
@@ -99,9 +134,18 @@
     <Import Include="System.Threading.Tasks" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Cliente.vb" />
-    <Compile Include="Conta.vb" />
-    <Compile Include="EnderecoCliente.vb" />
+    <Compile Include="Entidades\EBLLCliente.vb" />
+    <Compile Include="Entidades\EBLLConta.vb" />
+    <Compile Include="Entidades\EBLLContaBancaria.vb" />
+    <Compile Include="Entidades\EBLLEnderecoCliente.vb" />
+    <Compile Include="Implementacao\BLLCliente.vb" />
+    <Compile Include="Implementacao\BLLConta.vb" />
+    <Compile Include="Implementacao\BLLEndereco.vb" />
+    <Compile Include="Implementacao\BLLEstruturaDataTable.vb" />
+    <Compile Include="Interfaces\IBLLCliente.vb" />
+    <Compile Include="Interfaces\IBLLConta.vb" />
+    <Compile Include="Interfaces\IBLLEndereco.vb" />
+    <Compile Include="Interfaces\IBLLEstruturaDataTable.vb" />
     <Compile Include="LogicaContaBancaria.vb" />
     <Compile Include="FrmCadastroConta.designer.vb">
       <DependentUpon>FrmCadastroConta.vb</DependentUpon>
@@ -137,6 +181,16 @@
       <DependentUpon>Settings.settings</DependentUpon>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
     </Compile>
+    <Compile Include="RelatorioPadrao1.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="CadContasBancarias.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>CadContasBancarias.rpt</DependentUpon>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="Transacao.vb" />
     <Compile Include="ValidacoesCadastrais.vb" />
     <Compile Include="ValidacoesForm.vb" />
@@ -156,6 +210,11 @@
       <LastGenOutput>Resources.Designer.vb</LastGenOutput>
       <CustomToolNamespace>My.Resources</CustomToolNamespace>
       <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="CadContasBancarias.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>CadContasBancarias.vb</LastGenOutput>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
@@ -187,6 +246,9 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\perfil-de-usuario_128_128.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{C0C07587-41A7-46C8-8FBD-3F9C8EBE2DDC}" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
 </Project>

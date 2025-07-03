@@ -3,7 +3,7 @@
     'Passar/injetar objeto via propriedade
     'Public DadosConta As ContaBancaria
     Dim _conta As LogicaContaBancaria
-    Dim _dadosConta As Conta
+    Dim _dadosConta As EBLLConta
 
     Public Sub New(conta As LogicaContaBancaria)
         ' This call is required by the designer.
@@ -32,7 +32,7 @@
 
         ValidacoesForm.RemoverBotaoFechar(Me)
 
-        LblVlrSaldo.Text = (_dadosConta.Saldo.ToString("0.00"))
+        LblVlrSaldo.Text = (_dadosConta.saldo.ToString("0.00"))
 
     End Sub
 
@@ -50,7 +50,7 @@
 
         Dim valorSaque As Decimal = CDec(TxtVlrSaque.Text)
 
-        If valorSaque > _dadosConta.Saldo Then
+        If valorSaque > _dadosConta.saldo Then
 
             'MsgBox("Saldo em conta insuficiente!", MsgBoxStyle.Exclamation, "Saldo Insuficiente")
             EMensagem.Msg("Saldo em conta insuficiente!", EMensagem.tipo_mensagem.AVISO)
@@ -61,7 +61,7 @@
             _conta.RealizarSaque(valorSaque, "Saque realizado")
 
             ' Atualizar o saldo
-            LblVlrSaldo.Text = _dadosConta.Saldo.ToString("0.00")
+            LblVlrSaldo.Text = _dadosConta.saldo.ToString("0.00")
 
             ' Limpar o campo
             'TxtVlrSaque.Clear()
