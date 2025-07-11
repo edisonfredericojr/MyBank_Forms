@@ -3,10 +3,10 @@ Public Class FrmSaque
 
     'Passar/injetar objeto via propriedade
     'Public DadosConta As ContaBancaria
-    Dim _conta As LogicaContaBancaria
+    Dim _conta As BLLLogicaContaBancaria
     Dim _dadosConta As EBLLConta
 
-    Public Sub New(conta As LogicaContaBancaria)
+    Public Sub New(conta As BLLLogicaContaBancaria)
         ' This call is required by the designer.
         InitializeComponent()
 

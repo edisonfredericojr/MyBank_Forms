@@ -8,8 +8,9 @@ Public Class BLLConta
     Implements IBLLConta
 
     Dim _crud As ICrudGenerico = New CrudGenerico
+    ReadOnly _geraDados As New BLLContaBancaria
 
-    Private Function ObterDadosContasBancarias() As List(Of EBLLContaBancaria)
+    Private Function ObterDadosContasBancarias() As List(Of EBLLContaBancaria) Implements IBLLConta.ObterDadosContasBancarias
 
         Try
 
@@ -26,11 +27,118 @@ Public Class BLLConta
             Return _crud.ExibirRegistros(Of EBLLContaBancaria)(sql.ToString(), Tipo_Banco.Generico)
 
         Catch ex As Exception
+
             Dim num_erro As Integer = GravarErro(ex, Err.Number, My.Application.Info.AssemblyName)
             EMensagemErro.Msg(ex, MontaMensagemErro(num_erro))
+
         End Try
 
     End Function
+
+    Private Function CarregarNumeroConta(numeroConta As String) As EBLLConta Implements IBLLConta.CarregarNumeroConta
+
+        Try
+
+            Dim sql As New StringBuilder()
+
+            sql.AppendFormat("SELECT * ")
+            sql.AppendFormat("FROM contas_bancarias ")
+            sql.AppendFormat("WHERE numero = '{0}'", numeroConta)
+            Dim conta As EBLLConta = _crud.ExibirUnico(Of EBLLConta)(sql.ToString(), Tipo_Banco.Generico)
+
+            Return conta
+
+        Catch ex As Exception
+
+            Dim num_erro As Integer = GravarErro(ex, Err.Number, My.Application.Info.AssemblyName)
+            EMensagemErro.Msg(ex, MontaMensagemErro(num_erro))
+
+            Return Nothing
+
+        End Try
+
+    End Function
+
+    Public Function ExibirNumeroConta(numeroConta As String) As EBLLConta
+
+        Return CarregarNumeroConta(numeroConta)
+
+    End Function
+
+    Private Function ObterNumeroConta(numeroConta As String) As EBLLConta Implements IBLLConta.ObterNumeroConta
+
+        Try
+
+            Dim conta As EBLLConta = Nothing
+
+            If CarregarNumeroConta(numeroConta.ToString) IsNot Nothing Then
+                Return conta
+            Else
+                Return Nothing
+            End If
+
+        Catch ex As Exception
+
+            Dim num_erro As Integer = GravarErro(ex, Err.Number, My.Application.Info.AssemblyName)
+            EMensagemErro.Msg(ex, MontaMensagemErro(num_erro))
+
+        End Try
+
+    End Function
+
+    Private Sub ExcluirConta(ByRef conta As EBLLConta) Implements IBLLConta.ExcluirConta
+
+        Dim entradas As New Dictionary(Of String, Object)
+        Dim condicoes As New CrudGenerico.Filtro
+
+        entradas.Add("codigo_cliente", conta.codigo_cliente)
+        condicoes.AddCondicao("codigo_cliente = {0}", conta.codigo_cliente)
+
+        _crud.Deletar("contas_bancarias", Tipo_Banco.Generico, condicoes)
+        entradas.Clear()
+        condicoes.Clear()
+
+    End Sub
+
+    Public Sub ExcluirDadosConta(ByRef conta As EBLLConta)
+
+        ExcluirConta(conta)
+
+    End Sub
+
+    Private Function InserirDadosContaBancaria(conta As EBLLConta) Implements IBLLConta.InserirDadosContaBancaria
+
+        Try
+
+            Dim entradas As New Dictionary(Of String, Object)
+
+            entradas.Add("codigo_cliente", conta.codigo_cliente)
+            entradas.Add("codigo_conta", conta.codigo_conta)
+            entradas.Add("numero", conta.numero)
+            entradas.Add("tipo", conta.tipo)
+            entradas.Add("agencia", conta.agencia)
+            entradas.Add("saldo", conta.saldo)
+
+            _crud.Inserir(entradas, "contas_bancarias", Tipo_Banco.Generico)
+
+            Return True
+
+        Catch ex As Exception
+
+            Dim num_erro As Integer = GravarErro(ex, Err.Number, My.Application.Info.AssemblyName)
+            EMensagemErro.Msg(ex, MontaMensagemErro(num_erro))
+
+            Return False
+
+        End Try
+
+    End Function
+
+    Public Sub GravarDadosContaBancaria(conta As EBLLConta)
+
+        InserirDadosContaBancaria(conta)
+
+    End Sub
 
     'Private Function ObterTodasContas() As List(Of EBLLConta)
 

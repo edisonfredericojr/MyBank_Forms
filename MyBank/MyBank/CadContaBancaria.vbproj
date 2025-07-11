@@ -134,7 +134,7 @@
     <Import Include="System.Threading.Tasks" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="LogicaContaBancaria.vb" />
+    <Compile Include="BLLLogicaContaBancaria.vb" />
     <Compile Include="FrmCadastroConta.designer.vb">
       <DependentUpon>FrmCadastroConta.vb</DependentUpon>
     </Compile>

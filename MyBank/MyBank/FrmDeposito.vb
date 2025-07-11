@@ -4,10 +4,10 @@ Public Class FrmDeposito
 
     'Passar/injetar objeto via propriedade
     'Public DadosConta As ContaBancaria
-    Dim _dadosConta As LogicaContaBancaria
+    Dim _dadosConta As BLLLogicaContaBancaria
     Dim _saldoConta As EBLLConta
 
-    Public Sub New(conta As LogicaContaBancaria)
+    Public Sub New(conta As BLLLogicaContaBancaria)
         ' This call is required by the designer.
         InitializeComponent()
 

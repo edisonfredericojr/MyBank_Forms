@@ -107,6 +107,7 @@
     <Compile Include="Implementacao\BLLConta.vb" />
     <Compile Include="Implementacao\BLLEndereco.vb" />
     <Compile Include="Implementacao\BLLEstruturaDataTable.vb" />
+    <Compile Include="Implementacao\BLLContaBancaria.vb" />
     <Compile Include="Interfaces\IBLLCliente.vb" />
     <Compile Include="Interfaces\IBLLConta.vb" />
     <Compile Include="Interfaces\IBLLEndereco.vb" />
