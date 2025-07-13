@@ -4,7 +4,7 @@ Public Class FrmSaque
     'Passar/injetar objeto via propriedade
     'Public DadosConta As ContaBancaria
     Dim _conta As BLLLogicaContaBancaria
-    Dim _dadosConta As EBLLConta
+    Dim _dadosConta As EBLLCadContaBancaria
 
     Public Sub New(conta As BLLLogicaContaBancaria)
         ' This call is required by the designer.

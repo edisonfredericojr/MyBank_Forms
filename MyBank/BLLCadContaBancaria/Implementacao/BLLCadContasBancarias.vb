@@ -3,12 +3,12 @@ Imports EcleticaBox
 Imports Globais
 Imports BLL.Implementacao
 
-Public Class BLLConta
+Public Class BLLCadContasBancarias
 
     Implements IBLLConta
 
     Dim _crud As ICrudGenerico = New CrudGenerico
-    ReadOnly _geraDados As New BLLContaBancaria
+    ReadOnly _geraDados As New BLLLogicaContaBancaria
 
     Private Function ObterDadosContasBancarias() As List(Of EBLLContaBancaria) Implements IBLLConta.ObterDadosContasBancarias
 
@@ -35,7 +35,7 @@ Public Class BLLConta
 
     End Function
 
-    Private Function CarregarNumeroConta(numeroConta As String) As EBLLConta Implements IBLLConta.CarregarNumeroConta
+    Private Function CarregarNumeroConta(numeroConta As String) As EBLLCadContaBancaria Implements IBLLConta.CarregarNumeroConta
 
         Try
 
@@ -44,7 +44,7 @@ Public Class BLLConta
             sql.AppendFormat("SELECT * ")
             sql.AppendFormat("FROM contas_bancarias ")
             sql.AppendFormat("WHERE numero = '{0}'", numeroConta)
-            Dim conta As EBLLConta = _crud.ExibirUnico(Of EBLLConta)(sql.ToString(), Tipo_Banco.Generico)
+            Dim conta As EBLLCadContaBancaria = _crud.ExibirUnico(Of EBLLCadContaBancaria)(sql.ToString(), Tipo_Banco.Generico)
 
             Return conta
 
@@ -59,17 +59,17 @@ Public Class BLLConta
 
     End Function
 
-    Public Function ExibirNumeroConta(numeroConta As String) As EBLLConta
+    Public Function ExibirNumeroConta(numeroConta As String) As EBLLCadContaBancaria
 
         Return CarregarNumeroConta(numeroConta)
 
     End Function
 
-    Private Function ObterNumeroConta(numeroConta As String) As EBLLConta Implements IBLLConta.ObterNumeroConta
+    Private Function ObterNumeroConta(numeroConta As String) As EBLLCadContaBancaria Implements IBLLConta.ObterNumeroConta
 
         Try
 
-            Dim conta As EBLLConta = Nothing
+            Dim conta As EBLLCadContaBancaria = Nothing
 
             If CarregarNumeroConta(numeroConta.ToString) IsNot Nothing Then
                 Return conta
@@ -86,7 +86,7 @@ Public Class BLLConta
 
     End Function
 
-    Private Sub ExcluirConta(ByRef conta As EBLLConta) Implements IBLLConta.ExcluirConta
+    Private Sub ExcluirConta(ByRef conta As EBLLCadContaBancaria) Implements IBLLConta.ExcluirConta
 
         Dim entradas As New Dictionary(Of String, Object)
         Dim condicoes As New CrudGenerico.Filtro
@@ -100,13 +100,13 @@ Public Class BLLConta
 
     End Sub
 
-    Public Sub ExcluirDadosConta(ByRef conta As EBLLConta)
+    Public Sub ExcluirDadosConta(ByRef conta As EBLLCadContaBancaria)
 
         ExcluirConta(conta)
 
     End Sub
 
-    Private Function InserirDadosContaBancaria(conta As EBLLConta) Implements IBLLConta.InserirDadosContaBancaria
+    Private Function InserirDadosContaBancaria(conta As EBLLCadContaBancaria) Implements IBLLConta.InserirDadosContaBancaria
 
         Try
 
@@ -134,7 +134,7 @@ Public Class BLLConta
 
     End Function
 
-    Public Sub GravarDadosContaBancaria(conta As EBLLConta)
+    Public Sub GravarDadosContaBancaria(conta As EBLLCadContaBancaria)
 
         InserirDadosContaBancaria(conta)
 

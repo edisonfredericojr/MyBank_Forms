@@ -99,15 +99,22 @@
     <Import Include="System.Threading.Tasks" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Entidades\EBLLDeposito.vb" />
+    <Compile Include="Entidades\EBLLTransacaoBancaria.vb" />
+    <Compile Include="Entidades\EBLLSaque.vb" />
+    <Compile Include="Implementacao\BLLDeposito.vb" />
+    <Compile Include="Implementacao\BLLSaque.vb" />
     <Compile Include="Entidades\EBLLCliente.vb" />
-    <Compile Include="Entidades\EBLLConta.vb" />
+    <Compile Include="Entidades\EBLLCadContaBancaria.vb" />
     <Compile Include="Entidades\EBLLContaBancaria.vb" />
     <Compile Include="Entidades\EBLLEnderecoCliente.vb" />
     <Compile Include="Implementacao\BLLCliente.vb" />
-    <Compile Include="Implementacao\BLLConta.vb" />
+    <Compile Include="Implementacao\BLLCadContasBancarias.vb" />
     <Compile Include="Implementacao\BLLEndereco.vb" />
     <Compile Include="Implementacao\BLLEstruturaDataTable.vb" />
-    <Compile Include="Implementacao\BLLContaBancaria.vb" />
+    <Compile Include="Implementacao\BLLLogicaContaBancaria.vb" />
+    <Compile Include="Implementacao\ValidacoesCadastrais.vb" />
+    <Compile Include="Implementacao\ValidacoesForm.vb" />
     <Compile Include="Interfaces\IBLLCliente.vb" />
     <Compile Include="Interfaces\IBLLConta.vb" />
     <Compile Include="Interfaces\IBLLEndereco.vb" />

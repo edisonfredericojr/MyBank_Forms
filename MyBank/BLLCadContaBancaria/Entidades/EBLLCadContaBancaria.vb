@@ -1,4 +1,4 @@
-﻿Public Class EBLLConta
+﻿Public Class EBLLCadContaBancaria
 
     'Parametros da conta bancária
 

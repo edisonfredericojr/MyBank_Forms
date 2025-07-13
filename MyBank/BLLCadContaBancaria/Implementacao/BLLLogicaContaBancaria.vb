@@ -3,19 +3,20 @@ Imports System.Text
 Imports Globais
 Imports EcleticaBox
 
-Public Class BLLContaBancaria
+Public Class BLLLogicaContaBancaria
 
     Public Property NumeroContaBancaria As String
     Private _codigoReferenciaAtual As String
     Dim _crud As ICrudGenerico = New CrudGenerico
 
-    'Public ReadOnly Property ListaTransacoes As List(Of Transacao)
-    '    Get
-    '        Return _listaTransacoes
-    '    End Get
-    'End Property
+    Public ReadOnly Property ListaTransacoes As List(Of EBLLTransacaoBancaria)
+        Get
+            Return _listaDepositos
+        End Get
+    End Property
 
-    'Private _listaTransacoes As New List(Of Transacao)
+    Private _listaDepositos As New List(Of EBLLTransacaoBancaria)
+    Private _listaSaques As New List(Of EBLLSaque)
     Private Shared _accountNumberSeed As New Random()
     Private Shared _codigoCliente As Integer = 0
     Private Shared _codigoEndereco As Integer = 0
@@ -136,63 +137,63 @@ Public Class BLLContaBancaria
 
     End Function
 
-    'Public Sub RealizarDeposito(quantia As Decimal, note As String)
+    Public Sub RealizarDeposito(quantia As Decimal, note As String)
 
-    '    Try
+        Try
 
-    '        Dim transacao As New Transacao(quantia, "Credito", "")
-    '        transacao.Data = Date.Now
+            Dim transacao As New EBLLTransacaoBancaria(quantia, "Credito", "")
+            transacao.Data = Date.Now
 
-    '        'Adiciona a transação à lista de transações
-    '        _listaTransacoes.Add(transacao)
+            'Adiciona a transação à lista de transações
+            _listaDepositos.Add(transacao)
 
-    '        Dim _saldoConta As New EBLLConta
-    '        _saldoConta.saldo += quantia
+            Dim _saldoConta As New EBLLCadContaBancaria
+            _saldoConta.saldo += quantia
 
-    '    Catch ex As Exception
+        Catch ex As Exception
 
-    '        Dim num_erro As Integer = GravarErro(ex, Err.Number, My.Application.Info.AssemblyName)
-    '        EMensagemErro.Msg(ex, MontaMensagemErro(num_erro))
+            Dim num_erro As Integer = GravarErro(ex, Err.Number, My.Application.Info.AssemblyName)
+            EMensagemErro.Msg(ex, MontaMensagemErro(num_erro))
 
-    '    End Try
+        End Try
 
-    'End Sub
+    End Sub
 
-    'Public Sub RealizarSaque(quantia As Decimal, tipo As String)
+    Public Sub RealizarSaque(quantia As Decimal, tipo As String)
 
-    '    Try
+        Try
 
-    '        Dim transacao As New Transacao(quantia, "Debito", "")
-    '        transacao.Data = Date.Now
+            Dim transacao As New EBLLSaque(quantia, "Debito", "")
+            transacao.Data = Date.Now
 
-    '        'Adiciona a transação à lista de transações
-    '        _listaTransacoes.Add(transacao)
+            'Adiciona a transação à lista de transações
+            _listaSaques.Add(transacao)
 
-    '        Dim _saldoConta As New EBLLConta
-    '        _saldoConta.saldo -= quantia
+            Dim _saldoConta As New EBLLCadContaBancaria
+            _saldoConta.saldo -= quantia
 
-    '    Catch ex As Exception
+        Catch ex As Exception
 
-    '        Dim num_erro As Integer = GravarErro(ex, Err.Number, My.Application.Info.AssemblyName)
-    '        EMensagemErro.Msg(ex, MontaMensagemErro(num_erro))
+            Dim num_erro As Integer = GravarErro(ex, Err.Number, My.Application.Info.AssemblyName)
+            EMensagemErro.Msg(ex, MontaMensagemErro(num_erro))
 
-    '    End Try
+        End Try
 
-    'End Sub
+    End Sub
 
-    Friend Function ObterCodigoConta()
+    Public Function ObterCodigoConta()
         Return GerarCodigoConta()
     End Function
 
-    Friend Function ObterCodigoCliente()
+    Public Function ObterCodigoCliente()
         Return GerarCodigoCliente()
     End Function
 
-    Friend Function ObterCodigoEndereco()
+    Public Function ObterCodigoEndereco()
         Return GerarCodigoEndereco()
     End Function
 
-    Friend Function ObterNumeroContaBancaria()
+    Public Function ObterNumeroContaBancaria()
         Return GerarNumeroContaBancaria()
     End Function
 

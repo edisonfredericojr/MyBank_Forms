@@ -39,7 +39,7 @@ Public Class BLLCliente
 
     End Function
 
-    Private Sub ExcluirCliente(ByRef conta As EBLLConta, ByRef cliente As EBLLCliente) Implements IBLLCliente.ExcluirCliente
+    Private Sub ExcluirCliente(ByRef conta As EBLLCadContaBancaria, ByRef cliente As EBLLCliente) Implements IBLLCliente.ExcluirCliente
 
         Dim entradas As New Dictionary(Of String, Object)
         Dim condicoes As New CrudGenerico.Filtro
@@ -53,7 +53,7 @@ Public Class BLLCliente
 
     End Sub
 
-    Public Sub ExcluirDadosCliente(ByRef conta As EBLLConta, ByRef cliente As EBLLCliente)
+    Public Sub ExcluirDadosCliente(ByRef conta As EBLLCadContaBancaria, ByRef cliente As EBLLCliente)
 
         ExcluirCliente(conta, cliente)
 

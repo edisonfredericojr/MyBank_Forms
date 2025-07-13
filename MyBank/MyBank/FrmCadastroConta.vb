@@ -3,14 +3,15 @@ Imports System.Text
 Imports Impressao
 Imports Globais
 Imports BLLCadContaBancaria
+Imports EcleticaBox
 
 Public Class FrmCadastroConta
 
-    Private ReadOnly _obterContas As New BLLConta
+    Private ReadOnly _cadContasBancarias As New BLLCadContasBancarias
     Private _cliente As New EBLLCliente
-    Private _conta As New EBLLConta
+    Private _conta As New EBLLCadContaBancaria
     Private _enderecoCliente As New EBLLEnderecoCliente
-    Private ReadOnly _dadosConta As New BLLConta()
+    Private ReadOnly _dadosConta As New BLLCadContasBancarias()
     Private ReadOnly _dadosCliente As New BLLCliente()
     Private ReadOnly _dadosEndereco As New BLLEndereco()
     ReadOnly _geraDados As New BLLLogicaContaBancaria
@@ -446,7 +447,7 @@ Public Class FrmCadastroConta
 
             Cursor = Cursors.WaitCursor
 
-            CarregarNovaContaBancaria()
+            IniciarNovoCadastro()
 
         Catch ex As Exception
 
@@ -528,11 +529,11 @@ Public Class FrmCadastroConta
 
     End Function
 
-    Private Function CarregarDadosConta(codigo As UInt64) As EBLLConta
+    Private Function CarregarDadosConta(codigo As UInt64) As EBLLCadContaBancaria
 
         Try
 
-            Dim conta = New EBLLConta
+            Dim conta = New EBLLCadContaBancaria
 
             conta.codigo_cliente = codigo
             conta.tipo = CmbTipoConta.Text
@@ -558,7 +559,7 @@ Public Class FrmCadastroConta
 
             If CmbNumeroConta.SelectedItem Is Nothing Then Exit Sub
 
-            Dim conta As New EBLLConta
+            Dim conta As New EBLLCadContaBancaria
             Dim cliente As New EBLLCliente
             Dim endereco As New EBLLEnderecoCliente
 
@@ -593,7 +594,7 @@ Public Class FrmCadastroConta
 
     End Sub
 
-    Private Sub PreencherCamposConta(conta As EBLLConta)
+    Private Sub PreencherCamposConta(conta As EBLLCadContaBancaria)
 
         CmbTipoConta.Text = conta.tipo
         TxtAgencia.Text = conta.agencia
@@ -670,7 +671,7 @@ Public Class FrmCadastroConta
 
     End Function
 
-    Private Sub CarregarNovaContaBancaria()
+    Private Sub IniciarNovoCadastro()
 
         Try
 
@@ -708,7 +709,7 @@ Public Class FrmCadastroConta
 
             End If
 
-            Dim conta As New EBLLConta
+            Dim conta As New EBLLCadContaBancaria
             Dim cliente As New EBLLCliente
             Dim endereco As New EBLLEnderecoCliente
 
@@ -724,7 +725,7 @@ Public Class FrmCadastroConta
                     CarregarComboContasBancarias()
 
                     ' Limpar os campos de exibição do registro excluído
-                    CarregarNovaContaBancaria()
+                    IniciarNovoCadastro()
 
                     EMensagem.Msg("Conta bancária excluída com sucesso!", EMensagem.tipo_mensagem.INFORMACAO)
 
@@ -753,7 +754,7 @@ Public Class FrmCadastroConta
             sql.AppendFormat("FROM contas_bancarias ")
             sql.AppendFormat("WHERE numero = '" & numeroConta & "'")
 
-            Dim conta = _crud.ExibirUnico(Of EBLLConta)(sql.ToString(), Tipo_Banco.Generico)
+            Dim conta = _crud.ExibirUnico(Of EBLLCadContaBancaria)(sql.ToString(), Tipo_Banco.Generico)
 
             If conta IsNot Nothing Then
                 Return conta.codigo_cliente
@@ -882,13 +883,13 @@ Public Class FrmCadastroConta
             sql.AppendFormat("SELECT DISTINCT numero ")
             sql.AppendFormat("FROM contas_bancarias ")
 
-            Dim lst_numeros_contas = _crud.ExibirRegistros(Of EBLLConta)(sql.ToString(), Tipo_Banco.Generico)
+            Dim lst_numeros_contas = _crud.ExibirRegistros(Of EBLLCadContaBancaria)(sql.ToString(), Tipo_Banco.Generico)
 
             CmbNumeroConta.Items.Clear()
 
             If lst_numeros_contas.Count > 0 Then
 
-                For Each conta As EBLLConta In lst_numeros_contas
+                For Each conta As EBLLCadContaBancaria In lst_numeros_contas
                     CmbNumeroConta.Items.Add(conta.numero)
                     Debug.Print(conta.numero)
                 Next
@@ -903,7 +904,7 @@ Public Class FrmCadastroConta
         End Try
 
     End Sub
-    Private Sub ExcluirContaBancaria(ByRef conta As EBLLConta, ByRef cliente As EBLLCliente, ByRef endereco As EBLLEnderecoCliente)
+    Private Sub ExcluirContaBancaria(ByRef conta As EBLLCadContaBancaria, ByRef cliente As EBLLCliente, ByRef endereco As EBLLEnderecoCliente)
 
         Try
 
@@ -927,7 +928,7 @@ Public Class FrmCadastroConta
     ''' Retorna True se todos os dados foram encontrados, caso contrário, False.
     ''' </summary>
     ''' 
-    Private Function CarregarContaBancaria(ByRef conta As EBLLConta, ByRef cliente As EBLLCliente, ByRef endereco As EBLLEnderecoCliente) As Boolean
+    Private Function CarregarContaBancaria(ByRef conta As EBLLCadContaBancaria, ByRef cliente As EBLLCliente, ByRef endereco As EBLLEnderecoCliente) As Boolean
 
         Try
 
@@ -1008,7 +1009,7 @@ Public Class FrmCadastroConta
         Try
 
             Cursor = Cursors.WaitCursor
-            Dim obj As Object = _obterContas.Imprimir("codigo_cliente")
+            Dim obj As Object = _cadContasBancarias.Imprimir("codigo_cliente")
 
             If TypeOf obj Is String Then
                 EMensagem.Msg(obj.ToString, EMensagemBase.tipo_mensagem.AVISO)

@@ -1,4 +1,7 @@
-﻿Public Class ValidacoesCadastrais
+﻿Imports Globais
+Imports EcleticaBox
+
+Public Class ValidacoesCadastrais
     Public Function ValidarCpf(cpf As String)
         'Object Null Reference - Objeto não está instanciado, ou seja, o valor dele é NULL
         'NULL É DIFERENTE DE VAZIO!!!!!!!!!!!!!!!!

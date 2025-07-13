@@ -39,7 +39,7 @@ Public Class BLLEndereco
 
     End Function
 
-    Private Sub ExcluirEndereco(ByRef conta As EBLLConta, ByRef endereco As EBLLEnderecoCliente) Implements IBLLEndereco.ExcluirEndereco
+    Private Sub ExcluirEndereco(ByRef conta As EBLLCadContaBancaria, ByRef endereco As EBLLEnderecoCliente) Implements IBLLEndereco.ExcluirEndereco
 
         Dim entradas As New Dictionary(Of String, Object)
         Dim condicoes As New CrudGenerico.Filtro
@@ -53,7 +53,7 @@ Public Class BLLEndereco
 
     End Sub
 
-    Public Sub ExcluirDadosEndereco(ByRef conta As EBLLConta, ByRef endereco As EBLLEnderecoCliente)
+    Public Sub ExcluirDadosEndereco(ByRef conta As EBLLCadContaBancaria, ByRef endereco As EBLLEnderecoCliente)
 
         ExcluirEndereco(conta, endereco)
 
