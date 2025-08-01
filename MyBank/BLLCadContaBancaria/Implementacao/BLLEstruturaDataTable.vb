@@ -4,7 +4,6 @@
     Private Function GerarDataTableCadastroContasBancarias() As DataTable Implements IBLLEstruturaDataTable.GerarDataTableCadastroContasBancarias
 
         Try
-
             Dim dt As New DataTable("contas_bancarias")
 
             ' Contas bancárias

@@ -2,13 +2,13 @@
 Imports EcleticaBox
 Imports Globais
 Imports BLL.Implementacao
-Public Class BLLCliente
+Public Class BLLCadCliente
 
-    Implements IBLLCliente
+    Implements IBLLCadCliente
 
     Dim _crud As ICrudGenerico = New CrudGenerico
 
-    Private Function CarregarCliente(codigoCliente As ULong) As EBLLCliente Implements IBLLCliente.CarregarCliente
+    Private Function CarregarCliente(codigoCliente As ULong) As EBLLCliente Implements IBLLCadCliente.CarregarCliente
 
         Try
 
@@ -33,13 +33,13 @@ Public Class BLLCliente
 
     End Function
 
-    Public Function ExibirCliente(codigoCliente As ULong) As EBLLCliente
+    'Public Function ExibirCliente(codigoCliente As ULong) As EBLLCliente
 
-        Return CarregarCliente(codigoCliente)
+    '    Return CarregarCliente(codigoCliente)
 
-    End Function
+    'End Function
 
-    Private Sub ExcluirCliente(ByRef conta As EBLLCadContaBancaria, ByRef cliente As EBLLCliente) Implements IBLLCliente.ExcluirCliente
+    Private Sub ExcluirCliente(ByRef conta As EBLLContaBancaria, ByRef cliente As EBLLCliente) Implements IBLLCadCliente.ExcluirCliente
 
         Dim entradas As New Dictionary(Of String, Object)
         Dim condicoes As New CrudGenerico.Filtro
@@ -53,13 +53,13 @@ Public Class BLLCliente
 
     End Sub
 
-    Public Sub ExcluirDadosCliente(ByRef conta As EBLLCadContaBancaria, ByRef cliente As EBLLCliente)
+    'Public Sub ExcluirDadosCliente(ByRef conta As EBLLContaBancaria, ByRef cliente As EBLLCliente)
 
-        ExcluirCliente(conta, cliente)
+    '    ExcluirCliente(conta, cliente)
 
-    End Sub
+    'End Sub
 
-    Private Function InserirDadosCliente(cliente As EBLLCliente) Implements IBLLCliente.InserirDadosCliente
+    Private Function InserirDadosCliente(cliente As EBLLCliente) Implements IBLLCadCliente.InserirDadosCliente
 
         Try
 
@@ -90,10 +90,10 @@ Public Class BLLCliente
 
     End Function
 
-    Public Function GravarDadosCliente(cliente As EBLLCliente)
+    'Public Function GravarDadosCliente(cliente As EBLLCliente)
 
-        Return InserirDadosCliente(cliente)
+    '    Return InserirDadosCliente(cliente)
 
-    End Function
+    'End Function
 
 End Class

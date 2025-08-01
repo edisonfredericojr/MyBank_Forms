@@ -4,10 +4,10 @@ Public Class FrmDeposito
 
     'Passar/injetar objeto via propriedade
     'Public DadosConta As ContaBancaria
-    Dim _dadosConta As BLLLogicaContaBancaria
-    Dim _saldoConta As EBLLCadContaBancaria
+    Dim _dadosConta As BLLGeradorIDs
+    Dim _saldoConta As EBLLContaBancaria
 
-    Public Sub New(conta As BLLLogicaContaBancaria)
+    Public Sub New(conta As BLLGeradorIDs)
         ' This call is required by the designer.
         InitializeComponent()
 
@@ -34,9 +34,14 @@ Public Class FrmDeposito
 
     Private Sub FrmDeposito_Load(sender As Object, e As EventArgs) Handles MyBase.Load
 
-        ValidacoesForm.RemoverBotaoFechar(Me)
+        BLLValidacoesForm.RemoverBotaoFechar(Me)
 
-        LblVlrSaldo.Text = (_saldoConta.saldo.ToString("0.00"))
+        If _saldoConta Is Nothing Then
+
+            _saldoConta = New EBLLContaBancaria()
+            LblVlrSaldo.Text = _saldoConta.saldo.ToString("0.00")
+
+        End If
 
     End Sub
 

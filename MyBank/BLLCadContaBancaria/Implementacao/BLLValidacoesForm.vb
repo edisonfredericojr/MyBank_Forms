@@ -1,6 +1,6 @@
 ﻿Imports System.Runtime.InteropServices
 
-Public Class ValidacoesForm
+Public Class BLLValidacoesForm
     ' Importar as funções da user32.dll necessárias
 
     <DllImport("user32.dll")>

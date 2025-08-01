@@ -3,10 +3,10 @@ Public Class FrmSaque
 
     'Passar/injetar objeto via propriedade
     'Public DadosConta As ContaBancaria
-    Dim _conta As BLLLogicaContaBancaria
-    Dim _dadosConta As EBLLCadContaBancaria
+    Dim _conta As BLLGeradorIDs
+    Dim _dadosConta As EBLLContaBancaria
 
-    Public Sub New(conta As BLLLogicaContaBancaria)
+    Public Sub New(conta As BLLGeradorIDs)
         ' This call is required by the designer.
         InitializeComponent()
 
@@ -31,9 +31,13 @@ Public Class FrmSaque
 
     Private Sub FrmSaque_Load(sender As Object, e As EventArgs) Handles MyBase.Load
 
-        ValidacoesForm.RemoverBotaoFechar(Me)
+        BLLValidacoesForm.RemoverBotaoFechar(Me)
 
-        LblVlrSaldo.Text = (_dadosConta.saldo.ToString("0.00"))
+        If _dadosConta Is Nothing Then
+            _dadosConta = New EBLLContaBancaria
+
+            LblVlrSaldo.Text = _dadosConta.saldo.ToString("0.00")
+        End If
 
     End Sub
 
@@ -59,7 +63,7 @@ Public Class FrmSaque
         Else
 
             ' Realizar o saque
-            _conta.RealizarSaque(valorSaque, "Saque realizado")
+            _conta.RealizarSaque(valorSaque, "Saque realizado", "")
 
             ' Atualizar o saldo
             LblVlrSaldo.Text = _dadosConta.saldo.ToString("0.00")

@@ -5,17 +5,17 @@ Public Class BLLSaque
 
     Private _listaTransacoes As New List(Of EBLLSaque)
 
-    Public Sub RealizarSaque(quantia As Decimal, tipo As String)
+    Public Sub RealizarSaque(quantia As Decimal, tipo As String, obs As String)
 
         Try
 
-            Dim transacao As New EBLLSaque(quantia, "Debito", "")
+            Dim transacao As New EBLLSaque(quantia, "Debito")
             transacao.Data = Date.Now
 
             'Adiciona a transação à lista de transações
             _listaTransacoes.Add(transacao)
 
-            Dim _saldoConta As New EBLLCadContaBancaria
+            Dim _saldoConta As New EBLLContaBancaria
             _saldoConta.saldo -= quantia
 
         Catch ex As Exception

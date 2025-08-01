@@ -15,7 +15,7 @@ Public Class BLLDeposito
             'Adiciona a transação à lista de transações
             _listaTransacoes.Add(transacao)
 
-            Dim _saldoConta As New EBLLCadContaBancaria
+            Dim _saldoConta As New EBLLContaBancaria
             _saldoConta.saldo += quantia
 
         Catch ex As Exception

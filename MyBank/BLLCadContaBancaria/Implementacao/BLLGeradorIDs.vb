@@ -3,7 +3,7 @@ Imports System.Text
 Imports Globais
 Imports EcleticaBox
 
-Public Class BLLLogicaContaBancaria
+Public Class BLLGeradorIDs
 
     Public Property NumeroContaBancaria As String
     Private _codigoReferenciaAtual As String
@@ -137,7 +137,7 @@ Public Class BLLLogicaContaBancaria
 
     End Function
 
-    Public Sub RealizarDeposito(quantia As Decimal, note As String)
+    Public Sub RealizarDeposito(quantia As Decimal, note As String, Optional obs As String = Nothing)
 
         Try
 
@@ -147,7 +147,7 @@ Public Class BLLLogicaContaBancaria
             'Adiciona a transação à lista de transações
             _listaDepositos.Add(transacao)
 
-            Dim _saldoConta As New EBLLCadContaBancaria
+            Dim _saldoConta As New EBLLContaBancaria
             _saldoConta.saldo += quantia
 
         Catch ex As Exception
@@ -159,17 +159,17 @@ Public Class BLLLogicaContaBancaria
 
     End Sub
 
-    Public Sub RealizarSaque(quantia As Decimal, tipo As String)
+    Public Sub RealizarSaque(quantia As Decimal, tipo As String, Optional obs As String = Nothing)
 
         Try
 
-            Dim transacao As New EBLLSaque(quantia, "Debito", "")
+            Dim transacao As New EBLLSaque(quantia, "Debito")
             transacao.Data = Date.Now
 
             'Adiciona a transação à lista de transações
             _listaSaques.Add(transacao)
 
-            Dim _saldoConta As New EBLLCadContaBancaria
+            Dim _saldoConta As New EBLLContaBancaria
             _saldoConta.saldo -= quantia
 
         Catch ex As Exception

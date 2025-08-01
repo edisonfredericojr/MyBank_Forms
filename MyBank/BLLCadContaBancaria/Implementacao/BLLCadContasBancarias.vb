@@ -5,12 +5,28 @@ Imports BLL.Implementacao
 
 Public Class BLLCadContasBancarias
 
-    Implements IBLLConta
+    Implements IBLLCadContasBancarias
 
     Dim _crud As ICrudGenerico = New CrudGenerico
-    ReadOnly _geraDados As New BLLLogicaContaBancaria
+    ReadOnly _geraDados As New BLLGeradorIDs
 
-    Private Function ObterDadosContasBancarias() As List(Of EBLLContaBancaria) Implements IBLLConta.ObterDadosContasBancarias
+    Public Property NumeroContaBancaria As String
+    Private _codigoReferenciaAtual As String
+
+    Private _listaDepositos As New List(Of EBLLTransacaoBancaria)
+    Private _listaSaques As New List(Of EBLLSaque)
+    Private Shared _accountNumberSeed As New Random()
+    Private Shared _codigoCliente As Integer = 0
+    Private Shared _codigoEndereco As Integer = 0
+    Private Shared _codigoConta As Integer = 0
+
+    ReadOnly Property ListaTransacoes As List(Of EBLLTransacaoBancaria) Implements IBLLCadContasBancarias.ListaTransacoes
+        Get
+            Return _listaDepositos
+        End Get
+    End Property
+
+    Private Function ObterDadosContasBancarias() As List(Of EBLLConsultaContaDetalhada) Implements IBLLCadContasBancarias.ObterDadosContasBancarias
 
         Try
 
@@ -24,7 +40,7 @@ Public Class BLLCadContasBancarias
             sql.AppendFormat("INNER JOIN clientes cl ON cb.codigo_cliente = cl.codigo_cliente ")
             sql.AppendFormat("INNER JOIN enderecos_clientes ec ON cl.codigo_cliente = ec.codigo_cliente")
 
-            Return _crud.ExibirRegistros(Of EBLLContaBancaria)(sql.ToString(), Tipo_Banco.Generico)
+            Return _crud.ExibirRegistros(Of EBLLConsultaContaDetalhada)(sql.ToString(), Tipo_Banco.Generico)
 
         Catch ex As Exception
 
@@ -35,7 +51,7 @@ Public Class BLLCadContasBancarias
 
     End Function
 
-    Private Function CarregarNumeroConta(numeroConta As String) As EBLLCadContaBancaria Implements IBLLConta.CarregarNumeroConta
+    Private Function CarregarNumeroConta(numeroConta As String) As EBLLContaBancaria Implements IBLLCadContasBancarias.CarregarNumeroConta
 
         Try
 
@@ -44,7 +60,7 @@ Public Class BLLCadContasBancarias
             sql.AppendFormat("SELECT * ")
             sql.AppendFormat("FROM contas_bancarias ")
             sql.AppendFormat("WHERE numero = '{0}'", numeroConta)
-            Dim conta As EBLLCadContaBancaria = _crud.ExibirUnico(Of EBLLCadContaBancaria)(sql.ToString(), Tipo_Banco.Generico)
+            Dim conta As EBLLContaBancaria = _crud.ExibirUnico(Of EBLLContaBancaria)(sql.ToString(), Tipo_Banco.Generico)
 
             Return conta
 
@@ -59,17 +75,17 @@ Public Class BLLCadContasBancarias
 
     End Function
 
-    Public Function ExibirNumeroConta(numeroConta As String) As EBLLCadContaBancaria
+    'Public Function ExibirNumeroConta(numeroConta As String) As EBLLContaBancaria
 
-        Return CarregarNumeroConta(numeroConta)
+    '    Return CarregarNumeroConta(numeroConta)
 
-    End Function
+    'End Function
 
-    Private Function ObterNumeroConta(numeroConta As String) As EBLLCadContaBancaria Implements IBLLConta.ObterNumeroConta
+    Private Function ObterNumeroConta(numeroConta As String) As EBLLContaBancaria Implements IBLLCadContasBancarias.ObterNumeroConta
 
         Try
 
-            Dim conta As EBLLCadContaBancaria = Nothing
+            Dim conta As EBLLContaBancaria = Nothing
 
             If CarregarNumeroConta(numeroConta.ToString) IsNot Nothing Then
                 Return conta
@@ -86,7 +102,7 @@ Public Class BLLCadContasBancarias
 
     End Function
 
-    Private Sub ExcluirConta(ByRef conta As EBLLCadContaBancaria) Implements IBLLConta.ExcluirConta
+    Private Sub ExcluirConta(ByRef conta As EBLLContaBancaria) Implements IBLLCadContasBancarias.ExcluirConta
 
         Dim entradas As New Dictionary(Of String, Object)
         Dim condicoes As New CrudGenerico.Filtro
@@ -100,13 +116,13 @@ Public Class BLLCadContasBancarias
 
     End Sub
 
-    Public Sub ExcluirDadosConta(ByRef conta As EBLLCadContaBancaria)
+    'Public Sub ExcluirDadosConta(ByRef conta As EBLLContaBancaria)
 
-        ExcluirConta(conta)
+    '    ExcluirConta(conta)
 
-    End Sub
+    'End Sub
 
-    Private Function InserirDadosContaBancaria(conta As EBLLCadContaBancaria) Implements IBLLConta.InserirDadosContaBancaria
+    Private Function InserirDadosContaBancaria(conta As EBLLContaBancaria) Implements IBLLCadContasBancarias.InserirDadosContaBancaria
 
         Try
 
@@ -134,11 +150,237 @@ Public Class BLLCadContasBancarias
 
     End Function
 
-    Public Sub GravarDadosContaBancaria(conta As EBLLCadContaBancaria)
+    'Public Sub GravarDadosContaBancaria(conta As EBLLContaBancaria)
 
-        InserirDadosContaBancaria(conta)
+    '    InserirDadosContaBancaria(conta)
+
+    'End Sub
+
+    Public Function ListarNumerosContas() As List(Of String) Implements IBLLCadContasBancarias.ListarNumerosContas
+
+        Try
+
+            Dim sql As New StringBuilder()
+            sql.AppendLine("SELECT DISTINCT numero FROM contas_bancarias")
+
+            Dim lstContas = _crud.ExibirRegistros(Of EBLLContaBancaria)(sql.ToString(), Tipo_Banco.Generico)
+
+            ' Extrai apenas o número das contas para uma lista de string
+            Dim numeros As New List(Of String)
+
+            For Each conta In lstContas
+                numeros.Add(conta.numero)
+            Next
+
+            Return numeros
+
+        Catch ex As Exception
+
+            Dim num_erro As Integer = GravarErro(ex, Err.Number, My.Application.Info.AssemblyName)
+            EMensagemErro.Msg(ex, MontaMensagemErro(num_erro))
+
+        End Try
+
+    End Function
+
+    Public Function ObterCodigoClientePorNumeroConta(numeroConta As String) As ULong Implements IBLLCadContasBancarias.ObterCodigoClientePorNumeroConta
+
+        Try
+
+            Dim sql As New StringBuilder()
+            sql.AppendLine("SELECT codigo_cliente FROM contas_bancarias WHERE numero = '" & numeroConta & "'")
+
+            Dim conta = _crud.ExibirUnico(Of EBLLContaBancaria)(sql.ToString(), Tipo_Banco.Generico)
+
+            If conta IsNot Nothing Then
+                Return conta.codigo_cliente
+            Else
+                Return 0
+            End If
+
+        Catch ex As Exception
+
+            Dim num_erro As Integer = GravarErro(ex, Err.Number, My.Application.Info.AssemblyName)
+            EMensagemErro.Msg(ex, MontaMensagemErro(num_erro))
+            Return 0
+
+        End Try
+    End Function
+
+    '----------------------------------------------------------------------------------
+
+    Private Function GerarNumeroContaBancaria() As String Implements IBLLCadContasBancarias.GerarNumeroContaBancaria
+
+        Try
+
+            'Me.NumeroContaBancaria = CStr(_accountNumberSeed)
+            '_accountNumberSeed += 1
+            Dim geraNumero As Integer = _accountNumberSeed.Next(10000000, 999999999)
+            Me.NumeroContaBancaria = geraNumero.ToString
+
+            Return Me.NumeroContaBancaria
+
+        Catch ex As Exception
+
+            Dim num_erro As Integer = GravarErro(ex, Err.Number, My.Application.Info.AssemblyName)
+            EMensagemErro.Msg(ex, MontaMensagemErro(num_erro))
+
+            Return String.Empty
+
+        End Try
+
+    End Function
+
+    Private Function GerarCodigoCliente() As String Implements IBLLCadContasBancarias.GerarCodigoCliente
+
+        Try
+
+            Dim sql As New StringBuilder()
+            sql.AppendFormat("SELECT MAX(codigo_cliente) FROM clientes")
+
+            Dim entradas As New Dictionary(Of String, Object)
+
+            Dim row_clientes As DataRow = _crud.ExecutaConsulta(sql.ToString(), Tipo_Banco.Generico, False, True)
+
+            If row_clientes IsNot Nothing AndAlso Not IsDBNull(row_clientes(0)) Then
+                Return (CInt(row_clientes(0)) + 1).ToString() ' Gera código sequencial
+            End If
+
+            Return "1" ' Início da sequência se não houver registros
+
+        Catch ex As Exception
+
+            Dim num_erro As Integer = GravarErro(ex, Err.Number, My.Application.Info.AssemblyName)
+            EMensagemErro.Msg(ex, MontaMensagemErro(num_erro))
+
+            Return False
+
+        End Try
+
+        '_codigoCliente += 1
+        'Return _codigoCliente.ToString()
+
+    End Function
+
+    Private Function GerarCodigoEndereco() As String Implements IBLLCadContasBancarias.GerarCodigoEndereco
+
+        Try
+
+            Dim sql As New StringBuilder()
+            sql.Append("SELECT MAX(codigo_endereco) FROM enderecos_clientes")
+
+            Dim row_endereco As DataRow = _crud.ExecutaConsulta(sql.ToString(), Tipo_Banco.Generico, False, True)
+
+            If row_endereco IsNot Nothing AndAlso Not IsDBNull(row_endereco(0)) Then
+                Return (CInt(row_endereco(0)) + 1).ToString() ' Gera código sequencial
+            End If
+
+            Return "1"
+
+        Catch ex As Exception
+
+            Dim num_erro As Integer = GravarErro(ex, Err.Number, My.Application.Info.AssemblyName)
+            EMensagemErro.Msg(ex, MontaMensagemErro(num_erro))
+
+            Return False
+
+        End Try
+
+        '_codigoEndereco += 1
+        'Return _codigoEndereco.ToString()
+
+    End Function
+
+    Private Function GerarCodigoConta() As String Implements IBLLCadContasBancarias.GerarCodigoConta
+
+        Try
+
+            Dim sql As New StringBuilder()
+            sql.Append("SELECT MAX(codigo_conta) FROM contas_bancarias")
+
+            Dim row_contas As DataRow = _crud.ExecutaConsulta(sql.ToString(), Tipo_Banco.Generico, False, True)
+
+            If row_contas IsNot Nothing AndAlso Not IsDBNull(row_contas(0)) Then
+                Return (CInt(row_contas(0)) + 1).ToString() ' Gera código sequencial
+            End If
+
+            Return "1"
+
+        Catch ex As Exception
+
+            Dim num_erro As Integer = GravarErro(ex, Err.Number, My.Application.Info.AssemblyName)
+            EMensagemErro.Msg(ex, MontaMensagemErro(num_erro))
+
+            Return False
+
+        End Try
+
+        '_codigoConta += 1
+        'Return _codigoConta.ToString()
+
+    End Function
+
+    Public Sub RealizarDeposito(quantia As Decimal, note As String)
+
+        Try
+
+            Dim transacao As New EBLLTransacaoBancaria(quantia, "Credito", "")
+            transacao.Data = Date.Now
+
+            'Adiciona a transação à lista de transações
+            _listaDepositos.Add(transacao)
+
+            Dim _saldoConta As New EBLLContaBancaria
+            _saldoConta.saldo += quantia
+
+        Catch ex As Exception
+
+            Dim num_erro As Integer = GravarErro(ex, Err.Number, My.Application.Info.AssemblyName)
+            EMensagemErro.Msg(ex, MontaMensagemErro(num_erro))
+
+        End Try
 
     End Sub
+
+    Public Sub RealizarSaque(quantia As Decimal, tipo As String, obs As String)
+
+        Try
+
+            Dim transacao As New EBLLSaque(quantia, "Debito")
+            transacao.Data = Date.Now
+
+            'Adiciona a transação à lista de transações
+            _listaSaques.Add(transacao)
+
+            Dim _saldoConta As New EBLLContaBancaria
+            _saldoConta.saldo -= quantia
+
+        Catch ex As Exception
+
+            Dim num_erro As Integer = GravarErro(ex, Err.Number, My.Application.Info.AssemblyName)
+            EMensagemErro.Msg(ex, MontaMensagemErro(num_erro))
+
+        End Try
+
+    End Sub
+
+    'Public Function ObterCodigoConta()
+    '    Return GerarCodigoConta()
+    'End Function
+
+    'Public Function ObterCodigoCliente()
+    '    Return GerarCodigoCliente()
+    'End Function
+
+    'Public Function ObterCodigoEndereco()
+    '    Return GerarCodigoEndereco()
+    'End Function
+
+    'Public Function ObterNumeroContaBancaria()
+    '    Return GerarNumeroContaBancaria()
+    'End Function
+
+    '-------------------------------------------------------------------------------
 
     'Private Function ObterTodasContas() As List(Of EBLLConta)
 
@@ -191,7 +433,7 @@ Public Class BLLCadContasBancarias
 
     'End Function
 
-    Public Function Imprimir(ordenar_por As String) As Object Implements IBLLConta.Imprimir
+    Public Function Imprimir(ordenar_por As String) As Object Implements IBLLCadContasBancarias.Imprimir
 
         Try
 

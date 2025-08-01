@@ -3,13 +3,13 @@ Imports EcleticaBox
 Imports Globais
 Imports BLL.Implementacao
 
-Public Class BLLEndereco
+Public Class BLLCadEndereco
 
-    Implements IBLLEndereco
+    Implements IBLLCadEndereco
 
     ReadOnly _crud As ICrudGenerico = New CrudGenerico
 
-    Private Function CarregarEnderecoCliente(codigoCliente As ULong) As EBLLEnderecoCliente Implements IBLLEndereco.CarregarEnderecoCliente
+    Private Function CarregarEnderecoCliente(codigoCliente As ULong) As EBLLEnderecoCliente Implements IBLLCadEndereco.CarregarEnderecoCliente
 
         Try
 
@@ -33,13 +33,13 @@ Public Class BLLEndereco
 
     End Function
 
-    Public Function ExibirEndereco(codigoCliente As ULong) As EBLLEnderecoCliente
+    'Public Function ExibirEndereco(codigoCliente As ULong) As EBLLEnderecoCliente
 
-        Return CarregarEnderecoCliente(codigoCliente)
+    '    Return CarregarEnderecoCliente(codigoCliente)
 
-    End Function
+    'End Function
 
-    Private Sub ExcluirEndereco(ByRef conta As EBLLCadContaBancaria, ByRef endereco As EBLLEnderecoCliente) Implements IBLLEndereco.ExcluirEndereco
+    Private Sub ExcluirEndereco(ByRef conta As EBLLContaBancaria, ByRef endereco As EBLLEnderecoCliente) Implements IBLLCadEndereco.ExcluirEndereco
 
         Dim entradas As New Dictionary(Of String, Object)
         Dim condicoes As New CrudGenerico.Filtro
@@ -53,13 +53,13 @@ Public Class BLLEndereco
 
     End Sub
 
-    Public Sub ExcluirDadosEndereco(ByRef conta As EBLLCadContaBancaria, ByRef endereco As EBLLEnderecoCliente)
+    'Public Sub ExcluirDadosEndereco(ByRef conta As EBLLContaBancaria, ByRef endereco As EBLLEnderecoCliente)
 
-        ExcluirEndereco(conta, endereco)
+    '    ExcluirEndereco(conta, endereco)
 
-    End Sub
+    'End Sub
 
-    Private Function InserirDadosEndereco(endereco As EBLLEnderecoCliente) Implements IBLLEndereco.InserirDadosEndereco
+    Private Function InserirDadosEndereco(endereco As EBLLEnderecoCliente) Implements IBLLCadEndereco.InserirDadosEndereco
 
         Try
 
@@ -91,10 +91,10 @@ Public Class BLLEndereco
 
     End Function
 
-    Public Sub GravarDadosEndereco(endereco As EBLLEnderecoCliente)
+    'Public Sub GravarDadosEndereco(endereco As EBLLEnderecoCliente)
 
-        InserirDadosEndereco(endereco)
+    '    InserirDadosEndereco(endereco)
 
-    End Sub
+    'End Sub
 
 End Class
