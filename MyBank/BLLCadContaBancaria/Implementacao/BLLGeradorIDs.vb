@@ -9,14 +9,18 @@ Public Class BLLGeradorIDs
     Private _codigoReferenciaAtual As String
     Dim _crud As ICrudGenerico = New CrudGenerico
 
-    Public ReadOnly Property ListaTransacoes As List(Of EBLLTransacaoBancaria)
-        Get
-            Return _listaDepositos
-        End Get
-    End Property
+' LEGADO: preservado para estudo; substituído por IBLLMovimentacao.
+'     Public ReadOnly Property ListaTransacoes As List(Of EBLLTransacaoBancaria)
+'         Get
+'             Return _listaDepositos
+'         End Get
+'     End Property
 
-    Private _listaDepositos As New List(Of EBLLTransacaoBancaria)
-    Private _listaSaques As New List(Of EBLLSaque)
+
+' LEGADO: preservado para estudo; substituído por IBLLMovimentacao.
+'     Private _listaDepositos As New List(Of EBLLTransacaoBancaria)
+' LEGADO: preservado para estudo; substituído por IBLLMovimentacao.
+'     Private _listaSaques As New List(Of EBLLSaque)
     Private Shared _accountNumberSeed As New Random()
     Private Shared _codigoCliente As Integer = 0
     Private Shared _codigoEndereco As Integer = 0
@@ -137,49 +141,53 @@ Public Class BLLGeradorIDs
 
     End Function
 
-    Public Sub RealizarDeposito(quantia As Decimal, note As String, Optional obs As String = Nothing)
+' LEGADO: preservado para estudo; substituído por IBLLMovimentacao.
+'     Public Sub RealizarDeposito(quantia As Decimal, note As String, Optional obs As String = Nothing)
+' 
+'         Try
+' 
+'             Dim transacao As New EBLLTransacaoBancaria(quantia, "Credito", "")
+'             transacao.Data = Date.Now
+' 
+'             'Adiciona a transação à lista de transações
+'             _listaDepositos.Add(transacao)
+' 
+'             Dim _saldoConta As New EBLLContaBancaria
+'             _saldoConta.saldo += quantia
+' 
+'         Catch ex As Exception
+' 
+'             Dim num_erro As Integer = GravarErro(ex, Err.Number, My.Application.Info.AssemblyName)
+'             EMensagemErro.Msg(ex, MontaMensagemErro(num_erro))
+' 
+'         End Try
+' 
+'     End Sub
 
-        Try
 
-            Dim transacao As New EBLLTransacaoBancaria(quantia, "Credito", "")
-            transacao.Data = Date.Now
+' LEGADO: preservado para estudo; substituído por IBLLMovimentacao.
+'     Public Sub RealizarSaque(quantia As Decimal, tipo As String, Optional obs As String = Nothing)
+' 
+'         Try
+' 
+'             Dim transacao As New EBLLSaque(quantia, "Debito")
+'             transacao.Data = Date.Now
+' 
+'             'Adiciona a transação à lista de transações
+'             _listaSaques.Add(transacao)
+' 
+'             Dim _saldoConta As New EBLLContaBancaria
+'             _saldoConta.saldo -= quantia
+' 
+'         Catch ex As Exception
+' 
+'             Dim num_erro As Integer = GravarErro(ex, Err.Number, My.Application.Info.AssemblyName)
+'             EMensagemErro.Msg(ex, MontaMensagemErro(num_erro))
+' 
+'         End Try
+' 
+'     End Sub
 
-            'Adiciona a transação à lista de transações
-            _listaDepositos.Add(transacao)
-
-            Dim _saldoConta As New EBLLContaBancaria
-            _saldoConta.saldo += quantia
-
-        Catch ex As Exception
-
-            Dim num_erro As Integer = GravarErro(ex, Err.Number, My.Application.Info.AssemblyName)
-            EMensagemErro.Msg(ex, MontaMensagemErro(num_erro))
-
-        End Try
-
-    End Sub
-
-    Public Sub RealizarSaque(quantia As Decimal, tipo As String, Optional obs As String = Nothing)
-
-        Try
-
-            Dim transacao As New EBLLSaque(quantia, "Debito")
-            transacao.Data = Date.Now
-
-            'Adiciona a transação à lista de transações
-            _listaSaques.Add(transacao)
-
-            Dim _saldoConta As New EBLLContaBancaria
-            _saldoConta.saldo -= quantia
-
-        Catch ex As Exception
-
-            Dim num_erro As Integer = GravarErro(ex, Err.Number, My.Application.Info.AssemblyName)
-            EMensagemErro.Msg(ex, MontaMensagemErro(num_erro))
-
-        End Try
-
-    End Sub
 
     Public Function ObterCodigoConta()
         Return GerarCodigoConta()

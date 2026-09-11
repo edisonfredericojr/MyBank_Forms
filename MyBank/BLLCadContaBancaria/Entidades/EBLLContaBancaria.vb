@@ -2,7 +2,7 @@
 
     'Parametros da conta bancária
 
-    Public Property codigo_conta As UInt32 = 0
+    Public Property codigo_conta As Integer = 0
     Public Property codigo_cliente As UInt32 = 0
     Public Property numero As String
     Public Property tipo As String = String.Empty

@@ -6,4 +6,6 @@
 
     'O QUE E INTERFACE? :  CONTRATO / PROTOCOLO
 
+    Sub AtualizarCadastro(dados As EBLLCliente)
+    Function CarregarPorCpf(cpf As String) As EBLLCliente
 End Interface

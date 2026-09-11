@@ -27,7 +27,7 @@
     <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022</NoWarn>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-    <PlatformTarget>AnyCPU</PlatformTarget>
+    <PlatformTarget>x86</PlatformTarget>
     <DebugType>pdbonly</DebugType>
     <DefineDebug>false</DefineDebug>
     <DefineTrace>true</DefineTrace>
@@ -99,11 +99,15 @@
     <Import Include="System.Threading.Tasks" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Entidades\EBLLDeposito.vb" />
-    <Compile Include="Entidades\EBLLTransacaoBancaria.vb" />
-    <Compile Include="Entidades\EBLLSaque.vb" />
-    <Compile Include="Implementacao\BLLDeposito.vb" />
-    <Compile Include="Implementacao\BLLSaque.vb" />
+    <Compile Include="Entidades\EBLLMovimentacao.vb" />
+    <Compile Include="Interfaces\IBLLMovimentacao.vb" />
+    <None Include="Interfaces\IPersistenciaMovimentacao.vb" />
+    <Compile Include="Implementacao\BLLMovimentacao.vb" />
+    <None Include="Entidades\EBLLDeposito.vb" />
+    <None Include="Entidades\EBLLTransacaoBancaria.vb" />
+    <None Include="Entidades\EBLLSaque.vb" />
+    <None Include="Implementacao\BLLDeposito.vb" />
+    <None Include="Implementacao\BLLSaque.vb" />
     <Compile Include="Entidades\EBLLCliente.vb" />
     <Compile Include="Entidades\EBLLContaBancaria.vb" />
     <Compile Include="Entidades\EBLLConsultaContaDetalhada.vb" />

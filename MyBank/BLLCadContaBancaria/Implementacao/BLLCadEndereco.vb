@@ -76,7 +76,7 @@ Public Class BLLCadEndereco
                 {"estado", endereco.estado}
             }
 
-            _crud.Inserir(entradas, "enderecos_clientes", Tipo_Banco.Generico)
+            If Not CBool(_crud.Inserir(entradas, "enderecos_clientes", Tipo_Banco.Generico)) Then Return False
 
             Return True
 
@@ -96,5 +96,25 @@ Public Class BLLCadEndereco
     '    InserirDadosEndereco(endereco)
 
     'End Sub
+
+    ' Atualiza apenas os campos cadastrais; saldo não pertence a este método.
+    Private Sub AtualizarCadastro(dados As EBLLEnderecoCliente) Implements IBLLCadEndereco.AtualizarCadastro
+        If dados Is Nothing OrElse dados.codigo_cliente <= 0 Then Throw New ArgumentException("Cadastro não selecionado.")
+        Dim entradas As New Dictionary(Of String, Object) From {
+            {"cep", dados.cep},
+            {"endereco", dados.endereco},
+            {"numero", dados.numero},
+            {"complemento", dados.complemento},
+            {"referencia", dados.referencia},
+            {"bairro", dados.bairro},
+            {"cidade", dados.cidade},
+            {"estado", dados.estado}
+        }
+        Dim condicoes As New CrudGenerico.Filtro
+        condicoes.AddCondicao("codigo_cliente = {0}", dados.codigo_cliente)
+        If Not _crud.Atualizar(entradas, "enderecos_clientes", Tipo_Banco.Generico, condicoes) Then
+            Throw New InvalidOperationException("Não foi possível atualizar o cadastro: enderecos_clientes.")
+        End If
+    End Sub
 
 End Class

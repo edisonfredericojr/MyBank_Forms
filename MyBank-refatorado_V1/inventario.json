@@ -1,0 +1,207 @@
+[
+  {
+    "arquivo": "MyBank/ApplicationEvents.vb",
+    "linhas": 29,
+    "sha256": "0a8c38b4a9e183cc5069f1773b7e8e8eee3680c5eac33fbd677f87c4b7dd1c40"
+  },
+  {
+    "arquivo": "MyBank/CadContasBancarias.vb",
+    "linhas": 159,
+    "sha256": "e49883c5278ae8bd35a4c42b1a64435eb9af683f80e77c3309b5a2344140da84"
+  },
+  {
+    "arquivo": "MyBank/FrmCadastroConta.designer.vb",
+    "linhas": 1303,
+    "sha256": "732ebeeb825155650bc88e2c5d0898dce4ff0606b0c949d56f81adc10a1fa132"
+  },
+  {
+    "arquivo": "MyBank/FrmCadastroConta.vb",
+    "linhas": 1047,
+    "sha256": "d9a1a3fcc881c18156ebd198bdbd517aa6c0fd9115820af679ae172295b533e8"
+  },
+  {
+    "arquivo": "MyBank/FrmDeposito.Designer.vb",
+    "linhas": 202,
+    "sha256": "ea7a73a21d339af1a45dc765ebdfe1d31e6c5a151e0c9536c93c8cbe30b41ea9"
+  },
+  {
+    "arquivo": "MyBank/FrmDeposito.vb",
+    "linhas": 198,
+    "sha256": "3339a84710ad530fa6b6e1c0fd75d5f51dd8ff7c2259ad87384941900ac8d613"
+  },
+  {
+    "arquivo": "MyBank/FrmSaque.Designer.vb",
+    "linhas": 200,
+    "sha256": "e4e63400d2363a8fbcf5b562af9f302052e34fe6d4495b22e72363cc507d3c59"
+  },
+  {
+    "arquivo": "MyBank/FrmSaque.vb",
+    "linhas": 202,
+    "sha256": "52668850a4c307d12df1d752e77f615a67715adb8c793192865843a246b70d5c"
+  },
+  {
+    "arquivo": "BLLCadContaBancaria/Entidades/EBLLCliente.vb",
+    "linhas": 14,
+    "sha256": "c342c6066c90a8ed20709e11c79f37252f1afc36c570c22a0d5a0579929282a0"
+  },
+  {
+    "arquivo": "BLLCadContaBancaria/Entidades/EBLLConsultaContaDetalhada.vb",
+    "linhas": 22,
+    "sha256": "05d02528e1903e4c41720d627755d5d85a73acea4eed3973ea276a2753a18f2b"
+  },
+  {
+    "arquivo": "BLLCadContaBancaria/Entidades/EBLLContaBancaria.vb",
+    "linhas": 13,
+    "sha256": "6aac8810c05ff6492537ae6a20169da2971ad4928d44a4518d9538dd65c3819d"
+  },
+  {
+    "arquivo": "BLLCadContaBancaria/Entidades/EBLLDeposito.vb",
+    "linhas": 11,
+    "sha256": "8b6420fcdc4cdf7dba3e609d3a7bf1ae1ece12c4f8da91278ff79cffc6eb79f3"
+  },
+  {
+    "arquivo": "BLLCadContaBancaria/Entidades/EBLLEnderecoCliente.vb",
+    "linhas": 15,
+    "sha256": "bbd6d7a1f6ac486c56171302a90c9b420288d842b4373fc24b02b64ee59cea3c"
+  },
+  {
+    "arquivo": "BLLCadContaBancaria/Entidades/EBLLMovimentacao.vb",
+    "linhas": 16,
+    "sha256": "cb2c800b2cd39387cf9fee43b057b576b255aec528195e7e12fb30789db5891a"
+  },
+  {
+    "arquivo": "BLLCadContaBancaria/Entidades/EBLLSaque.vb",
+    "linhas": 11,
+    "sha256": "c0c7633ad2a1b9e10180c712f1fe168ea14ef775c475249fc68db3eeb8357245"
+  },
+  {
+    "arquivo": "BLLCadContaBancaria/Entidades/EBLLTransacaoBancaria.vb",
+    "linhas": 27,
+    "sha256": "d6bd81a5e928f3835a5f482e30fd556d19c40baa9df3e76d0440d80e98461932"
+  },
+  {
+    "arquivo": "BLLCadContaBancaria/Implementacao/BLLCadCliente.vb",
+    "linhas": 125,
+    "sha256": "77a0b0e267caf45ada735ad3c479010a8293c7762d0d154028d733e4fbdf27db"
+  },
+  {
+    "arquivo": "BLLCadContaBancaria/Implementacao/BLLCadContasBancarias.vb",
+    "linhas": 583,
+    "sha256": "dc3b1cc61e1d1574f44f76ee90e36caec512ddd49f34bc6a40dc8eb264cdcb71"
+  },
+  {
+    "arquivo": "BLLCadContaBancaria/Implementacao/BLLCadEndereco.vb",
+    "linhas": 120,
+    "sha256": "c25f5ee3d6a24513de0c18152b494d8046aa4f56229f2a30f32e77e8efdfe5b4"
+  },
+  {
+    "arquivo": "BLLCadContaBancaria/Implementacao/BLLDeposito.vb",
+    "linhas": 31,
+    "sha256": "613f945c95ccd013e3be7077cb35a0da0935b28851e0c0d36bb3af33363857df"
+  },
+  {
+    "arquivo": "BLLCadContaBancaria/Implementacao/BLLEstruturaDataTable.vb",
+    "linhas": 129,
+    "sha256": "f718daead97d93eb873f65b21da0006d069c1864a30b93c619408e886a59249f"
+  },
+  {
+    "arquivo": "BLLCadContaBancaria/Implementacao/BLLGeradorIDs.vb",
+    "linhas": 209,
+    "sha256": "6596604e1ffa886f5453a9b91ae84ed6a5b4fa8d941351d10cf84af264ac6ec3"
+  },
+  {
+    "arquivo": "BLLCadContaBancaria/Implementacao/BLLMovimentacao.vb",
+    "linhas": 68,
+    "sha256": "f420afdaa4b538d569c3fd588ddacc4c384b6acac609973d46d6bb74f20e7bdf"
+  },
+  {
+    "arquivo": "BLLCadContaBancaria/Implementacao/BLLSaque.vb",
+    "linhas": 31,
+    "sha256": "b01fa3437ec491755773ed634b63fe201f3d05da400331aed560453d7e138d72"
+  },
+  {
+    "arquivo": "BLLCadContaBancaria/Implementacao/BLLValidacoesCadastrais.vb",
+    "linhas": 217,
+    "sha256": "d32c79ce5e82815e4ac4f1a2626068b0dd453b7a910116e795f8f4cfb031d073"
+  },
+  {
+    "arquivo": "BLLCadContaBancaria/Implementacao/BLLValidacoesForm.vb",
+    "linhas": 33,
+    "sha256": "3a94af4ecd4285ec3263db8ca39beaf98c026b67e32db39760261819ee40af7e"
+  },
+  {
+    "arquivo": "BLLCadContaBancaria/Interfaces/IBLLCadCliente.vb",
+    "linhas": 11,
+    "sha256": "755d0045aee9484bec4db65bab2f676083dcbe23c3e50961fc01de4d9f368e10"
+  },
+  {
+    "arquivo": "BLLCadContaBancaria/Interfaces/IBLLCadContasBancarias.vb",
+    "linhas": 20,
+    "sha256": "30630d81882281f220485b2eadbdab1e3ddd3999d9266bc5fb4d9ed298e34297"
+  },
+  {
+    "arquivo": "BLLCadContaBancaria/Interfaces/IBLLCadEndereco.vb",
+    "linhas": 8,
+    "sha256": "9aef0c07b254f246e86200bb87da01157a9f565f3d28bc79cbcbc5c9f30916e7"
+  },
+  {
+    "arquivo": "BLLCadContaBancaria/Interfaces/IBLLEstruturaDataTable.vb",
+    "linhas": 7,
+    "sha256": "86ddb60f0ed3c37bcff9f0ea66f799c6f1373e4582b77e0bf8105b3391a0047e"
+  },
+  {
+    "arquivo": "BLLCadContaBancaria/Interfaces/IBLLMovimentacao.vb",
+    "linhas": 7,
+    "sha256": "0755ee4c405927d8f8ff7c11badd5c6bad5e57e15c612ea2e2af13734e085b6a"
+  },
+  {
+    "arquivo": "BLLCadContaBancaria/Interfaces/IPersistenciaMovimentacao.vb",
+    "linhas": 10,
+    "sha256": "85119869604562fa260bd832faa029e534682ad8fa163590273f08c7642c76f7"
+  },
+  {
+    "arquivo": "BLLCadContaBancaria/My Project/Application.Designer.vb",
+    "linhas": 13,
+    "sha256": "043ae3ae093cdf8b175cdd82a0352c6198000def6a344c389e5fd0bb2985c7f3"
+  },
+  {
+    "arquivo": "BLLCadContaBancaria/My Project/AssemblyInfo.vb",
+    "linhas": 35,
+    "sha256": "4a7b00737eac607fa483fad81ae31d95eb14e4d8700458bd1ee2d81b29dbed14"
+  },
+  {
+    "arquivo": "BLLCadContaBancaria/My Project/Resources.Designer.vb",
+    "linhas": 63,
+    "sha256": "eff4b3b37061546ea48025667e01f223a089900ef6bc259066e47ce96ca4ffd7"
+  },
+  {
+    "arquivo": "BLLCadContaBancaria/My Project/Settings.Designer.vb",
+    "linhas": 73,
+    "sha256": "ac68bcbf313d83fef2d00d1d33eacbf69a4a5516dcf30a3c29eeb20bf98029cb"
+  },
+  {
+    "arquivo": "MyBank/My Project/Application.Designer.vb",
+    "linhas": 44,
+    "sha256": "a24dfe31baec2a2dc1ca3b1e027ee042bb6059aef41c65ae0c088b627f93aab1"
+  },
+  {
+    "arquivo": "MyBank/My Project/AssemblyInfo.vb",
+    "linhas": 34,
+    "sha256": "008559e33c5ef1202d648bc0c4ffd657f2956b0476326e65d2796bd6e98472e9"
+  },
+  {
+    "arquivo": "MyBank/My Project/Resources.Designer.vb",
+    "linhas": 73,
+    "sha256": "6ea769556924449179d61eed9d3b527098f6c4818a18dd660de10ac041fef80d"
+  },
+  {
+    "arquivo": "MyBank/My Project/Settings.Designer.vb",
+    "linhas": 73,
+    "sha256": "f165a07bd395ab8b3ea1e5c312f2f0a56a5cae0e96122573535808d4f5a830f9"
+  },
+  {
+    "arquivo": "MyBank/System/Runtime/Intrinsics.vb",
+    "linhas": 4,
+    "sha256": "05dc776d5abfbfea93af79686e0003ea84e29aa707e84f2f8951a5077a58dbd9"
+  }
+]

@@ -2,7 +2,7 @@
     Inherits EBLLCliente
 
     ' Propriedades da conta bancária
-    Public Property codigo_conta As UInt32 = 0
+    Public Property codigo_conta As Integer = 0
     Public Property numero As String = String.Empty
     Public Property tipo As String = String.Empty
     Public Property agencia As String = String.Empty

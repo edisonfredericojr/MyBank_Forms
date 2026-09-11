@@ -13,18 +13,22 @@ Public Class BLLCadContasBancarias
     Public Property NumeroContaBancaria As String
     Private _codigoReferenciaAtual As String
 
-    Private _listaDepositos As New List(Of EBLLTransacaoBancaria)
-    Private _listaSaques As New List(Of EBLLSaque)
+' LEGADO: preservado para estudo; substituído por IBLLMovimentacao.
+'     Private _listaDepositos As New List(Of EBLLTransacaoBancaria)
+' LEGADO: preservado para estudo; substituído por IBLLMovimentacao.
+'     Private _listaSaques As New List(Of EBLLSaque)
     Private Shared _accountNumberSeed As New Random()
     Private Shared _codigoCliente As Integer = 0
     Private Shared _codigoEndereco As Integer = 0
     Private Shared _codigoConta As Integer = 0
 
-    ReadOnly Property ListaTransacoes As List(Of EBLLTransacaoBancaria) Implements IBLLCadContasBancarias.ListaTransacoes
-        Get
-            Return _listaDepositos
-        End Get
-    End Property
+' LEGADO: preservado para estudo; substituído por IBLLMovimentacao.
+'     ReadOnly Property ListaTransacoes As List(Of EBLLTransacaoBancaria) Implements IBLLCadContasBancarias.ListaTransacoes
+'         Get
+'             Return _listaDepositos
+'         End Get
+'     End Property
+
 
     Private Function ObterDadosContasBancarias() As List(Of EBLLConsultaContaDetalhada) Implements IBLLCadContasBancarias.ObterDadosContasBancarias
 
@@ -46,6 +50,7 @@ Public Class BLLCadContasBancarias
 
             Dim num_erro As Integer = GravarErro(ex, Err.Number, My.Application.Info.AssemblyName)
             EMensagemErro.Msg(ex, MontaMensagemErro(num_erro))
+            Throw
 
         End Try
 
@@ -85,18 +90,13 @@ Public Class BLLCadContasBancarias
 
         Try
 
-            Dim conta As EBLLContaBancaria = Nothing
-
-            If CarregarNumeroConta(numeroConta.ToString) IsNot Nothing Then
-                Return conta
-            Else
-                Return Nothing
-            End If
+            Return CarregarNumeroConta(numeroConta)
 
         Catch ex As Exception
 
             Dim num_erro As Integer = GravarErro(ex, Err.Number, My.Application.Info.AssemblyName)
             EMensagemErro.Msg(ex, MontaMensagemErro(num_erro))
+            Throw
 
         End Try
 
@@ -133,9 +133,10 @@ Public Class BLLCadContasBancarias
             entradas.Add("numero", conta.numero)
             entradas.Add("tipo", conta.tipo)
             entradas.Add("agencia", conta.agencia)
-            entradas.Add("saldo", conta.saldo)
+            ' Toda conta nasce com saldo zero; créditos usam IBLLMovimentacao.
+            entradas.Add("saldo", 0D)
 
-            _crud.Inserir(entradas, "contas_bancarias", Tipo_Banco.Generico)
+            If Not CBool(_crud.Inserir(entradas, "contas_bancarias", Tipo_Banco.Generico)) Then Return False
 
             Return True
 
@@ -178,6 +179,7 @@ Public Class BLLCadContasBancarias
 
             Dim num_erro As Integer = GravarErro(ex, Err.Number, My.Application.Info.AssemblyName)
             EMensagemErro.Msg(ex, MontaMensagemErro(num_erro))
+            Throw
 
         End Try
 
@@ -320,49 +322,53 @@ Public Class BLLCadContasBancarias
 
     End Function
 
-    Public Sub RealizarDeposito(quantia As Decimal, note As String)
+' LEGADO: preservado para estudo; substituído por IBLLMovimentacao.
+'     Public Sub RealizarDeposito(quantia As Decimal, note As String)
+' 
+'         Try
+' 
+'             Dim transacao As New EBLLTransacaoBancaria(quantia, "Credito", "")
+'             transacao.Data = Date.Now
+' 
+'             'Adiciona a transação à lista de transações
+'             _listaDepositos.Add(transacao)
+' 
+'             Dim _saldoConta As New EBLLContaBancaria
+'             _saldoConta.saldo += quantia
+' 
+'         Catch ex As Exception
+' 
+'             Dim num_erro As Integer = GravarErro(ex, Err.Number, My.Application.Info.AssemblyName)
+'             EMensagemErro.Msg(ex, MontaMensagemErro(num_erro))
+' 
+'         End Try
+' 
+'     End Sub
 
-        Try
 
-            Dim transacao As New EBLLTransacaoBancaria(quantia, "Credito", "")
-            transacao.Data = Date.Now
+' LEGADO: preservado para estudo; substituído por IBLLMovimentacao.
+'     Public Sub RealizarSaque(quantia As Decimal, tipo As String, obs As String)
+' 
+'         Try
+' 
+'             Dim transacao As New EBLLSaque(quantia, "Debito")
+'             transacao.Data = Date.Now
+' 
+'             'Adiciona a transação à lista de transações
+'             _listaSaques.Add(transacao)
+' 
+'             Dim _saldoConta As New EBLLContaBancaria
+'             _saldoConta.saldo -= quantia
+' 
+'         Catch ex As Exception
+' 
+'             Dim num_erro As Integer = GravarErro(ex, Err.Number, My.Application.Info.AssemblyName)
+'             EMensagemErro.Msg(ex, MontaMensagemErro(num_erro))
+' 
+'         End Try
+' 
+'     End Sub
 
-            'Adiciona a transação à lista de transações
-            _listaDepositos.Add(transacao)
-
-            Dim _saldoConta As New EBLLContaBancaria
-            _saldoConta.saldo += quantia
-
-        Catch ex As Exception
-
-            Dim num_erro As Integer = GravarErro(ex, Err.Number, My.Application.Info.AssemblyName)
-            EMensagemErro.Msg(ex, MontaMensagemErro(num_erro))
-
-        End Try
-
-    End Sub
-
-    Public Sub RealizarSaque(quantia As Decimal, tipo As String, obs As String)
-
-        Try
-
-            Dim transacao As New EBLLSaque(quantia, "Debito")
-            transacao.Data = Date.Now
-
-            'Adiciona a transação à lista de transações
-            _listaSaques.Add(transacao)
-
-            Dim _saldoConta As New EBLLContaBancaria
-            _saldoConta.saldo -= quantia
-
-        Catch ex As Exception
-
-            Dim num_erro As Integer = GravarErro(ex, Err.Number, My.Application.Info.AssemblyName)
-            EMensagemErro.Msg(ex, MontaMensagemErro(num_erro))
-
-        End Try
-
-    End Sub
 
     'Public Function ObterCodigoConta()
     '    Return GerarCodigoConta()
@@ -559,5 +565,19 @@ Public Class BLLCadContasBancarias
     '    Return Imprimir("codigo_cliente")
 
     'End Function
+
+    ' Atualiza apenas os campos cadastrais; saldo não pertence a este método.
+    Private Sub AtualizarCadastro(dados As EBLLContaBancaria) Implements IBLLCadContasBancarias.AtualizarCadastro
+        If dados Is Nothing OrElse dados.codigo_conta <= 0 Then Throw New ArgumentException("Cadastro não selecionado.")
+        Dim entradas As New Dictionary(Of String, Object) From {
+            {"tipo", dados.tipo},
+            {"agencia", dados.agencia}
+        }
+        Dim condicoes As New CrudGenerico.Filtro
+        condicoes.AddCondicao("codigo_conta = {0}", dados.codigo_conta)
+        If Not _crud.Atualizar(entradas, "contas_bancarias", Tipo_Banco.Generico, condicoes) Then
+            Throw New InvalidOperationException("Não foi possível atualizar o cadastro: contas_bancarias.")
+        End If
+    End Sub
 
 End Class

@@ -7,16 +7,16 @@ Imports EcleticaBox
 
 Public Class FrmCadastroConta
 
-    Private ReadOnly _cadContasBancarias As BLLCadContasBancarias
+    Private _movimentacao As IBLLMovimentacao
     Private _cliente As New EBLLCliente
     Private _conta As New EBLLContaBancaria
     Private _enderecoCliente As New EBLLEnderecoCliente
     Private _dadosConta As IBLLCadContasBancarias
     Private _dadosCliente As IBLLCadCliente
     Private _dadosEndereco As IBLLCadEndereco
-    ReadOnly _geradorIDs As New BLLGeradorIDs
+    'ReadOnly _geradorIDs As New BLLGeradorIDs ' Legado: chamadas migradas para IBLLCadContasBancarias.
     Private _codigoReferencia As UInt32
-    Dim _crud As ICrudGenerico = New CrudGenerico
+    ' O acesso ao CRUD fica nas implementações BLL.
     Dim _tpBanco As Tipo_Banco
 
     Public Sub New()
@@ -142,13 +142,13 @@ Public Class FrmCadastroConta
 
             If CmdCadastrarConta.Text = "&Gravar conta" Then
 
-                _codigoReferencia = _geradorIDs.ObterCodigoCliente()
+                _codigoReferencia = _dadosConta.GerarCodigoCliente()
                 _cliente = CarregarDadosCliente(_codigoReferencia)
                 _conta = CarregarDadosConta(_codigoReferencia)
                 _enderecoCliente = CarregarDadosEndereco(_codigoReferencia)
-                _conta.codigo_conta = _geradorIDs.ObterCodigoConta()
-                _enderecoCliente.codigo_endereco = _geradorIDs.ObterCodigoEndereco()
-                _conta.numero = _geradorIDs.ObterNumeroContaBancaria
+                _conta.codigo_conta = _dadosConta.GerarCodigoConta()
+                _enderecoCliente.codigo_endereco = _dadosConta.GerarCodigoEndereco()
+                _conta.numero = _dadosConta.GerarNumeroContaBancaria()
 
                 Dim nomeCliente As String = Nothing
                 Dim cpfCliente As String = Nothing
@@ -202,11 +202,19 @@ Public Class FrmCadastroConta
 
                 ' Atualiza os dados da conta existente
 
+                If CmbNumeroConta.SelectedItem Is Nothing Then
+                    EMensagem.Msg("Selecione uma conta para editar.", EMensagem.tipo_mensagem.AVISO)
+                    Return
+                End If
                 Dim numeroConta As String = CmbNumeroConta.SelectedItem.ToString()
                 Dim codigoReferencia As ULong = ObterClientePorNumeroConta(numeroConta)
 
                 _cliente = CarregarDadosCliente(codigoReferencia)
+                Dim contaSelecionada = _dadosConta.CarregarNumeroConta(numeroConta)
+                If contaSelecionada Is Nothing Then Throw New InvalidOperationException("Conta não encontrada.")
                 _conta = CarregarDadosConta(codigoReferencia)
+                _conta.codigo_conta = contaSelecionada.codigo_conta
+                _conta.saldo = contaSelecionada.saldo
                 _enderecoCliente = CarregarDadosEndereco(codigoReferencia)
                 _conta.numero = numeroConta
 
@@ -275,7 +283,12 @@ Public Class FrmCadastroConta
 
         Try
 
-            Dim frmSaque As New FrmSaque(_geradorIDs)
+            If CmbNumeroConta.SelectedItem Is Nothing OrElse _conta Is Nothing OrElse _conta.codigo_conta <= 0 Then
+                EMensagem.Msg("Selecione uma conta cadastrada.", EMensagem.tipo_mensagem.AVISO)
+                Return
+            End If
+            _conta = _dadosConta.CarregarNumeroConta(CmbNumeroConta.SelectedItem.ToString())
+            Dim frmSaque As New FrmSaque(_conta, _movimentacao)
             Dim modal As New EModal(frmSaque)
             modal.ShowModal()
 
@@ -294,7 +307,12 @@ Public Class FrmCadastroConta
 
         Try
 
-            Dim frmDeposito As New FrmDeposito(_geradorIDs)
+            If CmbNumeroConta.SelectedItem Is Nothing OrElse _conta Is Nothing OrElse _conta.codigo_conta <= 0 Then
+                EMensagem.Msg("Selecione uma conta cadastrada.", EMensagem.tipo_mensagem.AVISO)
+                Return
+            End If
+            _conta = _dadosConta.CarregarNumeroConta(CmbNumeroConta.SelectedItem.ToString())
+            Dim frmDeposito As New FrmDeposito(_conta, _movimentacao)
             Dim modal As New EModal(frmDeposito)
             modal.ShowModal()
 
@@ -316,71 +334,98 @@ Public Class FrmCadastroConta
     End Sub
 
     Public Sub CarregarTransacoes()
-
         Try
-
             LstExtrato.Items.Clear()
-
-            LstExtrato.Items.Add("")
-
-            Dim saldoAtual As Decimal = 0
-
-            For Each transacao In _dadosConta.ListaTransacoes
-
-                Dim item As New ListViewItem()
-
-                item.Text = transacao.Data.ToString("dd/MM/yyyy HH:mm:ss")
-
-                If transacao.Tipo = "Debito" Then
-
-                    saldoAtual -= transacao.Valor
-
-                    item.SubItems.Add(transacao.Valor.ToString("- 0.00"))
-                    item.SubItems.Add(transacao.Tipo)
-                    item.SubItems.Add(saldoAtual.ToString("0.00"))
-
-                    item.BackColor = Color.LightPink
-                    item.ForeColor = Color.Red
-
-                ElseIf transacao.Tipo = "Credito" Then
-
-                    saldoAtual += transacao.Valor
-
-                    item.SubItems.Add(transacao.Valor.ToString("+ 0.00"))
-                    item.SubItems.Add(transacao.Tipo)
-
-                    item.SubItems.Add(saldoAtual.ToString("0.00"))
-
-                    item.BackColor = SystemColors.GradientActiveCaption
-                    item.ForeColor = Color.Blue
-
-                Else
-
-                    ' Restaure as cores padrão para outros tipos de transações
-                    item.BackColor = SystemColors.Window
-                    item.ForeColor = SystemColors.ControlText
-
-                End If
-
+            If _conta Is Nothing OrElse _conta.codigo_conta <= 0 OrElse CmbNumeroConta.SelectedItem Is Nothing Then Return
+            _conta = _dadosConta.CarregarNumeroConta(CmbNumeroConta.SelectedItem.ToString())
+            If _conta Is Nothing Then Throw New InvalidOperationException("Não foi possível atualizar a conta selecionada.")
+            Dim movimentos = _movimentacao.ObterExtrato(_conta.codigo_conta)
+            For Each transacao In movimentos
+                Dim debito = transacao.tipo = CByte(EBLLMovimentacao.TipoMovimentacao.Debito)
+                Dim item As New ListViewItem(transacao.data_transacao.ToString("dd/MM/yyyy HH:mm:ss"))
+                item.SubItems.Add(If(debito, "- ", "+ ") & transacao.valor.ToString("0.00"))
+                item.SubItems.Add(If(debito, "Débito", "Crédito"))
+                ' A tabela não armazena saldo histórico: não inventar um saldo inicial zero.
+                item.SubItems.Add(transacao.observacao)
+                item.ToolTipText = transacao.observacao
+                item.ForeColor = If(debito, Color.Red, Color.Blue)
                 LstExtrato.Items.Add(item)
-                LstExtrato.Items.Add("")
-
             Next
-
-            Dim posicaoLabelSaldo As String = ("Lançamentos: " & _dadosConta.ListaTransacoes.Count())
-
-            LstExtrato.Items.Add(posicaoLabelSaldo)
-            LstExtrato.Items.Add("")
-            LstExtrato.Items.Add("Saldo do dia: " & _conta.saldo.ToString("0.00"))
-
+            LstExtrato.Items.Add("Lançamentos: " & movimentos.Count.ToString())
+            LstExtrato.Items.Add("Saldo atual: " & _conta.saldo.ToString("0.00"))
         Catch ex As Exception
-
-            Dim num_erro As Integer = GravarErro(ex, Err.Number, My.Application.Info.AssemblyName)
-            EMensagemErro.Msg(ex, MontaMensagemErro(num_erro))
-
+            EMensagem.Msg(ex.Message, EMensagem.tipo_mensagem.PROBLEMA)
         End Try
-
     End Sub
+
+' LEGADO: preservado para estudo; substituído por IBLLMovimentacao.
+'     Public Sub CarregarTransacoes()
+' 
+'         Try
+' 
+'             LstExtrato.Items.Clear()
+' 
+'             LstExtrato.Items.Add("")
+' 
+'             Dim saldoAtual As Decimal = 0
+' 
+'             For Each transacao In _dadosConta.ListaTransacoes
+' 
+'                 Dim item As New ListViewItem()
+' 
+'                 item.Text = transacao.Data.ToString("dd/MM/yyyy HH:mm:ss")
+' 
+'                 If transacao.Tipo = "Debito" Then
+' 
+'                     saldoAtual -= transacao.Valor
+' 
+'                     item.SubItems.Add(transacao.Valor.ToString("- 0.00"))
+'                     item.SubItems.Add(transacao.Tipo)
+'                     item.SubItems.Add(saldoAtual.ToString("0.00"))
+' 
+'                     item.BackColor = Color.LightPink
+'                     item.ForeColor = Color.Red
+' 
+'                 ElseIf transacao.Tipo = "Credito" Then
+' 
+'                     saldoAtual += transacao.Valor
+' 
+'                     item.SubItems.Add(transacao.Valor.ToString("+ 0.00"))
+'                     item.SubItems.Add(transacao.Tipo)
+' 
+'                     item.SubItems.Add(saldoAtual.ToString("0.00"))
+' 
+'                     item.BackColor = SystemColors.GradientActiveCaption
+'                     item.ForeColor = Color.Blue
+' 
+'                 Else
+' 
+'                     ' Restaure as cores padrão para outros tipos de transações
+'                     item.BackColor = SystemColors.Window
+'                     item.ForeColor = SystemColors.ControlText
+' 
+'                 End If
+' 
+'                 LstExtrato.Items.Add(item)
+'                 LstExtrato.Items.Add("")
+' 
+'             Next
+' 
+'             Dim posicaoLabelSaldo As String = ("Lançamentos: " & _dadosConta.ListaTransacoes.Count())
+' 
+'             LstExtrato.Items.Add(posicaoLabelSaldo)
+'             LstExtrato.Items.Add("")
+'             LstExtrato.Items.Add("Saldo do dia: " & _conta.saldo.ToString("0.00"))
+' 
+'         Catch ex As Exception
+' 
+'             Dim num_erro As Integer = GravarErro(ex, Err.Number, My.Application.Info.AssemblyName)
+'             EMensagemErro.Msg(ex, MontaMensagemErro(num_erro))
+' 
+'         End Try
+' 
+'     End Sub
+
 
     Private Sub OptCpf_CheckedChanged(sender As Object, e As EventArgs) Handles OptCpf.CheckedChanged
 
@@ -566,6 +611,10 @@ Public Class FrmCadastroConta
 
         Try
 
+            _conta = Nothing
+            CmdSacar.Enabled = False
+            CmdDepositar.Enabled = False
+            LstExtrato.Items.Clear()
             If CmbNumeroConta.SelectedItem Is Nothing Then Exit Sub
 
             Dim conta As New EBLLContaBancaria
@@ -586,7 +635,11 @@ Public Class FrmCadastroConta
                     OptCnpj.Enabled = False
                 End If
 
+                _conta = conta
+                _cliente = cliente
+                _enderecoCliente = endereco
                 PreencherCamposConta(conta)
+                CarregarTransacoes()
 
                 PreencherCamposCliente(cliente)
 
@@ -646,13 +699,7 @@ Public Class FrmCadastroConta
 
         Try
 
-            Dim sql As New StringBuilder()
-
-            sql.AppendFormat("SELECT nome, cpf_cnpj ")
-            sql.AppendFormat("FROM clientes ")
-            sql.AppendFormat("WHERE cpf_cnpj = '{0}'", cpf)
-
-            Dim cliente As EBLLCliente = _crud.ExibirUnico(Of EBLLCliente)(sql.ToString(), Tipo_Banco.Generico)
+            Dim cliente As EBLLCliente = _dadosCliente.CarregarPorCpf(cpf)
 
             If cliente IsNot Nothing Then
 
@@ -674,7 +721,7 @@ Public Class FrmCadastroConta
 
             Dim num_erro As Integer = GravarErro(ex, Err.Number, My.Application.Info.AssemblyName)
             EMensagemErro.Msg(ex, MontaMensagemErro(num_erro))
-            Return False
+            Throw
 
         End Try
 
@@ -684,6 +731,9 @@ Public Class FrmCadastroConta
 
         Try
 
+            CmbNumeroConta.SelectedIndex = -1
+            _conta = Nothing
+            LstExtrato.Items.Clear()
             LimparCampos()
             CmbNumeroConta.Focus()
             LblNumeroConta.Enabled = False
@@ -757,9 +807,7 @@ Public Class FrmCadastroConta
 
         Try
 
-            Dim contas As New BLLCadContasBancarias()
-
-            Return contas.ObterCodigoClientePorNumeroConta(numeroConta)
+            Return _dadosConta.ObterCodigoClientePorNumeroConta(numeroConta)
 
         Catch ex As Exception
 
@@ -772,57 +820,9 @@ Public Class FrmCadastroConta
     End Function
 
     Private Sub EditarContaBancaria()
-
-        Try
-
-            Dim entradas As New Dictionary(Of String, Object)
-            Dim condicoes As New CrudGenerico.Filtro
-
-            'entradas.Add("tipo", _conta.numero)
-            entradas.Add("tipo", _conta.tipo)
-            entradas.Add("agencia", _conta.agencia)
-            entradas.Add("saldo", _conta.saldo)
-
-            condicoes.AddCondicao("codigo_cliente = {0}", _conta.codigo_cliente)
-
-            _crud.Atualizar(entradas, "contas_bancarias", Tipo_Banco.Generico, condicoes)
-            entradas.Clear()
-            condicoes.Clear()
-
-            entradas.Add("nome", _cliente.nome)
-            entradas.Add("email", _cliente.email)
-            entradas.Add("telefone", _cliente.telefone)
-            entradas.Add("celular", _cliente.celular)
-            entradas.Add("foto", _cliente.foto)
-            entradas.Add("tipo_cliente", _cliente.tipo_cliente)
-            entradas.Add("categoria", "")
-
-            condicoes.AddCondicao("codigo_cliente = {0}", _conta.codigo_cliente)
-
-            _crud.Atualizar(entradas, "clientes", Tipo_Banco.Generico, condicoes)
-            entradas.Clear()
-            condicoes.Clear()
-
-            entradas.Add("cep", _enderecoCliente.cep)
-            entradas.Add("endereco", _enderecoCliente.endereco)
-            entradas.Add("numero", _enderecoCliente.numero)
-            entradas.Add("complemento", _enderecoCliente.complemento)
-            entradas.Add("referencia", _enderecoCliente.referencia)
-            entradas.Add("bairro", _enderecoCliente.bairro)
-            entradas.Add("cidade", _enderecoCliente.cidade)
-            entradas.Add("estado", _enderecoCliente.estado)
-
-            condicoes.AddCondicao("codigo_cliente = {0}", _conta.codigo_cliente)
-
-            _crud.Atualizar(entradas, "enderecos_clientes", Tipo_Banco.Generico, condicoes)
-
-        Catch ex As Exception
-
-            Dim num_erro As Integer = GravarErro(ex, Err.Number, My.Application.Info.AssemblyName)
-            EMensagemErro.Msg(ex, MontaMensagemErro(num_erro))
-
-        End Try
-
+        _dadosConta.AtualizarCadastro(_conta)
+        _dadosCliente.AtualizarCadastro(_cliente)
+        _dadosEndereco.AtualizarCadastro(_enderecoCliente)
     End Sub
 
     Private Sub FrmCadastroConta_KeyPress(sender As Object, tecla As System.Windows.Forms.KeyPressEventArgs) Handles Me.KeyPress
@@ -840,17 +840,14 @@ Public Class FrmCadastroConta
 
         Try
 
-            _dadosCliente.InserirDadosCliente(_cliente)
+            If Not CBool(_dadosCliente.InserirDadosCliente(_cliente)) Then Throw New InvalidOperationException("Falha ao gravar cliente.")
 
-            _dadosConta.InserirDadosContaBancaria(_conta)
+            If Not CBool(_dadosConta.InserirDadosContaBancaria(_conta)) Then Throw New InvalidOperationException("Falha ao gravar conta.")
 
-            _dadosEndereco.InserirDadosEndereco(_enderecoCliente)
+            If Not CBool(_dadosEndereco.InserirDadosEndereco(_enderecoCliente)) Then Throw New InvalidOperationException("Falha ao gravar endereço.")
 
-        Catch ex As Exception
-
-            Dim num_erro As Integer = GravarErro(ex, Err.Number, My.Application.Info.AssemblyName)
-            EMensagemErro.Msg(ex, MontaMensagemErro(num_erro))
-
+        Catch
+            Throw
         End Try
 
     End Sub
@@ -871,6 +868,9 @@ Public Class FrmCadastroConta
                 _dadosEndereco = New BLLCadEndereco()
             End If
 
+            LstExtrato.ShowItemToolTips = True
+            If _movimentacao Is Nothing Then _movimentacao = New BLLMovimentacao()
+
             DadosConexaoGenerica = New eDadosConexao(Tipo_Banco.Generico)
             DadosConexaoGenerica.host = "127.0.0.1"
             DadosConexaoGenerica.nomeBanco = "contabancaria"
@@ -890,10 +890,11 @@ Public Class FrmCadastroConta
 
         Try
 
-            Dim contas As New BLLCadContasBancarias()
-            Dim lst_contas = contas.ListarNumerosContas()
+            Dim lst_contas = _dadosConta.ListarNumerosContas()
 
+            Dim contaAnterior = _conta
             CmbNumeroConta.Items.Clear()
+            _conta = contaAnterior
 
             If lst_contas.Count > 0 Then
 
@@ -1024,7 +1025,7 @@ Public Class FrmCadastroConta
         Try
 
             Cursor = Cursors.WaitCursor
-            Dim obj As Object = _cadContasBancarias.Imprimir("codigo_cliente")
+            Dim obj As Object = _dadosConta.Imprimir("codigo_cliente")
 
             If TypeOf obj Is String Then
                 EMensagem.Msg(obj.ToString, EMensagemBase.tipo_mensagem.AVISO)

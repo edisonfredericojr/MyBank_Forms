@@ -1054,7 +1054,7 @@ Partial Class FrmCadastroConta
         'Saldo
         '
         Me.Saldo.Tag = 17.99R
-        Me.Saldo.Text = "Saldo"
+        Me.Saldo.Text = "Observação"
         Me.Saldo.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         Me.Saldo.Width = 59
         '

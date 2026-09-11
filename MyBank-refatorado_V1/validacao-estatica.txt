@@ -1,0 +1,4 @@
+41 arquivos VB examinados.
+Nenhuma referência ativa aos símbolos legados de movimentação.
+Nenhum CRUD direto ou gerador de IDs ativo nos formulários.
+Todos os Compile Include dos dois projetos da solution existem.

@@ -8,11 +8,13 @@ Public Interface IBLLCadContasBancarias
     Function InserirDadosContaBancaria(conta As EBLLContaBancaria)
     Sub ExcluirConta(ByRef conta As EBLLContaBancaria)
     Function ListarNumerosContas() As List(Of String)
-    ReadOnly Property ListaTransacoes As List(Of EBLLTransacaoBancaria)
+    ' Legado em memória, substituído pelo extrato persistido.
+    'ReadOnly Property ListaTransacoes As List(Of EBLLTransacaoBancaria)
     Function ObterCodigoClientePorNumeroConta(numeroConta As String) As ULong
     Function GerarNumeroContaBancaria() As String
     Function GerarCodigoCliente() As String
     Function GerarCodigoEndereco() As String
     Function GerarCodigoConta() As String
 
+    Sub AtualizarCadastro(dados As EBLLContaBancaria)
 End Interface
