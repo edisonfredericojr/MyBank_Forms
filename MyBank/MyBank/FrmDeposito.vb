@@ -55,7 +55,7 @@ Public Class FrmDeposito
         Dim valorDeposito As Decimal = CDec(TxtVlrDeposito.Text)
 
         ' Realizar o depósito
-        _dadosConta.RealizarDeposito(valorDeposito, "Depósito realizado")
+        '_dadosConta.RealizarDeposito(valorDeposito, "Depósito realizado")
 
         ' Atualizar o saldo
         LblVlrSaldo.Text = _saldoConta.saldo.ToString("0.00")

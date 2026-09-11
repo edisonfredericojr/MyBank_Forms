@@ -1,10 +1,10 @@
-﻿Public Class EBLLSaque
-    Inherits EBLLTransacaoBancaria
+﻿'Public Class EBLLSaque
+'    Inherits EBLLTransacaoBancaria
 
-    Public Sub New(valor As Decimal, obs As String)
+'    Public Sub New(valor As Decimal, obs As String)
 
-        MyBase.New(valor, TipoTransacao.Debito.ToString(), obs)
+'        MyBase.New(valor, TipoTransacao.Debito.ToString(), obs)
 
-    End Sub
+'    End Sub
 
-End Class
+'End Class

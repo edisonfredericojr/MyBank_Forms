@@ -63,7 +63,7 @@ Public Class FrmSaque
         Else
 
             ' Realizar o saque
-            _conta.RealizarSaque(valorSaque, "Saque realizado", "")
+            '_conta.RealizarSaque(valorSaque, "Saque realizado", "")
 
             ' Atualizar o saldo
             LblVlrSaldo.Text = _dadosConta.saldo.ToString("0.00")

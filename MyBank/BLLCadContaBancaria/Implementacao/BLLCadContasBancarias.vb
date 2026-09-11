@@ -14,7 +14,7 @@ Public Class BLLCadContasBancarias
     Private _codigoReferenciaAtual As String
 
     Private _listaDepositos As New List(Of EBLLTransacaoBancaria)
-    Private _listaSaques As New List(Of EBLLSaque)
+    'Private _listaSaques As New List(Of EBLLSaque)
     Private Shared _accountNumberSeed As New Random()
     Private Shared _codigoCliente As Integer = 0
     Private Shared _codigoEndereco As Integer = 0
@@ -320,49 +320,49 @@ Public Class BLLCadContasBancarias
 
     End Function
 
-    Public Sub RealizarDeposito(quantia As Decimal, note As String)
+    'Public Sub RealizarDeposito(quantia As Decimal, note As String)
 
-        Try
+    '    Try
 
-            Dim transacao As New EBLLTransacaoBancaria(quantia, "Credito", "")
-            transacao.Data = Date.Now
+    '        'Dim transacao As New EBLLTransacaoBancaria(quantia, "Credito", "")
+    '        'transacao.Data = Date.Now
 
-            'Adiciona a transação à lista de transações
-            _listaDepositos.Add(transacao)
+    '        'Adiciona a transação à lista de transações
+    '        _listaDepositos.Add(transacao)
 
-            Dim _saldoConta As New EBLLContaBancaria
-            _saldoConta.saldo += quantia
+    '        Dim _saldoConta As New EBLLContaBancaria
+    '        _saldoConta.saldo += quantia
 
-        Catch ex As Exception
+    '    Catch ex As Exception
 
-            Dim num_erro As Integer = GravarErro(ex, Err.Number, My.Application.Info.AssemblyName)
-            EMensagemErro.Msg(ex, MontaMensagemErro(num_erro))
+    '        Dim num_erro As Integer = GravarErro(ex, Err.Number, My.Application.Info.AssemblyName)
+    '        EMensagemErro.Msg(ex, MontaMensagemErro(num_erro))
 
-        End Try
+    '    End Try
 
-    End Sub
+    'End Sub
 
-    Public Sub RealizarSaque(quantia As Decimal, tipo As String, obs As String)
+    'Public Sub RealizarSaque(quantia As Decimal, tipo As String, obs As String)
 
-        Try
+    '    Try
 
-            Dim transacao As New EBLLSaque(quantia, "Debito")
-            transacao.Data = Date.Now
+    '        Dim transacao As New EBLLSaque(quantia, "Debito")
+    '        transacao.Data = Date.Now
 
-            'Adiciona a transação à lista de transações
-            _listaSaques.Add(transacao)
+    '        'Adiciona a transação à lista de transações
+    '        _listaSaques.Add(transacao)
 
-            Dim _saldoConta As New EBLLContaBancaria
-            _saldoConta.saldo -= quantia
+    '        Dim _saldoConta As New EBLLContaBancaria
+    '        _saldoConta.saldo -= quantia
 
-        Catch ex As Exception
+    '    Catch ex As Exception
 
-            Dim num_erro As Integer = GravarErro(ex, Err.Number, My.Application.Info.AssemblyName)
-            EMensagemErro.Msg(ex, MontaMensagemErro(num_erro))
+    '        Dim num_erro As Integer = GravarErro(ex, Err.Number, My.Application.Info.AssemblyName)
+    '        EMensagemErro.Msg(ex, MontaMensagemErro(num_erro))
 
-        End Try
+    '    End Try
 
-    End Sub
+    'End Sub
 
     'Public Function ObterCodigoConta()
     '    Return GerarCodigoConta()

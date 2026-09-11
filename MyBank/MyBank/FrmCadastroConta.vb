@@ -329,7 +329,7 @@ Public Class FrmCadastroConta
 
                 Dim item As New ListViewItem()
 
-                item.Text = transacao.Data.ToString("dd/MM/yyyy HH:mm:ss")
+                item.Text = transacao.data_transacao.ToString("dd/MM/yyyy HH:mm:ss")
 
                 If transacao.Tipo = "Debito" Then
 
