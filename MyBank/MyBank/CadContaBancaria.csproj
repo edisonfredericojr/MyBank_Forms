@@ -1,0 +1,155 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{0C13C2D2-66B7-4435-9800-35D609577F7E}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <StartupObject>MyBank.Program</StartupObject>
+    <RootNamespace>MyBank</RootNamespace>
+    <AssemblyName>MyBank</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>x86</PlatformTarget>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <OutputPath>bin\Debug\</OutputPath>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>x86</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <DefineConstants>TRACE</DefineConstants>
+    <OutputPath>bin\Release\</OutputPath>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="BLLFormsGlobais, Version=1.0.0.0, Culture=neutral, processorArchitecture=x86">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Wineclt\ArquivosSistema\BLLFormsGlobais.dll</HintPath>
+    </Reference>
+    <Reference Include="BLLImpressao">
+      <HintPath>C:\Wineclt\ArquivosSistema\BLLImpressao.dll</HintPath>
+    </Reference>
+    <Reference Include="CefSharp">
+      <HintPath>C:\Wineclt\ArquivosSistema\CefSharp.dll</HintPath>
+    </Reference>
+    <Reference Include="CefSharp.Core">
+      <HintPath>C:\Wineclt\ArquivosSistema\CefSharp.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="CefSharp.WinForms">
+      <HintPath>C:\Wineclt\ArquivosSistema\CefSharp.WinForms.dll</HintPath>
+    </Reference>
+    <Reference Include="CrystalDecisions.CrystalReports.Engine, Version=13.0.4000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Wineclt\ArquivosSistema\CrystalDecisions.CrystalReports.Engine.dll</HintPath>
+    </Reference>
+    <Reference Include="CrystalDecisions.ReportSource, Version=13.0.4000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Wineclt\ArquivosSistema\CrystalDecisions.ReportSource.dll</HintPath>
+    </Reference>
+    <Reference Include="CrystalDecisions.Shared, Version=13.0.4000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="EcleticaBox">
+      <HintPath>C:\Wineclt\ArquivosSistema\EcleticaBox.dll</HintPath>
+    </Reference>
+    <Reference Include="EGridEspecial, Version=1.0.0.0, Culture=neutral, processorArchitecture=x86">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Wineclt\ArquivosSistema\EGridEspecial.dll</HintPath>
+    </Reference>
+    <Reference Include="FormsGlobais">
+      <HintPath>C:\Wineclt\ArquivosSistema\FormsGlobais.dll</HintPath>
+    </Reference>
+    <Reference Include="Globais">
+      <HintPath>C:\Wineclt\ArquivosSistema\Globais.dll</HintPath>
+    </Reference>
+    <Reference Include="Impressao">
+      <HintPath>C:\Wineclt\ArquivosSistema\Impressao.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Net.Http" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="FrmCadastroConta.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmCadastroConta.Designer.cs">
+      <DependentUpon>FrmCadastroConta.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmDeposito.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmDeposito.Designer.cs">
+      <DependentUpon>FrmDeposito.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmSaque.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmSaque.Designer.cs">
+      <DependentUpon>FrmSaque.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="CadContasBancarias.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>CadContasBancarias.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="FrmCadastroConta.resx">
+      <DependentUpon>FrmCadastroConta.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmDeposito.resx">
+      <DependentUpon>FrmDeposito.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmSaque.resx">
+      <DependentUpon>FrmSaque.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="CadContasBancarias.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>CadContasBancarias.cs</LastGenOutput>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+    <None Include="Resources\perfil-de-usuario_128_128.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\BLLCadContaBancaria\BLLCadContaBancaria.csproj">
+      <Project>{7beddb4d-5c2b-43d9-a6db-ba9af9300955}</Project>
+      <Name>BLLCadContaBancaria</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

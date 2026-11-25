@@ -1,0 +1,96 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{7BEDDB4D-5C2B-43D9-A6DB-BA9AF9300955}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <RootNamespace>BLLCadContaBancaria</RootNamespace>
+    <AssemblyName>BLLCadContaBancaria</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>x86</PlatformTarget>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <OutputPath>bin\Debug\</OutputPath>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>x86</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <DefineConstants>TRACE</DefineConstants>
+    <OutputPath>bin\Release\</OutputPath>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="BLLFormsGlobais">
+      <HintPath>C:\Wineclt\ArquivosSistema\BLLFormsGlobais.dll</HintPath>
+    </Reference>
+    <Reference Include="BLLImpressao">
+      <HintPath>C:\Wineclt\ArquivosSistema\BLLImpressao.dll</HintPath>
+    </Reference>
+    <Reference Include="CrystalDecisions.Shared, Version=13.0.4000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Wineclt\ArquivosSistema\CrystalDecisions.Shared.dll</HintPath>
+    </Reference>
+    <Reference Include="EcleticaBox">
+      <HintPath>C:\Wineclt\ArquivosSistema\EcleticaBox.dll</HintPath>
+    </Reference>
+    <Reference Include="EGridEspecial">
+      <HintPath>C:\Wineclt\ArquivosSistema\EGridEspecial.dll</HintPath>
+    </Reference>
+    <Reference Include="FormsGlobais">
+      <HintPath>C:\Wineclt\ArquivosSistema\FormsGlobais.dll</HintPath>
+    </Reference>
+    <Reference Include="Globais">
+      <HintPath>C:\Wineclt\ArquivosSistema\Globais.dll</HintPath>
+    </Reference>
+    <Reference Include="Impressao">
+      <HintPath>C:\Wineclt\ArquivosSistema\Impressao.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="Microsoft.VisualBasic" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Entidades\EBLLCliente.cs" />
+    <Compile Include="Entidades\EBLLConsultaContaDetalhada.cs" />
+    <Compile Include="Entidades\EBLLContaBancaria.cs" />
+    <Compile Include="Entidades\EBLLEnderecoCliente.cs" />
+    <Compile Include="Entidades\EBLLMovimentacao.cs" />
+    <Compile Include="Implementacao\BLLCadCliente.cs" />
+    <Compile Include="Implementacao\BLLCadContasBancarias.cs" />
+    <Compile Include="Implementacao\BLLCadEndereco.cs" />
+    <Compile Include="Implementacao\BLLEstruturaDataTable.cs" />
+    <Compile Include="Implementacao\BLLMovimentacao.cs" />
+    <Compile Include="Implementacao\BLLTratamentoErro.cs" />
+    <Compile Include="Implementacao\BLLValidacoesCadastrais.cs" />
+    <Compile Include="Implementacao\BLLValidacoesForm.cs" />
+    <Compile Include="Interfaces\IBLLCadCliente.cs" />
+    <Compile Include="Interfaces\IBLLCadContasBancarias.cs" />
+    <Compile Include="Interfaces\IBLLCadEndereco.cs" />
+    <Compile Include="Interfaces\IBLLEstruturaDataTable.cs" />
+    <Compile Include="Interfaces\IBLLMovimentacao.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
