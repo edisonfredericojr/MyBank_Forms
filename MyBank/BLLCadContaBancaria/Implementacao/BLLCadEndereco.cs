@@ -28,7 +28,7 @@ namespace BLLCadContaBancaria
             }
             catch (Exception ex)
             {
-                int num_erro = GravarErro(ex, BLLTratamentoErro.NumeroErro(ex), BLLTratamentoErro.NomeAplicacao);
+                int num_erro = BLLTratamentoErro.Gravar(ex);
                 EMensagemErro.Msg(ex, MontaMensagemErro(num_erro));
 
                 return null;
@@ -74,7 +74,7 @@ namespace BLLCadContaBancaria
             }
             catch (Exception ex)
             {
-                int num_erro = GravarErro(ex, BLLTratamentoErro.NumeroErro(ex), BLLTratamentoErro.NomeAplicacao);
+                int num_erro = BLLTratamentoErro.Gravar(ex);
                 EMensagemErro.Msg(ex, MontaMensagemErro(num_erro));
 
                 return false;

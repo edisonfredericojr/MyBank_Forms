@@ -39,7 +39,7 @@ namespace BLLCadContaBancaria
             }
             catch (Exception ex)
             {
-                int num_erro = GravarErro(ex, BLLTratamentoErro.NumeroErro(ex), BLLTratamentoErro.NomeAplicacao);
+                int num_erro = BLLTratamentoErro.Gravar(ex);
                 EMensagemErro.Msg(ex, MontaMensagemErro(num_erro));
 
                 throw;
@@ -62,7 +62,7 @@ namespace BLLCadContaBancaria
             }
             catch (Exception ex)
             {
-                int num_erro = GravarErro(ex, BLLTratamentoErro.NumeroErro(ex), BLLTratamentoErro.NomeAplicacao);
+                int num_erro = BLLTratamentoErro.Gravar(ex);
                 EMensagemErro.Msg(ex, MontaMensagemErro(num_erro));
 
                 return null;
@@ -128,7 +128,7 @@ namespace BLLCadContaBancaria
             }
             catch (Exception ex)
             {
-                int num_erro = GravarErro(ex, BLLTratamentoErro.NumeroErro(ex), BLLTratamentoErro.NomeAplicacao);
+                int num_erro = BLLTratamentoErro.Gravar(ex);
                 EMensagemErro.Msg(ex, MontaMensagemErro(num_erro));
 
                 return false;
@@ -156,7 +156,7 @@ namespace BLLCadContaBancaria
             }
             catch (Exception ex)
             {
-                int num_erro = GravarErro(ex, BLLTratamentoErro.NumeroErro(ex), BLLTratamentoErro.NomeAplicacao);
+                int num_erro = BLLTratamentoErro.Gravar(ex);
                 EMensagemErro.Msg(ex, MontaMensagemErro(num_erro));
 
                 throw;
@@ -183,7 +183,7 @@ namespace BLLCadContaBancaria
             }
             catch (Exception ex)
             {
-                int num_erro = GravarErro(ex, BLLTratamentoErro.NumeroErro(ex), BLLTratamentoErro.NomeAplicacao);
+                int num_erro = BLLTratamentoErro.Gravar(ex);
                 EMensagemErro.Msg(ex, MontaMensagemErro(num_erro));
 
                 return 0;
@@ -203,7 +203,7 @@ namespace BLLCadContaBancaria
             }
             catch (Exception ex)
             {
-                int num_erro = GravarErro(ex, BLLTratamentoErro.NumeroErro(ex), BLLTratamentoErro.NomeAplicacao);
+                int num_erro = BLLTratamentoErro.Gravar(ex);
                 EMensagemErro.Msg(ex, MontaMensagemErro(num_erro));
 
                 return string.Empty;
@@ -228,7 +228,7 @@ namespace BLLCadContaBancaria
             }
             catch (Exception ex)
             {
-                int num_erro = GravarErro(ex, BLLTratamentoErro.NumeroErro(ex), BLLTratamentoErro.NomeAplicacao);
+                int num_erro = BLLTratamentoErro.Gravar(ex);
                 EMensagemErro.Msg(ex, MontaMensagemErro(num_erro));
 
                 return bool.FalseString; // Mesmo retorno da versão VB; a conversão para número falha no chamador.
@@ -253,7 +253,7 @@ namespace BLLCadContaBancaria
             }
             catch (Exception ex)
             {
-                int num_erro = GravarErro(ex, BLLTratamentoErro.NumeroErro(ex), BLLTratamentoErro.NomeAplicacao);
+                int num_erro = BLLTratamentoErro.Gravar(ex);
                 EMensagemErro.Msg(ex, MontaMensagemErro(num_erro));
 
                 return bool.FalseString; // Mesmo retorno da versão VB; a conversão para número falha no chamador.
@@ -281,7 +281,7 @@ namespace BLLCadContaBancaria
             }
             catch (Exception ex)
             {
-                int num_erro = GravarErro(ex, BLLTratamentoErro.NumeroErro(ex), BLLTratamentoErro.NomeAplicacao);
+                int num_erro = BLLTratamentoErro.Gravar(ex);
                 EMensagemErro.Msg(ex, MontaMensagemErro(num_erro));
 
                 return bool.FalseString; // Mesmo retorno da versão VB; a conversão para número falha no chamador.
@@ -452,7 +452,7 @@ namespace BLLCadContaBancaria
             }
             catch (Exception ex)
             {
-                int num_erro = GravarErro(ex, BLLTratamentoErro.NumeroErro(ex), BLLTratamentoErro.NomeAplicacao);
+                int num_erro = BLLTratamentoErro.Gravar(ex);
                 EMensagemErro.Msg(ex, MontaMensagemErro(num_erro));
 
                 return false;
