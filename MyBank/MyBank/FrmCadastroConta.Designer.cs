@@ -1187,6 +1187,7 @@
             this.CmdSacar.Click += new System.EventHandler(this.CmdSacar_Click);
             // CmdImprimir
             // 
+            this.CmdImprimir.Enabled = false;
             this.CmdImprimir.Font = new System.Drawing.Font("Arial", 8.0F);
             this.CmdImprimir.ForeColor = System.Drawing.Color.Black;
             this.CmdImprimir.Image = ((System.Drawing.Image)(resources.GetObject("CmdImprimir.Image")));

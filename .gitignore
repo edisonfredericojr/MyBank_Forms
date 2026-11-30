@@ -359,3 +359,6 @@ MigrationBackup/
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
 /Executaveis/CadLinhas/CadLinhas/My Project/Application2.Designer.vb
+
+# Documentação do projeto (Markdown) fica só local, fora do GitHub
+*.md
