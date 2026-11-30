@@ -132,3 +132,25 @@ Modelo de entrada:
 - Verificações e estados: compilou sim (Debug/Release); executou parcial (abertura do `.exe`); aprovado pelo usuário não; commit não.
 - Evidências e limitações: 29 arquivos `.cs`, nenhum `.vb` na pasta oficial; `BLLTratamentoErro.cs` usa a biblioteca `Microsoft.VisualBasic`. Sem base de conhecimento definida: `wiki` e lint não executados.
 - Pendências e próximo passo: ver `CONTINUIDADE.md` (testes do usuário no C#).
+
+### 2026-11-25-13 — Testes do usuário e botão Imprimir desativado
+- Pedido e escopo: [relatado] edição, depósito, saque e cadastro novo certos, saldo correto; exclusão não testada; Imprimir lança exceção. Pedido: aviso amigável ou botão desativado até existir implementação.
+- Alterações e arquivos: `FrmCadastroConta.Designer.cs`: `CmdImprimir.Enabled = false`. Código de impressão mantido.
+- Evidências e limitações: [observado] `Imprimir` tem caminho ativo além do trecho comentado; `contas_bancarias.xml` foi gravado em `bin\Debugelatorios_temp` (17:51), então a falha seria posterior, se for da mesma tentativa. [observado] em falha, `Imprimir` devolve `false` e o formulário o converte para `ReportDocument`, o que gera um segundo erro. [hipótese] falta `useLegacyV2RuntimeActivationPolicy` no `App.config` (exigência comum do Crystal em .NET 4); texto da exceção não obtido.
+- Verificações e estados: compilou Debug e Release (0 erros, 0 avisos). Não executado pela IA; aprovação visual do botão pendente; sem commit.
+- Pendências e próximo passo: ao implementar a impressão, obter o texto da exceção, tratar o retorno `false` e reativar o botão.
+
+### 2026-11-25-14 — Designer do `FrmCadastroConta` não abre; exceção ao gravar conta
+- Pedido e escopo: [relatado, prints] (a) ao gravar conta nova o VS para em `Globais` linha 1071: conexão "Erros" não carregada; (b) o designer não abre: "The base class 'EcleticaBox.EForm' could not be loaded".
+- Evidências: [observado] VB (zip) e C# configuram só `DadosConexaoGenerica`; a conexão "Erros" nunca foi configurada, nem no VB. A 1071 roda dentro de `GravarErro`, então é consequência de outra exceção, ainda não identificada (pedida a pilha e o `ex`). [observado] `EcleticaBox.dll` e `Globais.dll` são x86; referência e `PlatformTarget` x86 iguais no `.vbproj` e no `.csproj`. [hipótese] o designer do VS 18 (64 bits) não carrega controles x86 no próprio processo; não se sabe se o designer VB abria nesta mesma versão.
+- Verificações e estados: nenhuma alteração de código.
+- Pendências e próximo passo: pilha e exceção original da gravação; testar o designer após Recompilar, no designer fora de processo ou no VS 2019 (32 bits).
+- Complemento: [relatado] no VS 2019 (32 bits) o designer do `FrmCadastroConta` abriu normalmente. Confirma a causa: VS 18 (64 bits) não carrega a `EcleticaBox` x86 no designer. Não é defeito da migração. Usar o VS 2019 para o designer.
+- Complemento 2: [relatado, print] no VS 2026 o designer abriu com "Windows Forms out-of-process designer for .NET Framework projects". Fica como forma preferida; VS 2019 como alternativa. Ao salvar no designer, o VS reformata `Designer.cs` e `.resx` (só formatação, conferido no diff do VS 2019).
+- Complemento 3: [observado, pilha do usuário] a 1071 vem do `catch` de `CmdCadastrarConta_Click` (linha 255). [relatado] após o erro os dados ficam gravados e aparece "CPF/CNPJ já cadastrado". [hipótese] as três inserções terminam, a exceção ocorre depois (candidata: `_conta` nulo na linha 171, se `CmbNumeroConta_SelectedIndexChanged` zerar `_conta` e não recarregar), o botão continua "Gravar conta" e o segundo clique mostra o aviso de CPF. Lógica idêntica à do VB. Pendente: `ex` no breakpoint da linha 255 e confirmar se houve segundo clique.
+
+### 2026-11-30-15 — Unificação na `main`
+- Pedido e escopo: [usuário] tudo na `main` e apagar as outras branches ("Sim, seguir o plano"; "prossiga").
+- Situação: `main` = `origin/main` em `bcf5c65`; `saque-deposito-refatoracao` = `main` + 3 commits (2 sem push); `saque-deposito` (remota `implementar-saque-deposito`) só com `11b717e` (VB antigo). PR 8 aberto no GitHub.
+- Alterações: as mudanças de layout que o designer gravou (barra `MenuBotoes` sem `Dock` inferior, altura 66, padding, cursor do extrato) foram descartadas, porque o usuário seguiu a recomendação; mantido só `CmdImprimir.Enabled = false`. Compilou Debug e Release (0 erros, 0 avisos).
+- Git: commit, push, fast-forward da `main`, tag `vb-legado-11b717e` e exclusão das branches (resultado na entrada seguinte, se houver falha).
